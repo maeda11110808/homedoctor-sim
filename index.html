@@ -27,6 +27,18 @@ button,select,input{font:inherit;color:inherit}
 .chat p{background:#fff;border:2px solid #ffd3de;border-radius:20px 20px 20px 4px;padding:10px 16px;font-size:15px}
 .chat .who{display:block;font-size:12px;color:var(--pink);font-weight:900;margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.srcBox{margin-top:16px;border:2px solid var(--line);border-radius:22px;background:#fff}
+.srcBox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 20px;border-radius:20px;font-weight:900;color:var(--pink)}
+.srcBox>summary::-webkit-details-marker{display:none}
+.srcBox>summary::after{content:"＋";font-size:20px}.srcBox[open]>summary::after{content:"－"}
+.srcBox[open]>summary{border-bottom:2px solid var(--line);border-radius:20px 20px 0 0}
+.srcIn{padding:6px 20px 18px}.srcIn h3{margin:18px 0 6px;font-size:17px}
+.srcItem{border-top:1px dashed var(--line);padding:10px 0}.srcItem h4{margin:0 0 4px;font-size:15px;color:var(--sky)}
+.srcItem p,.srcOwn li,.srcNote,.srcDate{font-size:14px;color:var(--ink);line-height:1.75;margin:0}
+.srcItem ul{margin:6px 0 0;padding-left:1.2em;font-size:13.5px}.srcItem a{color:#2a7fb8;word-break:break-all}
+.srcOwn{padding-left:1.2em;margin:4px 0}.srcDate{background:var(--soft);border-radius:14px;padding:8px 12px;margin-top:8px}
+.srcNote{margin-top:14px;background:#fffaf0;border:2px solid #f6dfb0;border-radius:16px;padding:10px 14px}
 </style>
 <script>
 // ▼Googleアナリティクス（GA4）の測定ID（G-から始まるID）に書きかえてください
@@ -368,7 +380,7 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 </div>
 </div>
 <div class="plan" id="plan"></div>
-<p class="sub" style="margin-top:12px">高額療養費は2026年8月診療分からの上限（70歳未満）。直近12か月に3回以上上限に達すると4回目から上限が下がり（多数回該当）、8月〜翌年7月の1年間の合計にも上限があります。入院は30日ごとに区切って計算していますが、月の途中で入院して月をまたぐと、それぞれの月に上限がかかるため負担が増えることがあります。食事代（2026年6月から1食550円）と差額ベッド代は高額療養費の対象外です。年収区分は目安で、実際は標準報酬月額で決まります。2027年8月から区分がさらに細かくなる予定です。入院の自己負担の平均は1日24,300円（生命保険文化センター「生活保障に関する調査」2025年度）。食事代は1食510円、その他の費用（家族の交通費・日用品など）は1日3,000円で計算。就業不能は障害年金2級（令和8年度）を受け取った場合の概算で、勤務先の休職制度は含みません。</p>
+<p class="sub" style="margin-top:12px">高額療養費は2026年8月診療分からの上限（70歳未満）。直近12か月に3回以上上限に達すると4回目から上限が下がり（多数回該当）、8月〜翌年7月の1年間の合計にも上限があります。入院は30日ごとに区切って計算していますが、月の途中で入院して月をまたぐと、それぞれの月に上限がかかるため負担が増えることがあります。食事代（2026年6月から1食550円）と差額ベッド代は高額療養費の対象外です。年収区分は目安で、実際は標準報酬月額で決まります。2027年8月から区分がさらに細かくなる予定です。入院の自己負担の平均は1日24,300円（生命保険文化センター「生活保障に関する調査」2025年度）。食事代は1食550円、その他の費用（家族の交通費・日用品など）は世帯に合わせて1日1,000〜3,000円で計算（変更できます）。就業不能は障害年金2級（令和8年度）を受け取った場合の概算で、勤務先の休職制度は含みません。</p>
 </div>
 </section>
 
@@ -998,6 +1010,22 @@ window.addEventListener('load',()=>setTimeout(render,50));
 </div>
 </div>
 </section>
+<section class="band" id="srcSec">
+<div class="wrap">
+<h2>このシミュレーターの計算の根拠と出典</h2>
+<p class="sub">数字は、国や公的機関の資料と、いくつかの調査をもとにしています。どの数字を何から取っているかを、下のボタンから確かめられます。</p>
+<details class="srcBox"><summary>計算の根拠と出典を見る</summary>
+<div class="srcIn">
+<p class="srcDate">確認日：2026年12月20日。制度の金額は令和8年度（2026年度）時点です。制度は改正されることがあるので、最新の内容はリンク先でご確認ください。</p>
+<h3>公的な制度</h3><div class="srcItem"><h4>年金（老齢・遺族・障害）</h4><p>令和8年度の額で計算しています（基礎年金の満額847,300円、子の加算1・2人目243,800円・3人目以降81,300円）。厚生年金の報酬比例部分は平均年収×5.481/1000×加入月数の概算、遺族厚生年金はその4分の3（加入25年未満は300月とみなす）、障害年金は2級を受け取る前提です。将来の目減りを見込んで、老齢年金は9割で計算しています。</p><ul><li><a href="https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html" target="_blank" rel="noopener">日本年金機構「令和8年4月分からの年金額等について」</a></li><li><a href="https://www.nenkin.go.jp/service/jukyu/seido/izokunenkin/jukyu-yoken/20150401-04.html" target="_blank" rel="noopener">日本年金機構「遺族基礎年金」</a></li><li><a href="https://www.nenkin.go.jp/service/jukyu/seido/izokunenkin/jukyu-yoken/20150424.html" target="_blank" rel="noopener">日本年金機構「遺族厚生年金」</a></li><li><a href="https://www.nenkin.go.jp/service/jukyu/seido/shougainenkin/jukyu-yoken/20150514.html" target="_blank" rel="noopener">日本年金機構「障害基礎年金」</a></li></ul></div><div class="srcItem"><h4>遺族厚生年金の見直し（2025年改正）</h4><p>子のない配偶者への遺族厚生年金を原則5年の有期給付とし、男女差をなくす見直し（2028年4月施行予定）にあわせて計算しています。女性だけが対象の「中高齢寡婦加算」は段階的に縮小されるため、この計算には入れていません。</p><ul><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00020.html" target="_blank" rel="noopener">厚生労働省「遺族厚生年金の見直しについて」</a></li></ul></div><div class="srcItem"><h4>児童手当</h4><p>2024年10月分からの制度（所得制限なし・高校生年代まで・3歳未満月1.5万円、3歳以上月1万円、第3子以降月3万円）で計算しています。</p><ul><li><a href="https://www.gov-online.go.jp/tokusyu/jidoteate/" target="_blank" rel="noopener">政府広報オンライン「もっと子育て応援！児童手当」</a></li></ul></div><div class="srcItem"><h4>育児休業の給付</h4><p>育児休業給付（最初の180日は67%、その後50%）と、2025年4月に始まった出生後休業支援給付（28日間13%上乗せ）で計算しています。</p><ul><li><a href="https://www.mhlw.go.jp/content/11900000/001599643.pdf" target="_blank" rel="noopener">厚生労働省「出生後休業支援給付制度が始まっています」（リーフレット）</a></li></ul></div><div class="srcItem"><h4>傷病手当金</h4><p>会社員は給与の約3分の2を、支給開始から通算1年6か月まで受け取る前提です。</p><ul><li><a href="https://www.mhlw.go.jp/stf/newpage_22308.html" target="_blank" rel="noopener">厚生労働省「傷病手当金の支給期間が通算化されます」</a></li></ul></div><div class="srcItem"><h4>高額療養費・入院中の食事代</h4><p>2026年8月診療分からの自己負担の上限（70歳未満）と年間上限、2026年6月からの食事代1食550円で計算しています。2027年8月から所得区分がさらに細かくなる予定です。</p><ul><li><a href="https://www.pref.kumamoto.jp/soshiki/43/274945.html" target="_blank" rel="noopener">熊本県「高額療養費制度の見直し（令和8年8月施行・令和9年8月施行）」</a></li><li><a href="https://www.kyoukaikenpo.or.jp/senpo/case/001/002/index.html" target="_blank" rel="noopener">協会けんぽ「入院時の食事・生活療養の負担額」</a></li></ul></div><div class="srcItem"><h4>住宅ローン控除</h4><p>令和8年度税制改正（2026〜2030年入居）の内容で計算しています。年末のローン残高の0.7%が戻る前提です。</p><ul><li><a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000017.html" target="_blank" rel="noopener">国土交通省「住宅ローン減税」</a></li></ul></div>
+<h3>統計・調査</h3><div class="srcItem"><h4>教育費</h4><p>幼稚園〜高校は文部科学省「令和5年度 子供の学習費調査」、大学は日本政策金融公庫「令和3年度 教育費負担の実態調査結果」の1人あたりの平均です（塾・習い事を含む）。なお、文部科学省は2026年1月16日に令和5年度調査の一部の数値を訂正しています。このツールの小・中・高校の額は訂正前の公表値をもとにしているため、訂正後の値と少し違う場合があります。</p><ul><li><a href="https://www.mext.go.jp/content/20241225-mxt_chousa01_000039333_1.pdf" target="_blank" rel="noopener">文部科学省「令和5年度子供の学習費調査の結果」</a></li><li><a href="https://www.mext.go.jp/content/20260327-mxt_chousa01-000048552_11.pdf" target="_blank" rel="noopener">文部科学省「子供の学習費調査」結果の訂正について</a></li><li><a href="https://www.jfc.go.jp/n/release/pdf/topics_211220a.pdf" target="_blank" rel="noopener">日本政策金融公庫「令和3年度 教育費負担の実態調査結果」</a></li></ul></div><div class="srcItem"><h4>入院日数・入院医療費</h4><p>病気ごとの平均の入院日数は厚生労働省「令和5年 患者調査」、1回の入院医療費（10割）は全日本病院協会「診療アウトカム評価事業」2023年度年間集計（急性期）です。</p><ul><li><a href="https://www.mhlw.go.jp/toukei/saikin/hw/kanja/23/index.html" target="_blank" rel="noopener">厚生労働省「令和5年（2023）患者調査の概況」</a></li><li><a href="https://www.ajha.or.jp/hms/qualityhealthcare/pdf/2023/all/2023all_outcome_acute_09a.pdf" target="_blank" rel="noopener">全日本病院協会「診療アウトカム評価事業」2023年度 医療費（年間・急性期）</a></li></ul></div><div class="srcItem"><h4>入院中の自己負担の平均</h4><p>入院1日あたりの自己負担の平均24,300円は、生命保険文化センター「生活保障に関する調査」（2025年度）です。</p><ul><li><a href="https://www.jili.or.jp/lifeplan/lifesecurity/1210.html" target="_blank" rel="noopener">生命保険文化センター「入院費用（自己負担額）はどれくらい？」</a></li></ul></div><div class="srcItem"><h4>がんにかかる確率</h4><p>「一生のうちに約2人に1人」は、国立がん研究センターの累積罹患リスクの推計です。</p><ul><li><a href="https://ganjoho.jp/reg_stat/statistics/qa_words/word/ruisekirikanrisuku.html" target="_blank" rel="noopener">国立がん研究センター がん情報サービス「累積罹患リスク」</a></li></ul></div>
+<h3>このツールで置いている前提（目安）</h3>
+<ul class="srcOwn"><li>手取り額：年収ごとの手取り率の概算（税・社会保険料の平均的な目安）。扶養や住民税の条件で実際とは違います。</li><li>収入の推移：お仕事ごとの昇給・昇給停止・定年後の給与の目安。「定年・再雇用」で変えられます。</li><li>退職金：お仕事ごと・勤続年数に応じた概算。お勤め先の規程で大きく変わります。</li><li>生活費：物価上昇を年1%、65歳以降は生活費を85%として計算。</li><li>運用：利回りは仮定で、毎年同じ利回りが続く前提です。実際の運用は値動きがあり、元本割れすることもあります。税金・手数料は入れていません。</li><li>住宅の維持費・修繕費、車の買い替え（10年ごと）、旅行・趣味、介護費用、結婚援助は、一般的な目安の額です。</li><li>万が一のとき：葬儀などの費用150万円、育児・家事のサポート費（未就学の子1人月3万円・小学生1人月1.5万円）、配偶者の時短勤務は、このツールで置いた目安です。生活費の割合などは画面で変えられます。</li><li>公務員の病気休暇（90日・給与あり）と休職中の給与（8割）は、一般的な制度をもとにした目安です。お勤め先の規程をご確認ください。</li></ul>
+<p class="srcNote">このシミュレーターは、ご家族の将来のお金の流れをつかむための目安です。実際の年金額・給付額・税金は、加入記録やお勤め先の制度、お住まいの地域などで変わります。個別の金融商品や保険の加入をすすめるものではありません。年金の見込み額は「ねんきんネット」、教員・公務員の方は各共済組合でも確認できます。</p>
+</div></details>
+</div>
+</section>
+
 
 <script>
 {
