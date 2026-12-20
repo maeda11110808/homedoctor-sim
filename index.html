@@ -64,7 +64,7 @@ window.GA_ID='G-XXXXXXXXXX';
 
 <style>
 .top{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
-@media(min-width:901px){.top .ctrl{display:block;column-count:2;column-gap:36px}.top .ctrl>*{break-inside:avoid;margin:0 0 14px}.top .ctrl>h3{break-after:avoid}.top .ctrl>.lead{column-span:all}.top .ctrl>#spBox,.top .ctrl>#acctList{break-inside:auto}.top .ctrl #spBox>*,.top .ctrl .acct,.top .ctrl .wkbox{break-inside:avoid}}
+@media(min-width:901px){.top .ctrl{display:block;column-count:2;column-gap:36px}.top .ctrl>*{break-inside:avoid;margin:0 0 14px}.top .ctrl>h3{break-after:avoid}.top .ctrl>.lead{column-span:all}.top .ctrl>#spBox,.top .ctrl>.acctWrap{break-inside:auto}.acctWrap>h3,.acctWrap>.wkh{break-after:avoid}.top .ctrl #spBox>*,.top .ctrl .acct,.top .ctrl .wkbox{break-inside:avoid}}
 .ctrl{background:var(--panel);border:2px solid var(--line);border-radius:26px;box-shadow:0 8px 24px rgba(255,111,142,.08);padding:20px 20px 12px;display:flex;flex-direction:column;gap:14px}
 .ctrl h3{margin:6px 0 0;font-size:14px;color:var(--pink);font-weight:900}
 .f{display:flex;flex-direction:column;gap:4px}
@@ -156,7 +156,7 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 <div class="f"><label for="insM">保険料（月・世帯） <b id="insMV" class="num"></b></label><input type="range" id="insM" min="0" max="15" step="0.5"></div>
 <label class="chk"><input type="checkbox" id="car"> 車を持つ（10年ごとに買い替え）</label>
 <div class="f"><label for="cash">今の預貯金 <b id="cashV" class="num"></b></label><input type="range" id="cash" min="0" max="5000" step="50"></div>
-<p class="wkh" style="margin-top:6px">積立（ご本人・配偶者それぞれ、口座ごとに設定できます）</p><div id="acctList"></div><button type="button" id="acctAdd" class="addb">＋ 積立を追加する</button><p class="nsum" id="acctSum"></p>
+<div class="acctWrap"><p class="wkh" style="margin-top:6px">積立（ご本人・配偶者それぞれ、口座ごとに設定できます）</p><div id="acctList"></div><button type="button" id="acctAdd" class="addb">＋ 積立を追加する</button><p class="nsum" id="acctSum"></p></div>
 <label class="chk needBuy"><input type="checkbox" id="dedInv"> 住宅ローン控除の減税分を積み立てる</label>
 <button type="button" id="reset" class="reset">入力をリセット</button>
 </div>
@@ -1181,7 +1181,7 @@ function model(o,termOverride){
   }
   const aR=inD&&scD==='H'&&o.sp?aW:aH;
   let kb=0;kidsAges.forEach((a,k)=>{const rank=kidsAges.filter(x=>x<=22&&x>a).length+1;if(a<=18)kb+=rank>=3?36:(a<=2?18:12)});
-  const ben=kb+lv.bH+lv.bW;
+  const ben=kb+(inX&&scD==='H'?0:lv.bH)+(inX&&scD==='W'?0:lv.bW);
   let sevH=(PH.J.sevAge&&aH===PH.J.sevAge)?PH.sev:0,sevW=(o.sp&&PW.J.sevAge&&aW===PW.J.sevAge)?PW.sev:0;
   let penH=aH>=65?PH.pen:0,penW=o.sp&&aW>=65?PW.pen:0;
   if(inD){if(scD==='H'){sevH=y===scT?scDeathSev:0;penH=0}else{sevW=y===scT?scDeathSev:0;penW=0}}
