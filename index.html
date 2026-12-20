@@ -88,6 +88,7 @@ select{background:#fdf1f5;border:2px solid var(--line);border-radius:14px;paddin
 .kpi p:first-child{font-size:13px;color:var(--sub)}
 .kpi p:last-child{font-size:clamp(18px,1.9vw,23px);font-weight:900;overflow-wrap:anywhere}
 .kpi .warn{color:var(--pink)}
+.wkbox{border:1px dashed #c9d8ea;border-radius:12px;padding:8px 12px 10px;margin:4px 0 12px}.wkh{font-size:13px;font-weight:700;color:#2a5f9e;margin:0 0 4px}
 .ntot{white-space:nowrap;color:#1f8a6a;font-size:15px;font-weight:900}
 .nsum{margin-top:6px;font-size:14px;background:#effaf5;border-radius:12px;padding:8px 12px;color:#2a6b57}.nsum b{font-size:17px;color:#1f8a6a}
 .mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
@@ -114,12 +115,14 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 <div class="f2"><div class="f"><label for="nmH">お名前（任意）</label><input type="text" id="nmH" maxlength="10" placeholder="例：たろう" autocomplete="off"></div><div class="f"><label for="byH">生まれ年</label><select id="byH"></select></div></div>
 <div class="f"><label for="jobH">お仕事</label><select id="jobH"></select></div>
 <div class="f"><label for="incH">年収（額面） <b id="incHV" class="num"></b></label><input type="range" id="incH" min="0" max="2000" step="10"></div>
+<div class="wkbox"><p class="wkh">定年・再雇用（お勤め先にあわせて変更できます）</p><div class="f"><label for="laH">給与が下がる年齢（定年など） <b id="laHV" class="num"></b></label><input type="range" id="laH" min="50" max="75" step="1"></div><div class="f"><label for="lrH">下がったあとの給与 <b id="lrHV" class="num"></b></label><input type="range" id="lrH" min="0" max="100" step="5"></div><div class="f"><label for="rtH">仕事をやめる年齢 <b id="rtHV" class="num"></b></label><input type="range" id="rtH" min="50" max="80" step="1"></div><p class="nsum" id="wkHS"></p></div>
 <label class="chk"><input type="checkbox" id="sp"> 配偶者がいる（予定も含む）</label>
 <div id="spBox" class="sub2">
 <h3>配偶者</h3>
 <div class="f2"><div class="f"><label for="nmW">お名前（任意）</label><input type="text" id="nmW" maxlength="10" placeholder="例：はなこ" autocomplete="off"></div><div class="f"><label for="byW">生まれ年</label><select id="byW"></select></div></div>
 <div class="f"><label for="jobW">お仕事</label><select id="jobW"></select></div>
 <div class="f"><label for="incW">年収（額面・専業主婦／主夫は0） <b id="incWV" class="num"></b></label><input type="range" id="incW" min="0" max="2000" step="10"></div>
+<div class="wkbox"><p class="wkh">定年・再雇用（お勤め先にあわせて変更できます）</p><div class="f"><label for="laW">給与が下がる年齢（定年など） <b id="laWV" class="num"></b></label><input type="range" id="laW" min="50" max="75" step="1"></div><div class="f"><label for="lrW">下がったあとの給与 <b id="lrWV" class="num"></b></label><input type="range" id="lrW" min="0" max="100" step="5"></div><div class="f"><label for="rtW">仕事をやめる年齢 <b id="rtWV" class="num"></b></label><input type="range" id="rtW" min="50" max="80" step="1"></div><p class="nsum" id="wkWS"></p></div>
 </div>
 <div class="f"><label for="gr">昇給率（年） <b id="grV" class="num"></b></label><input type="range" id="gr" min="0" max="3" step="0.1"></div>
 <h3>お子さま</h3>
@@ -630,7 +633,7 @@ window.addEventListener('load',()=>setTimeout(render,50));
 <tr class="grp"><th colspan="5" class="g0">年齢とできごと</th><th colspan="4" class="g1">収入（手取り）</th><th colspan="6" class="g2">支出</th><th colspan="5" class="g3">お金の残り</th></tr>
 <tr><th>年</th><th data-n="H"></th><th data-n="W"></th><th>お子さま</th><th class="l">できごと</th><th data-n="H"></th><th data-n="W"></th><th>その他</th><th>合計</th><th>生活費</th><th>住まい</th><th>教育費</th><th>その他</th><th>積立</th><th>合計</th><th>年間収支</th><th>預貯金</th><th>運用資産</th><th>合計</th><th>ローン残高</th></tr>
 </thead><tbody id="cf"></tbody></table></div>
-<p class="sub" style="margin-top:8px">年収の推移はお仕事ごとの目安（公務員は55歳で昇給停止・61歳から7割・65歳退職、会社員は50〜52歳で昇給停止・60歳で退職金・65歳まで再雇用で6割、自営業は70歳まで）。年金は平均年収と加入年数からの概算に、将来の目減りを見込んで9割で計算。出産は5月、育休中は給与の代わりに育児休業給付（最初の180日は67%、28日間13%上乗せ、その後50%）。もう一方の親も出産時に1か月半の育休。「その他」は児童手当・育休中の給付金・退職金・年金・住宅ローン控除です。</p>
+<p class="sub" style="margin-top:8px">年収の推移はお仕事ごとの目安（公務員は55歳で昇給停止・61歳から7割・65歳退職、会社員は50〜52歳で昇給停止・60歳で退職金・65歳まで再雇用で6割、自営業は70歳まで）を初期値にしています。給与が下がる年齢・下がったあとの給与・仕事をやめる年齢は、左の「定年・再雇用」でお勤め先にあわせて変えられます。年金は平均年収と加入年数からの概算に、将来の目減りを見込んで9割で計算。出産は5月、育休中は給与の代わりに育児休業給付（最初の180日は67%、28日間13%上乗せ、その後50%）。もう一方の親も出産時に1か月半の育休。「その他」は児童手当・育休中の給付金・退職金・年金・住宅ローン控除です。</p>
 </details>
 </div>
 </section>
@@ -981,14 +984,14 @@ const PERF={
  old_std:['中古・省エネ基準適合',2000,3000,13],
  old_oth:['中古・その他',2000,2000,10]
 };
-const DEF={nmH:'',nmW:'',byH:1996,byW:1997,jobH:'co_l',jobW:'co_s',incH:550,incW:380,sp:true,gr:1.4,kids:2,by1:2028,by2:2031,by3:2034,lvWho:'W',lvLen:'12',path:'pub',univ:'sb',buy:2028,loan:4500,term:35,rate:1.3,add50:0.1,perf:'new_zeh',owner:'H',rent:10,live:25,insM:3,car:true,cash:300,nisa:3,ret:5,nisaYrs:25,after:'keep',bondRet:1.5,dedInv:true};
+const DEF={laH:60,lrH:60,rtH:65,laW:60,lrW:60,rtW:65,nmH:'',nmW:'',byH:1996,byW:1997,jobH:'co_l',jobW:'co_s',incH:550,incW:380,sp:true,gr:1.4,kids:2,by1:2028,by2:2031,by3:2034,lvWho:'W',lvLen:'12',path:'pub',univ:'sb',buy:2028,loan:4500,term:35,rate:1.3,add50:0.1,perf:'new_zeh',owner:'H',rent:10,live:25,insM:3,car:true,cash:300,nisa:3,ret:5,nisaYrs:25,after:'keep',bondRet:1.5,dedInv:true};
 const PRESETS=[
  ['50年返済',o=>({term:50})],
  ['金利+1%',o=>({rate:Math.min(3,o.rate+1)})],
  ['借入+500万円',o=>({loan:Math.min(10000,o.loan+500)})],
  ['積立なし',o=>({nisa:0,dedInv:false})]
 ];
-const NUMS=['incH','incW','gr','kids','loan','rate','add50','rent','live','insM','cash','nisa','ret','nisaYrs','bondRet'];
+const NUMS=['incH','incW','laH','lrH','rtH','laW','lrW','rtW','gr','kids','loan','rate','add50','rent','live','insM','cash','nisa','ret','nisaYrs','bondRet'];
 const SELS=['byH','byW','jobH','jobW','by1','by2','by3','lvWho','lvLen','path','univ','buy','perf','owner','after'];
 let term=35,dead='H',who='H';
 let NH='ご本人',NW='配偶者';
@@ -1029,9 +1032,12 @@ function eduCost(a,o){
  if(a<=21){const u=UNIV[o.univ];return u[0]+(a===18?u[1]:0)}
  return 0;
 }
+// 定年・再雇用の設定を反映したお仕事の条件
+const wari=v=>v%10===0?(v/10)+'割':v+'%';
+function jobOf(o,p){const B=JOBS[o['job'+p]],la=o['la'+p],rt=o['rt'+p];return {...B,lateAge:la,late:o['lr'+p]/100,ret:rt,sevAge:B.sevR?(B.pub?rt:Math.min(la,rt)):0}}
 // 額面年収の推移
 function gross(o,p,a){
- const J=JOBS[o['job'+p]],base=o['inc'+p],a0=Y0-o['by'+p];
+ const J=jobOf(o,p),base=o['inc'+p],a0=Y0-o['by'+p];
  if(base<=0||a>=J.ret||a<22)return 0;
  const g=o.gr*J.grF;
  let v=base*(1+g)**(Math.min(a,J.peak)-Math.min(a0,J.peak));
@@ -1039,7 +1045,7 @@ function gross(o,p,a){
  return v;
 }
 function person(o,p){
- const J=JOBS[o['job'+p]],has=p==='H'||o.sp;
+ const J=jobOf(o,p),has=p==='H'||o.sp;
  if(!has)return {pen:0,sev:0,avg:0,peakG:0,J};
  let s=0,n=0;const end=Math.min(J.ret,65);
  for(let a=22;a<end;a++){const g=gross(o,p,a);if(g>0){s+=g;n++}}
@@ -1150,7 +1156,7 @@ function model(o,termOverride){
   if(o.car&&i%10===6&&aH<=70)notes.push('車の買替');
   [['H',aH,PH.J,NH],['W',aW,PW.J,NW]].forEach(([p,a,J,nm])=>{if(p==='W'&&!o.sp)return;
    if(a===J.peak&&o['inc'+p]>0)notes.push(nm+'昇給停止');
-   if(a===J.lateAge&&J.late<1&&o['inc'+p]>0&&J!==JOBS.self)notes.push(nm+(J.pub?'給与7割':'再雇用（給与6割）'));
+   if(a===J.lateAge&&J.late<1&&a<J.ret&&o['inc'+p]>0)notes.push(nm+(o['job'+p]==='self'?'収入':J.pub?'給与':'再雇用・給与')+wari(J.late*100));
    if(J.sevAge&&a===J.sevAge&&o['inc'+p]>0)notes.push(nm+'退職金');
    if(a===J.ret&&o['inc'+p]>0)notes.push(nm+'退職');
    if(a===65)notes.push(nm+'年金開始')});
@@ -1379,6 +1385,8 @@ function render(){
  $('loanV').textContent=fmt(o.loan)+'万円';$('rateV').textContent=o.rate.toFixed(2)+'%';$('add50V').textContent='+'+o.add50.toFixed(2)+'%';
  $('incHV').textContent=fmt(o.incH)+'万円';$('incWV').textContent=fmt(+$('incW').value)+'万円';$('grV').textContent=(o.gr*100).toFixed(1)+'%';
  $('nisaV').innerHTML=o.nisa+'万円'+(o.nisa>0?`<br><span class="ntot">${o.nisaYrs}年で合計 ${man(o.nisa*12*o.nisaYrs)}</span>`:'');$('retV').textContent=(o.ret*100).toFixed(1)+'%';
+ ['H','W'].forEach(P=>{const J=jobOf(o,P),la=o['la'+P],lr=o['lr'+P],rt=o['rt'+P];$('la'+P+'V').textContent=la+'歳';$('lr'+P+'V').textContent=lr+'%';$('rt'+P+'V').textContent=rt+'歳';
+  $('wk'+P+'S').textContent=(rt<=la||lr>=100?`${rt}歳になるまで今の給与のまま働く`:lr===0?`${la}歳で仕事をやめる`:`${la}歳から給与${wari(lr)}で、${rt}歳になるまで働く`)+(J.sevAge&&J.sevR?`／退職金は${J.sevAge}歳`:'');});
  {const ye=Y0+o.nisaYrs-1;$('nisaYrsV').innerHTML=`${o.nisaYrs}年（${ye}年まで・${NH}${ye-o.byH}歳）<br><span class="ntot">合計 ${man(o.nisa*12*o.nisaYrs)}</span>`;
  $('nisaSum').innerHTML=o.nisa>0?`積み立てる合計額 <b class="num">${man(o.nisa*12*o.nisaYrs)}</b>（月${o.nisa}万円×12か月×${o.nisaYrs}年）`:'毎月の積立額が0円のため、積み立てはありません';}
  $('bondRetV').textContent=(o.bondRet*100).toFixed(1)+'%';$('bondBox').style.display=o.after==='bond'?'':'none';
@@ -1447,6 +1455,7 @@ function render(){
 }
 
 $('presets').innerHTML=PRESETS.map(([n],i)=>`<button type="button" data-i="${i}">${n}</button>`).join('');
+['H','W'].forEach(P=>$('job'+P).addEventListener('input',()=>{const J=JOBS[$('job'+P).value];$('la'+P).value=J.lateAge;$('lr'+P).value=Math.round(J.late*100);$('rt'+P).value=J.ret;}));
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const cur=read();const ch=PRESETS[+b.dataset.i][1](cur);if(ch.term)term=ch.term;Object.entries(ch).forEach(([k,v])=>{if(k==='term')return;const el=$(k);if(el.type==='checkbox')el.checked=v;else el.value=v});render()});
 $('reset').addEventListener('click',()=>{if(confirm('入力した内容をすべて消して、サンプルの条件に戻しますか？')){try{localStorage.removeItem(KEY)}catch(e){}setInputs({});render()}});
 $('whoSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;who=b.dataset.v;render()});
