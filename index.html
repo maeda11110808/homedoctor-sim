@@ -88,6 +88,7 @@ select{background:#fdf1f5;border:2px solid var(--line);border-radius:14px;paddin
 .kpi p:first-child{font-size:13px;color:var(--sub)}
 .kpi p:last-child{font-size:clamp(18px,1.9vw,23px);font-weight:900;overflow-wrap:anywhere}
 .kpi .warn{color:var(--pink)}
+.ntot{white-space:nowrap;color:#1f8a6a;font-size:15px;font-weight:900}
 .nsum{margin-top:6px;font-size:14px;background:#effaf5;border-radius:12px;padding:8px 12px;color:#2a6b57}.nsum b{font-size:17px;color:#1f8a6a}
 .mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
 @media(max-width:620px){.mix{grid-template-columns:1fr}}
@@ -1377,8 +1378,8 @@ function render(){
  document.querySelectorAll('.needBuy').forEach(e=>e.style.display=o.buy?'':'none');
  $('loanV').textContent=fmt(o.loan)+'万円';$('rateV').textContent=o.rate.toFixed(2)+'%';$('add50V').textContent='+'+o.add50.toFixed(2)+'%';
  $('incHV').textContent=fmt(o.incH)+'万円';$('incWV').textContent=fmt(+$('incW').value)+'万円';$('grV').textContent=(o.gr*100).toFixed(1)+'%';
- $('nisaV').textContent=o.nisa+'万円';$('retV').textContent=(o.ret*100).toFixed(1)+'%';
- {const ye=Y0+o.nisaYrs-1;$('nisaYrsV').textContent=`${o.nisaYrs}年（${ye}年まで・${NH}${ye-o.byH}歳）`;
+ $('nisaV').innerHTML=o.nisa+'万円'+(o.nisa>0?`<br><span class="ntot">${o.nisaYrs}年で合計 ${man(o.nisa*12*o.nisaYrs)}</span>`:'');$('retV').textContent=(o.ret*100).toFixed(1)+'%';
+ {const ye=Y0+o.nisaYrs-1;$('nisaYrsV').innerHTML=`${o.nisaYrs}年（${ye}年まで・${NH}${ye-o.byH}歳）<br><span class="ntot">合計 ${man(o.nisa*12*o.nisaYrs)}</span>`;
  $('nisaSum').innerHTML=o.nisa>0?`積み立てる合計額 <b class="num">${man(o.nisa*12*o.nisaYrs)}</b>（月${o.nisa}万円×12か月×${o.nisaYrs}年）`:'毎月の積立額が0円のため、積み立てはありません';}
  $('bondRetV').textContent=(o.bondRet*100).toFixed(1)+'%';$('bondBox').style.display=o.after==='bond'?'':'none';
  $('liveV').textContent=o.live.toFixed(1)+'万円';$('cashV').textContent=fmt(o.cash)+'万円';$('rentV').textContent=o.rent.toFixed(1)+'万円';$('insMV').textContent=o.insM.toFixed(1)+'万円';
