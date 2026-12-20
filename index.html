@@ -534,6 +534,7 @@ $('csDis').addEventListener('change',()=>{setDefaults();render()});
 document.addEventListener('input',()=>setTimeout(render,0));
 document.addEventListener('click',e=>{if(e.target.closest('#whoSeg'))setTimeout(render,30)});
 setTimeout(render,80);
+window.addEventListener('load',()=>setTimeout(render,50));
 }
 </script>
 
@@ -859,6 +860,7 @@ document.querySelectorAll('.tx-tabs button').forEach(b=>b.addEventListener('clic
 $('txWho').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;txWho=b.dataset.v;render()});
 document.addEventListener('input',()=>setTimeout(render,0));
 setTimeout(render,50);
+window.addEventListener('load',()=>setTimeout(render,50));
 }
 </script>
 
