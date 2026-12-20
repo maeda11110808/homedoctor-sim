@@ -649,6 +649,9 @@ window.addEventListener('load',()=>setTimeout(render,50));
 <div class="f"><label for="scY">起きる年 <b id="scYV" class="num"></b></label><input type="range" id="scY" min="2026" max="2060" step="1" value="2030"></div>
 <div class="f" id="scNF"><label for="scN">働けない期間</label><select id="scN"><option value="1">1年</option><option value="2">2年</option><option value="3" selected>3年</option><option value="5">5年</option><option value="10">10年</option><option value="99">ずっと（仕事に戻らない）</option></select></div>
 <div class="f" id="scMedF"><label for="scMed">治療費などの自己負担（年） <b id="scMedV" class="num"></b></label><input type="range" id="scMed" min="0" max="150" step="5" value="30"></div>
+<div class="f" id="scWkF"><label for="scWk" id="scWkL">支える親の働き方</label><select id="scWk"><option value="1">今までどおりフルタイム</option><option value="0.8">末子が小学校を卒業するまで時短（収入8割）</option><option value="0.6">末子が小学校を卒業するまで時短（収入6割）</option></select></div>
+<div class="f"><label for="scSup0">育児・家事のサポート費（未就学の子1人・月） <b id="scSup0V" class="num"></b></label><input type="range" id="scSup0" min="0" max="10" step="0.5" value="3"></div>
+<div class="f"><label for="scSup1">育児・家事のサポート費（小学生1人・月） <b id="scSup1V" class="num"></b></label><input type="range" id="scSup1" min="0" max="10" step="0.5" value="1.5"></div>
 <p class="sub" id="scNote" style="font-size:13px"></p>
 </div>
 <div class="tx-out">
@@ -657,6 +660,14 @@ window.addEventListener('load',()=>setTimeout(render,50));
 <svg id="scc" role="img" aria-label="万が一の場合の金融資産の推移" style="width:100%;height:320px;display:block"></svg>
 <div class="leg"><span><i style="background:#b9b3c9"></i>何もなかった場合</span><span><i style="background:var(--sky)"></i>万が一（今の保険あり）</span><span><i style="background:var(--pink)"></i>万が一（保険なし）</span></div>
 </div>
+</div>
+<h3 style="margin-top:26px">毎月・毎年の暮らしはどう変わる？</h3>
+<p class="sub">同じ年の家計を「何もなかった場合」と「万が一の場合（今の保険あり）」で並べます。年額を12で割った毎月の目安も出します。</p>
+<div class="scm">
+<div><div class="f"><label for="scCmpY">比べる年 <b id="scCmpYV" class="num"></b></label><input type="range" id="scCmpY" min="2026" max="2090" step="1" value="2031"></div>
+<div class="tx-hero" style="margin-top:10px"><p class="l" id="scMHead"></p><p class="v num" id="scMBig" style="font-size:clamp(24px,4vw,34px)"></p><p class="l" id="scMSub"></p></div>
+<div class="tx-warn" id="scCare" style="margin-top:12px"></div></div>
+<div class="tx-scroll"><table class="tx-tbl" id="scCmp"></table></div>
 </div>
 <details open style="margin-top:16px"><summary>年ごとの表をとじる／ひらく</summary>
 <div class="scroll cfw"><table class="cft"><thead>
@@ -728,6 +739,8 @@ input[type=text]{background:#fdf1f5;border:2px solid var(--line);border-radius:1
 .tx-basic div{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px}
 .tx-basic h4{margin:0 0 4px;color:var(--sky);font-size:16px}
 .tx-basic p{font-size:14px;color:var(--sub);margin:0}
+.scm{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}@media(max-width:860px){.scm{grid-template-columns:minmax(0,1fr)}}
+.tx-tbl tr.sec td{background:#fbf3f8;font-weight:700;color:var(--sub)}.tx-tbl tr.tot td{font-weight:900}.tx-tbl td.neg{color:#e0546e}.tx-tbl td.pos{color:#2fa58b}
 .tx-basic b.n{display:block;font-size:24px;color:var(--ink);margin:4px 0}
 </style>
 <section class="band alt">
@@ -1144,6 +1157,7 @@ function model(o,termOverride){
  // 万が一のシナリオ（o.sc）
  const sc=o.sc,scD=sc?sc.who:'',scS=scD==='H'?'W':'H',PX=sc?(scD==='H'?PH:PW):null,scT=sc?sc.from:99999,scEnd=sc&&sc.type==='dis'?sc.to:99999;
  let scLastKid=0,scYoungB=0,scEmpD=0,scDeathSev=0,scC=0,scGt=0;
+ if(sc){const nk0=o.births.length;scYoungB=nk0?o.births[nk0-1]:0;scLastKid=nk0?scYoungB+12:0}
  if(sc&&sc.type==='death'){
   const aDt=scT-o['by'+scD],nk=o.births.length;scYoungB=nk?o.births[nk-1]:0;scLastKid=nk?scYoungB+12:0;
   scEmpD=PX.J.kosei&&o['inc'+scD]>0?PX.avg/12*5.481/1000*Math.max(300,(aDt-22)*12)*.75:0;
@@ -1172,6 +1186,7 @@ function model(o,termOverride){
   if(inX){
    const k=y-scT,J=PX.J,mg=scGt/16.5,ns=net(scGt)/12,aX=y-o['by'+scD];
    if(scD==='H')gH=0;else gW=0;
+   if(o.sp&&sc.wk<1&&y<=scLastKid){if(scS==='H')gH*=sc.wk;else gW*=sc.wk}
    let b=0;
    for(let mo=12*k;mo<12*k+12;mo++){
     if(mo<18){if(J.pub)b+=mo<3?ns:mo<15?net(scGt*.8)/12:mg*2/3;else if(J.kosei)b+=mg*2/3}
@@ -1180,6 +1195,7 @@ function model(o,termOverride){
    scPub=b;scIns=sc.insM*12;scMed=sc.med;
   }
   const aR=inD&&scD==='H'&&o.sp?aW:aH;
+  const scSup=((inD&&o.sp)||inX)?12*((sc.sup0||0)*kidsAges.filter(a=>a<=5).length+(sc.sup1||0)*kidsAges.filter(a=>a>=6&&a<=12).length):0;
   let kb=0;kidsAges.forEach((a,k)=>{const rank=kidsAges.filter(x=>x<=22&&x>a).length+1;if(a<=18)kb+=rank>=3?36:(a<=2?18:12)});
   const ben=kb+(inX&&scD==='H'?0:lv.bH)+(inX&&scD==='W'?0:lv.bW);
   let sevH=(PH.J.sevAge&&aH===PH.J.sevAge)?PH.sev:0,sevW=(o.sp&&PW.J.sevAge&&aW===PW.J.sevAge)?PW.sev:0;
@@ -1208,7 +1224,7 @@ function model(o,termOverride){
   const wed=o.births.reduce((s,b)=>s+(y===b+28?150:0),0);
   let nisa=0;AC.forEach(a=>{a.acc=y>=Y0&&y<Y0+a.yrs;a.c=a.acc&&!((inD||inX)&&a.who===scD)?a.m*12:0;nisa+=a.c});
   const toPot=o.dedInv?dedPaid:0;
-  const spend=live+kidLive+edu+rent+loanPay+keep+costs+hev+ins+car+leis+care+wed+nisa+toPot+scMed+scFun;
+  const spend=live+kidLive+edu+rent+loanPay+keep+costs+hev+ins+car+leis+care+wed+nisa+toPot+scMed+scFun+scSup;
   const flow=income-spend;
   cash+=flow;
   inv=0;AC.forEach(a=>{const age=y-(a.who==='H'?o.byH:o.byW);
@@ -1218,7 +1234,7 @@ function model(o,termOverride){
   pot=pot*(1+o.ret)+dedPaid;
   const notes=[];
   o.births.forEach((b,k)=>{if(y===b)notes.push(`第${k+1}子誕生`);if(y===b+6)notes.push(`第${k+1}子小学校`);if(y===b+12)notes.push(`第${k+1}子中学校`);if(y===b+15)notes.push(`第${k+1}子高校`);if(y===b+18&&o.univ!=='no')notes.push(`第${k+1}子大学入学`);if(y===b+28)notes.push(`第${k+1}子結婚援助`)});
-  if(lv.H>0&&o.lvWho==='H')notes.push(NH+'育休');if(lv.W>0&&o.lvWho!=='H')notes.push(NW+(o.lvWho==='none'?'産休':'育休'));
+  if(lv.H>0&&o.lvWho==='H'&&!(inX&&scD==='H'))notes.push(NH+'育休');if(lv.W>0&&o.lvWho!=='H'&&!(inX&&scD==='W'))notes.push(NW+(o.lvWho==='none'?'産休':'育休'));
   if(sc&&y===scT)notes.push((scD==='H'?NH:NW)+(sc.type==='death'?'が亡くなる':'が働けなくなる'));
   if(inX&&y===scEnd&&scEnd<o['by'+scD]+64)notes.push((scD==='H'?NH:NW)+'が翌年に仕事へ復帰');
   if(inD&&y===scT&&scC)notes.push(scC===1?'団信でローンがなくなる':'団信でローンが半分に');
@@ -1234,7 +1250,7 @@ function model(o,termOverride){
   if(loanPay>0&&!(ln.pay[y+1]))notes.push('ローン完済');
   if(hev)notes.push(y===BUY+35?'リフォーム':'住宅メンテナンス');
   if(care)notes.push('介護費用');
-  rows.push({y,aH,aW,income,spend,loanPay,edu,flow,cash,inv,fa:cash+inv,bal,ded:dedPaid,pot,netH:net(gH),netW:net(gW),ben,kb,bH:lv.bH,bW:lv.bW,sevH,sevW,penH,penW,live,kidLive,car,leis,ins,ev:hev+care+wed,hev,care,wed,rentY,loanPay,keep:keepBase,kidsAges,house:rent+loanPay+keep+costs+hev,save:nisa+toPot,scPub,scIns,scMed,scFun,notes});
+  rows.push({y,aH,aW,income,spend,loanPay,edu,flow,cash,inv,fa:cash+inv,bal,ded:dedPaid,pot,netH:net(gH),netW:net(gW),ben,kb,bH:lv.bH,bW:lv.bW,sevH,sevW,penH,penW,live,kidLive,car,leis,ins,ev:hev+care+wed,hev,care,wed,rentY,loanPay,keep:keepBase,kidsAges,house:rent+loanPay+keep+costs+hev,save:nisa+toPot,scPub,scIns,scMed,scFun,scSup,notes});
  }
  const r65=rows.find(r=>r.aH===65)||rows[0];
  return {rows,ln,rate,r65,PH,PW,cap,dedYears,Y1};
@@ -1567,7 +1583,7 @@ $('acctList').addEventListener('click',e=>{const b=e.target.closest('.a-del');if
 
 
 // ===== 万が一のときのキャッシュフロー =====
-let scType='death',scWho='H';
+let scType='death',scWho='H',scLastKey='';
 function renderSc(o,M){
  const D=o.sp?scWho:'H',S=D==='H'?'W':'H',nD=D==='H'?NH:NW,nS=S==='H'?NH:NW,bD=o['by'+D],PD=D==='H'?M.PH:M.PW,dis=scType==='dis';
  document.querySelectorAll('#scType button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===scType));
@@ -1578,13 +1594,16 @@ function renderSc(o,M){
  $('scYV').textContent=`${t}年（${nD}${t-bD}歳）`;$('scMedV').textContent=$('scMed').value+'万円';
  const N=$('scN').value,to=dis?(N==='99'?bD+64:t+(+N)-1):0;
  const lump=+$('have').value,insM=+$('haveM').value;
- const base={type:scType,who:D,from:t,to,forever:dis&&N==='99',surv:+$('surv').value/100,wk:+$('wk').value,dan:$('dan').checked,med:+$('scMed').value};
+ const sup0=+$('scSup0').value,sup1=+$('scSup1').value,wkv=o.sp?+$('scWk').value:1;
+ $('scSup0V').textContent=sup0+'万円';$('scSup1V').textContent=sup1+'万円';$('scWkF').style.display=o.sp?'':'none';
+ $('scWkL').textContent=dis?`${nS}の働き方（${nD}が働けない間）`:`残された${nS}の働き方`;
+ const base={type:scType,who:D,from:t,to,forever:dis&&N==='99',surv:+$('surv').value/100,wk:wkv,dan:$('dan').checked,med:+$('scMed').value,sup0,sup1};
  const oo=dis?o:{...o,births:o.births.filter(b=>b<=t)};
- const A=model({...oo,sc:{...base,lump:0,insM:0}}),B=model({...oo,sc:{...base,lump,insM}});
+ const A=model({...oo,sc:{...base,lump:0,insM:0}}),B=model({...oo,sc:{...base,lump,insM}}),Mh=dis?M:model(oo);
  const refP=dis?D:(o.sp?S:'H'),bR=o['by'+refP],nR=refP==='H'?NH:NW,y65=bR+65,yEnd=Math.min(M.Y1,bR+90);
  const at=(R,y)=>R.rows.find(r=>r.y===y);
  const neg=R=>R.rows.find(r=>r.y>=t&&r.fa<0);
- const h65=at(M,y65),a65=at(A,y65),b65=at(B,y65);
+ const h65=at(Mh,y65),a65=at(A,y65),b65=at(B,y65);
  const nLab=dis?(N==='99'?'ずっと':N+'年間'):'';
  $('scHead').textContent=dis?`${nD}が${t}年から${nLab}働けなくなった場合（今の保険あり）`:`${nD}が${t}年に亡くなった場合（今の保険あり）`;
  if(b65&&h65){$('scBig').textContent=`${nR}${65}歳時点 ${man(b65.fa)}`;$('scSub').textContent=`何もなかった場合（${man(h65.fa)}）より ${man(Math.abs(h65.fa-b65.fa))}${b65.fa<=h65.fa?'少ない':'多い'}。保険なしなら ${man(a65.fa)}`}
@@ -1600,7 +1619,7 @@ function renderSc(o,M){
  ].map(([a,b,c])=>`<div><p>${a}</p><b class="num ${c}">${b}</b></div>`).join('');
  // グラフ
  {const svg=$('scc'),W=svg.clientWidth||700,H=320,pl=58,pr=14,pt=16,pb=30,Y1=yEnd;
-  const R=[M,A,B].map(m=>m.rows.filter(r=>r.y<=Y1));
+  const R=[Mh,A,B].map(m=>m.rows.filter(r=>r.y<=Y1));
   const vals=R.flat().map(r=>r.fa);let lo=Math.min(0,...vals),hi=Math.max(...vals,100);
   const raw=(hi-lo)/6,mag=10**Math.floor(Math.log10(raw||1)),step=[1,2,5,10].map(f=>f*mag).find(f=>f>=raw);
   lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
@@ -1617,15 +1636,62 @@ function renderSc(o,M){
  // 表
  $('scTH').textContent=NH;$('scTW').textContent=o.sp?NW:'';
  const n0=v=>Math.abs(v)<0.5?'-':fmt(v);
- $('scCf').innerHTML=B.rows.filter(r=>r.y>=t&&r.y<=yEnd).map(r=>{const a=at(A,r.y),h=at(M,r.y),work=r.netH+r.netW,pub=r.scPub+r.ben,oth=r.income-work-pub-r.scIns;
+ $('scCf').innerHTML=B.rows.filter(r=>r.y>=t&&r.y<=yEnd).map(r=>{const a=at(A,r.y),h=at(Mh,r.y),work=r.netH+r.netW,pub=r.scPub+r.ben,oth=r.income-work-pub-r.scIns;
   return `<tr class="${r.notes.length?'ev':''}"><td>${r.y}</td><td>${(D==='H'&&!dis&&r.y>t)?'-':r.aH+'歳'}</td><td>${o.sp?((D==='W'&&!dis&&r.y>t)?'-':r.aW+'歳'):''}</td><td class="l">${r.notes.join('、')}</td><td>${n0(work)}</td><td>${n0(pub)}</td><td>${n0(r.scIns)}</td><td>${n0(oth)}</td><td>${n0(r.income)}</td><td>${n0(r.spend)}</td><td>${n0(r.scMed+r.scFun)}</td><td class="${r.flow<0?'neg':''}">${fmt(r.flow)}</td><td class="${r.fa<0?'neg':''}"><b>${fmt(r.fa)}</b></td><td class="${a&&a.fa<0?'neg':''}">${a?fmt(a.fa):''}</td><td>${h?fmt(h.fa):''}</td></tr>`}).join('');
+
+ // 毎月・毎年の比較
+ {const key=scType+D+t,cs=$('scCmpY');cs.min=t;cs.max=yEnd;
+  if(key!==scLastKey){cs.value=Math.min(yEnd,t+1);scLastKey=key}
+  let cy=+cs.value;if(cy<t||cy>yEnd){cy=Math.min(yEnd,t+1);cs.value=cy}
+  const h=at(Mh,cy),r=at(B,cy);
+  $('scCmpYV').textContent=`${cy}年（${NH}${cy-o.byH}歳${o.sp?'・'+NW+(cy-o.byW)+'歳':''}）`;
+  if(h&&r){
+   const work=x=>[x.netH,x.netW],rest=x=>x.income-x.netH-x.netW-x.ben-(x.scPub||0)-(x.scIns||0);
+   const sp=x=>{const a={live:x.live,kid:x.kidLive+x.edu,house:x.house,ins:x.ins,fun:x.car+x.leis,sup:x.scSup||0,med:(x.scMed||0)+(x.scFun||0),save:x.save};a.oth=x.spend-Object.values(a).reduce((s,v)=>s+v,0);return a};
+   const SH=sp(h),SR=sp(r);
+   const L=[['sec','収入（手取り）'],
+    ['',NH+'の働いた手取り',h.netH,r.netH],
+    ...(o.sp?[['',NW+'の働いた手取り',h.netW,r.netW]]:[]),
+    ['','児童手当・育休中の給付など',h.ben,r.ben],
+    ['',dis?'傷病手当金・障害年金など':'遺族年金',h.scPub||0,r.scPub||0],
+    ['','年金・退職金・住宅ローン減税',rest(h),rest(r)],
+    ['',dis?'就業不能保険':'死亡保険金（その年だけ）',h.scIns||0,r.scIns||0],
+    ['tot','収入の合計',h.income,r.income],
+    ['sec','支出'],
+    ['','生活費（食費・光熱費など）',SH.live,SR.live],
+    ['','子どもの生活費・教育費',SH.kid,SR.kid],
+    ['','住まい（家賃・ローン・修繕）',SH.house,SR.house],
+    ['','保険料',SH.ins,SR.ins],
+    ['','車・旅行・趣味',SH.fun,SR.fun],
+    ['','育児・家事のサポート（保育延長・シッター・家事代行など）',SH.sup,SR.sup],
+    ['',dis?'治療費などの自己負担':'葬儀などの費用',SH.med,SR.med],
+    ['','その他（結婚援助・介護・住宅購入の諸費用など）',SH.oth,SR.oth],
+    ['','積立（NISAなど）',SH.save,SR.save],
+    ['tot','支出の合計',h.spend,r.spend],
+    ['tot','収支（収入−支出）',h.flow,r.flow]];
+   const m=v=>{const x=v/12;return Math.abs(x)<0.05?'-':(x<0?'▲':'')+Math.abs(x).toFixed(1)},yv=v=>Math.abs(v)<0.5?'-':(v<0?'▲':'')+fmt(Math.abs(v));
+   $('scCmp').innerHTML=`<thead><tr><th>項目（万円）</th><th>何もなかった場合<br>毎月</th><th>年間</th><th>万が一<br>毎月</th><th>年間</th><th>差<br>毎月</th></tr></thead><tbody>`+
+    L.map(([c,lab,a,b])=>c==='sec'?`<tr class="sec"><td colspan="6">${lab}</td></tr>`:`<tr class="${c}"><td>${lab}</td><td>${m(a)}</td><td>${yv(a)}</td><td>${m(b)}</td><td>${yv(b)}</td><td class="${b-a<-0.5?'neg':b-a>0.5?'pos':''}">${Math.abs(b-a)<0.6?'-':(b-a>0?'+':'▲')+Math.abs((b-a)/12).toFixed(1)}</td></tr>`).join('')+'</tbody>';
+   $('scMHead').textContent=`${cy}年の毎月の収支（今の保険あり）`;
+   $('scMBig').textContent=`${h.flow<0?'▲':'+'}${Math.abs(h.flow/12).toFixed(1)}万円 → ${r.flow<0?'▲':'+'}${Math.abs(r.flow/12).toFixed(1)}万円`;
+   $('scMSub').textContent=`収入は毎月 ${(h.income/12).toFixed(1)}万円 → ${(r.income/12).toFixed(1)}万円、支出は毎月 ${(h.spend/12).toFixed(1)}万円 → ${(r.spend/12).toFixed(1)}万円`;
+   const k5=r.kidsAges.filter(a=>a<=5).length,k12=r.kidsAges.filter(a=>a>=6&&a<=12).length,inP=dis?(cy>=t&&cy<=to):true;
+   const lastKid=(o.births.length?Math.max(...(dis?o.births:o.births.filter(b=>b<=t))):0)+12;
+   const wkTxt=!o.sp||wkv>=1?'':(cy<=lastKid&&inP?`${nS}は時短勤務で収入が${Math.round(wkv*10)}割（末子が小学校を卒業する${lastKid}年まで）。`:`${nS}の時短勤務は${lastKid}年までの前提で、この年はフルタイムに戻っています。`);
+   const supM=(SR.sup/12);
+   $('scCare').innerHTML=`<b>育児・家事の負担（${cy}年）</b><br>`+(!o.sp&&!dis?'お子さまの生活は、遺族年金と貯蓄でまかなう前提です。':
+    (inP&&(k5||k12)?`未就学のお子さま${k5}人・小学生${k12}人。${dis?`${nD}が療養中で、`:`ひとり親になり、`}これまで2人で分けていた送り迎え・急な発熱・家事を${dis?'ほぼ'+nS+'が':nS+'が1人で'}担います。保育の延長・病児保育・シッター・家事代行などの費用として<b>月${supM.toFixed(1)}万円</b>を見込んでいます。`:(k5||k12?'この年は療養の期間外のため、サポート費は見込んでいません。':'この年は小学生以下のお子さまがいないため、サポート費は見込んでいません。')))+
+    (wkTxt?'<br>'+wkTxt:'')+
+    `<br><span style="font-size:13px;color:var(--sub)">どちらの親に万が一があっても、同じ前提（生活費の割合・サポート費・働き方）で計算しています。収入のない親が亡くなった場合も、その人が担っていた育児・家事を外に頼る費用がかかります。</span>`;
+  }
+ }
  const J=PD.J;
  $('scNote').textContent=dis
-  ?`働けない間、${nD}の給与の代わりに${J.pub?'病気休暇（90日）と休職中の給与（8割）、そのあと傷病手当金':J.kosei?'傷病手当金（給与の約3分の2）':'公的な休業補償はありません。その間の収入はなく'}${J.kosei||J.pub?'を1年6か月まで受け取り':''}、そのあとも働けない場合は障害年金2級を受け取る前提。就業不能保険は月${insM}万円（「病気・ケガへの備え」の「加入中の就業不能保障」）。働けない間、${nD}名義の積立は止めます。`
-  :(o.sp?`生活費は今の${$('surv').value}%、${nS}の働き方は「${$('wk').selectedOptions[0].text}」、団信は${$('dan').checked?'あり':'なし'}、死亡保険は${fmt(lump)}万円。いずれも上の「必要保障額」の設定を使っています。`:`お子さまの生活費（今の3割）と教育費・住まいを、遺族年金と貯蓄でまかなう前提です。死亡保険は${fmt(lump)}万円（上の「必要保障額」の設定）。`);
+  ?`働けない間、${nD}の給与の代わりに${J.pub?'病気休暇（90日）と休職中の給与（8割）、そのあと傷病手当金':J.kosei?'傷病手当金（給与の約3分の2）':'公的な休業補償はありません。その間の収入はなく'}${J.kosei||J.pub?'を1年6か月まで受け取り':''}、そのあとも働けない場合は障害年金2級を受け取る前提。就業不能保険は月${insM}万円（「病気・ケガへの備え」の「加入中の就業不能保障」）。働けない間は、${o.sp?nS+'の働き方と':''}育児・家事のサポート費もこのコーナーの設定で見込みます。働けない間、${nD}名義の積立は止めます。`
+  :(o.sp?`生活費は今の${$('surv').value}%、団信は${$('dan').checked?'あり':'なし'}、死亡保険は${fmt(lump)}万円（上の「必要保障額」の設定）。${nS}の働き方と育児・家事のサポート費は、このコーナーの設定を使います。`:`お子さまの生活費（今の3割）と教育費・住まいを、遺族年金と貯蓄でまかなう前提です。死亡保険は${fmt(lump)}万円（上の「必要保障額」の設定）。`);
  $('scFoot').textContent=dis
   ?'公的な給付は、傷病手当金（給与の約3分の2・通算1年6か月まで）、公務員は病気休暇・休職中の給与、そのあとは障害年金2級（令和8年度の額・子の加算、厚生年金の方は報酬比例分と配偶者の加算を含む概算）。障害の等級や認定は個別に決まり、1級・3級や非該当の場合は金額が変わります。「ずっと」の場合は退職金を受け取らず、65歳からの老齢年金は障害年金と同じ程度に下がる前提です。働けない間も社会保険料はかかりますが、この計算には入れていません。治療費は高額療養費で抑えられる前提の目安です。'
-  :'遺族年金は上の「必要保障額」と同じ計算（令和8年度の額、2025年改正にあわせた遺族厚生年金の終了時期）。亡くなった年に葬儀などの費用150万円、死亡退職金（勤続年数に応じた概算）と死亡保険金を受け取る前提。亡くなった方名義の積立は止め、それまでに積み立てた分はそのまま運用します。';
+  :(oo.births&&oo.births.length<o.births.length?`「何もなかった場合」も、亡くなった年までに生まれている（または妊娠中の）お子さまで計算して比べています。`:'')+'遺族年金は上の「必要保障額」と同じ計算（令和8年度の額、2025年改正にあわせた遺族厚生年金の終了時期）。亡くなった年に葬儀などの費用150万円、死亡退職金（勤続年数に応じた概算）と死亡保険金を受け取る前提。亡くなった方名義の積立は止め、それまでに積み立てた分はそのまま運用します。';
 }
 document.getElementById('scType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scType=b.dataset.v;render()});
 document.getElementById('scWho').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;scWho=b.dataset.v;render()});
