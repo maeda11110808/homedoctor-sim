@@ -63,8 +63,8 @@ window.GA_ID='G-XXXXXXXXXX';
 </header>
 
 <style>
-.top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:901px){.top .ctrl{display:block;column-count:2;column-gap:36px}.top .ctrl>*{break-inside:avoid;margin:0 0 14px}.top .ctrl>h3{break-after:avoid}.top .ctrl>.lead{column-span:all}.top .ctrl>#spBox,.top .ctrl>#acctList{break-inside:auto}.top .ctrl #spBox>*,.top .ctrl .acct,.top .ctrl .wkbox{break-inside:avoid}}
 .ctrl{background:var(--panel);border:2px solid var(--line);border-radius:26px;box-shadow:0 8px 24px rgba(255,111,142,.08);padding:20px 20px 12px;display:flex;flex-direction:column;gap:14px}
 .ctrl h3{margin:6px 0 0;font-size:14px;color:var(--pink);font-weight:900}
 .f{display:flex;flex-direction:column;gap:4px}
@@ -190,7 +190,7 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 <section class="band alt needBuy">
 <div class="wrap">
 <h2 id="cmpT">35年返済と50年返済</h2>
-<p class="sub">同じ借入額で返済期間だけを変えた場合。それ以外の条件は左の設定のままです。</p>
+<p class="sub">同じ借入額で返済期間だけを変えた場合。それ以外の条件は上の設定のままです。</p>
 <div class="cmp" id="cmp"></div>
 </div>
 </section>
@@ -634,10 +634,40 @@ window.addEventListener('load',()=>setTimeout(render,50));
 <tr class="grp"><th colspan="5" class="g0">年齢とできごと</th><th colspan="4" class="g1">収入（手取り）</th><th colspan="6" class="g2">支出</th><th colspan="5" class="g3">お金の残り</th></tr>
 <tr><th>年</th><th data-n="H"></th><th data-n="W"></th><th>お子さま</th><th class="l">できごと</th><th data-n="H"></th><th data-n="W"></th><th>その他</th><th>合計</th><th>生活費</th><th>住まい</th><th>教育費</th><th>その他</th><th>積立</th><th>合計</th><th>年間収支</th><th>預貯金</th><th>運用資産</th><th>合計</th><th>ローン残高</th></tr>
 </thead><tbody id="cf"></tbody></table></div>
-<p class="sub" style="margin-top:8px">年収の推移はお仕事ごとの目安（公務員は55歳で昇給停止・61歳から7割・65歳退職、会社員は50〜52歳で昇給停止・60歳で退職金・65歳まで再雇用で6割、自営業は70歳まで）を初期値にしています。給与が下がる年齢・下がったあとの給与・仕事をやめる年齢は、左の「定年・再雇用」でお勤め先にあわせて変えられます。年金は平均年収と加入年数からの概算に、将来の目減りを見込んで9割で計算。出産は5月、育休中は給与の代わりに育児休業給付（最初の180日は67%、28日間13%上乗せ、その後50%）。もう一方の親も出産時に1か月半の育休。「その他」は児童手当・育休中の給付金・退職金・年金・住宅ローン控除です。</p>
+<p class="sub" style="margin-top:8px">年収の推移はお仕事ごとの目安（公務員は55歳で昇給停止・61歳から7割・65歳退職、会社員は50〜52歳で昇給停止・60歳で退職金・65歳まで再雇用で6割、自営業は70歳まで）を初期値にしています。給与が下がる年齢・下がったあとの給与・仕事をやめる年齢は、上の「定年・再雇用」でお勤め先にあわせて変えられます。年金は平均年収と加入年数からの概算に、将来の目減りを見込んで9割で計算。出産は5月、育休中は給与の代わりに育児休業給付（最初の180日は67%、28日間13%上乗せ、その後50%）。もう一方の親も出産時に1か月半の育休。「その他」は児童手当・育休中の給付金・退職金・年金・住宅ローン控除です。</p>
 </details>
 </div>
 </section>
+<section class="band alt" id="scSec">
+<div class="wrap">
+<h2>万が一のときのキャッシュフロー</h2>
+<p class="sub">亡くなった場合や、病気・ケガで長く働けなくなった場合に、毎年の家計と金融資産がどう変わるかを「何もなかった場合」と並べて確かめます。単位は万円。</p>
+<div class="tx-grid" style="margin-top:16px">
+<div class="tx-in">
+<div class="f"><label>どんな場合</label><div class="seg" id="scType"><button type="button" data-v="death">亡くなった場合</button><button type="button" data-v="dis">働けなくなった場合</button></div></div>
+<div class="f"><label>対象</label><div class="seg" id="scWho"><button type="button" data-v="H">ご本人</button><button type="button" data-v="W">配偶者</button></div></div>
+<div class="f"><label for="scY">起きる年 <b id="scYV" class="num"></b></label><input type="range" id="scY" min="2026" max="2060" step="1" value="2030"></div>
+<div class="f" id="scNF"><label for="scN">働けない期間</label><select id="scN"><option value="1">1年</option><option value="2">2年</option><option value="3" selected>3年</option><option value="5">5年</option><option value="10">10年</option><option value="99">ずっと（仕事に戻らない）</option></select></div>
+<div class="f" id="scMedF"><label for="scMed">治療費などの自己負担（年） <b id="scMedV" class="num"></b></label><input type="range" id="scMed" min="0" max="150" step="5" value="30"></div>
+<p class="sub" id="scNote" style="font-size:13px"></p>
+</div>
+<div class="tx-out">
+<div class="tx-hero"><p class="l" id="scHead"></p><p class="v num" id="scBig"></p><p class="l" id="scSub"></p></div>
+<div class="tx-kpi" id="scKpi"></div>
+<svg id="scc" role="img" aria-label="万が一の場合の金融資産の推移" style="width:100%;height:320px;display:block"></svg>
+<div class="leg"><span><i style="background:#b9b3c9"></i>何もなかった場合</span><span><i style="background:var(--sky)"></i>万が一（今の保険あり）</span><span><i style="background:var(--pink)"></i>万が一（保険なし）</span></div>
+</div>
+</div>
+<details open style="margin-top:16px"><summary>年ごとの表をとじる／ひらく</summary>
+<div class="scroll cfw"><table class="cft"><thead>
+<tr class="grp"><th colspan="4" class="g0">年齢とできごと</th><th colspan="5" class="g1">収入（今の保険あり）</th><th colspan="2" class="g2">支出</th><th colspan="4" class="g3">お金の残り（金融資産）</th></tr>
+<tr><th>年</th><th id="scTH"></th><th id="scTW"></th><th class="l">できごと</th><th>働いた手取り</th><th>公的な給付</th><th>保険金</th><th>年金・退職金など</th><th>合計</th><th>合計</th><th>うち治療費・葬儀</th><th>年間収支</th><th>今の保険あり</th><th>保険なし</th><th>何もなかった場合</th></tr>
+</thead><tbody id="scCf"></tbody></table></div>
+</details>
+<p class="sub" id="scFoot" style="margin-top:8px"></p>
+</div>
+</section>
+
 
 <style>
 .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
@@ -663,7 +693,7 @@ input[type=text]{background:#fdf1f5;border:2px solid var(--line);border-radius:1
 .reset{min-height:44px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;margin-top:6px}
 .seg button:disabled{opacity:.4;cursor:not-allowed}
 .jump{display:none}
-@media(max-width:860px){.jump{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;background:var(--pink);color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:12px 26px;min-height:48px;box-shadow:0 6px 18px rgba(255,111,142,.35)}.jump.on{display:inline-flex;align-items:center}}
+@media(min-width:0px){.jump{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;background:var(--pink);color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:12px 26px;min-height:48px;box-shadow:0 6px 18px rgba(255,111,142,.35)}.jump.on{display:inline-flex;align-items:center}}
 #res{scroll-margin-top:12px}
 </style>
 <style>
@@ -1111,6 +1141,16 @@ function model(o,termOverride){
  if(o.perf==='new_std'&&BUY>=2028)cap=0;
  const dedYears=pf[3];
  const AC=o.accts.filter(a=>acctUse(o,a)).map(a=>({...a,bal:0}));let dedBal=0;
+ // 万が一のシナリオ（o.sc）
+ const sc=o.sc,scD=sc?sc.who:'',scS=scD==='H'?'W':'H',PX=sc?(scD==='H'?PH:PW):null,scT=sc?sc.from:99999,scEnd=sc&&sc.type==='dis'?sc.to:99999;
+ let scLastKid=0,scYoungB=0,scEmpD=0,scDeathSev=0,scC=0,scGt=0;
+ if(sc&&sc.type==='death'){
+  const aDt=scT-o['by'+scD],nk=o.births.length;scYoungB=nk?o.births[nk-1]:0;scLastKid=nk?scYoungB+12:0;
+  scEmpD=PX.J.kosei&&o['inc'+scD]>0?PX.avg/12*5.481/1000*Math.max(300,(aDt-22)*12)*.75:0;
+  scDeathSev=(o['inc'+scD]>0&&aDt<PX.J.ret&&PX.J.sevR)?PX.sev*sevFrac(Math.max(0,aDt-22))*(gross(o,scD,aDt)/(PX.peakG||1)):0;
+  scC=sc.dan&&BUY&&scT>=BUY?(o.owner===scD?1:o.owner==='pair'?.5:0):0;
+ }
+ if(sc&&sc.type==='dis')scGt=gross(o,scD,scT-o['by'+scD]);
  let cash=o.cash,inv=0,pot=0,prevDed=0;const rows=[];
  for(let y=Y0;y<=Y1;y++){
   const aH=y-BH,aW=y-BW,i=y-Y0;
@@ -1118,33 +1158,57 @@ function model(o,termOverride){
   const lv=leave(o,y,gH,gW);
   gH=Math.max(0,gH-lv.H);gW=Math.max(0,gW-lv.W);
   const kidsAges=o.births.map(b=>y-b).filter(a=>a>=0);
+  const inD=!!sc&&sc.type==='death'&&y>=scT,inX=!!sc&&sc.type==='dis'&&y>=scT&&y<=scEnd;
+  let scPub=0,scIns=0,scMed=0,scFun=0;
+  const n18=kidsAges.filter(a=>a<=18).length,kisoK=84.73+24.38*Math.min(n18,2)+8.13*Math.max(n18-2,0);
+  if(inD){
+   if(scD==='H')gH=0;else gW=0;
+   if(o.sp&&sc.wk<1&&y<=scLastKid){if(scS==='H')gH*=sc.wk;else gW*=sc.wk}
+   const aS=y-o['by'+scS],nk=o.births.length;let kosei=0;
+   if(scEmpD){if(o.sp){if(aS<65){if(nk&&n18)kosei=scEmpD;else if(nk&&y<=scYoungB+23)kosei=scEmpD;else if(!nk&&((scT-o['by'+scS])>=60||y<scT+5))kosei=scEmpD}}else if(n18)kosei=scEmpD}
+   scPub=(n18?kisoK:0)+kosei;
+   if(y===scT){scIns=sc.lump;scFun=150}
+  }
+  if(inX){
+   const k=y-scT,J=PX.J,mg=scGt/16.5,ns=net(scGt)/12,aX=y-o['by'+scD];
+   if(scD==='H')gH=0;else gW=0;
+   let b=0;
+   for(let mo=12*k;mo<12*k+12;mo++){
+    if(mo<18){if(J.pub)b+=mo<3?ns:mo<15?net(scGt*.8)/12:mg*2/3;else if(J.kosei)b+=mg*2/3}
+    else if(aX<65)b+=(kisoK+(J.kosei&&scGt>0?PX.avg/12*5.481/1000*300+(o.sp?24.38:0):0))/12;
+   }
+   scPub=b;scIns=sc.insM*12;scMed=sc.med;
+  }
+  const aR=inD&&scD==='H'&&o.sp?aW:aH;
   let kb=0;kidsAges.forEach((a,k)=>{const rank=kidsAges.filter(x=>x<=22&&x>a).length+1;if(a<=18)kb+=rank>=3?36:(a<=2?18:12)});
   const ben=kb+lv.bH+lv.bW;
-  const sevH=(PH.J.sevAge&&aH===PH.J.sevAge)?PH.sev:0,sevW=(o.sp&&PW.J.sevAge&&aW===PW.J.sevAge)?PW.sev:0;
-  const penH=aH>=65?PH.pen:0,penW=o.sp&&aW>=65?PW.pen:0;
-  const bal=!BUY||y<BUY?0:(ln.bal[y]??0);
+  let sevH=(PH.J.sevAge&&aH===PH.J.sevAge)?PH.sev:0,sevW=(o.sp&&PW.J.sevAge&&aW===PW.J.sevAge)?PW.sev:0;
+  let penH=aH>=65?PH.pen:0,penW=o.sp&&aW>=65?PW.pen:0;
+  if(inD){if(scD==='H'){sevH=y===scT?scDeathSev:0;penH=0}else{sevW=y===scT?scDeathSev:0;penW=0}}
+  if(sc&&sc.type==='dis'&&sc.forever&&y>=scT){const dp=(84.73+(PX.J.kosei&&scGt>0?PX.avg/12*5.481/1000*300:0))*.9;if(scD==='H'){sevH=0;penH=penH?Math.min(penH,dp):0}else{sevW=0;penW=penW?Math.min(penW,dp):0}}
+  let bal=!BUY||y<BUY?0:(ln.bal[y]??0);if(inD&&scC)bal*=1-scC;
   const ded=(cap>0&&BUY&&y>=BUY&&y<BUY+dedYears)?Math.min(bal,cap)*.007:0;
   const dedPaid=prevDed;prevDed=ded;
-  const income=net(gH)+net(gW)+ben+sevH+sevW+penH+penW+dedPaid;
+  const income=net(gH)+net(gW)+ben+sevH+sevW+penH+penW+dedPaid+scPub+scIns;
   const infl=1.01**i;
-  const live=o.live*12*infl*(aH>65?.85:1);
+  const live=o.live*12*infl*(aR>65?.85:1)*(inD?(o.sp?sc.surv:(kidsAges.some(a=>a<=22)?.3:0)):1);
   const kidLive=24*infl*kidsAges.filter(a=>a<=22).length;
   const edu=kidsAges.reduce((s,a)=>s+eduCost(a,o),0);
   const rentY=o.rent*12+(i%2===1?o.rent:0);
   const rent=!BUY||y<BUY?rentY:(y===BUY?o.rent*11:0);
-  const loanPay=ln.pay[y]||0;
+  const loanPay=(ln.pay[y]||0)*(inD&&scC?1-scC:1);
   const keepBase=o.loan*.0055;
   const keep=BUY&&y>=BUY?(y===BUY?keepBase/12:keepBase):0;
   const costs=BUY&&y===BUY?o.loan*.05:0;
   const hev=BUY?({[BUY+15]:150,[BUY+30]:250,[BUY+35]:300}[y]||0):0;
-  const ins=aH<=65?o.insM*12:0;
-  const car=o.car?(((i%10===6)&&aH<=70)?300:0)+(aH<=80?40:0):0;
-  const leis=(aH<=80?64:0)+10;
-  const care=aH===80?542:0;
+  const ins=(aR<=65?o.insM*12:0)*(inD?(o.sp?.5:0):1);
+  const car=o.car&&!(inD&&!o.sp)?(((i%10===6)&&aR<=70)?300:0)+(aR<=80?40:0):0;
+  const leis=((aR<=80?64:0)+10)*(inD?(o.sp?sc.surv:0):1);
+  const care=aR===80?542:0;
   const wed=o.births.reduce((s,b)=>s+(y===b+28?150:0),0);
-  let nisa=0;AC.forEach(a=>{a.acc=y>=Y0&&y<Y0+a.yrs;a.c=a.acc?a.m*12:0;nisa+=a.c});
+  let nisa=0;AC.forEach(a=>{a.acc=y>=Y0&&y<Y0+a.yrs;a.c=a.acc&&!((inD||inX)&&a.who===scD)?a.m*12:0;nisa+=a.c});
   const toPot=o.dedInv?dedPaid:0;
-  const spend=live+kidLive+edu+rent+loanPay+keep+costs+hev+ins+car+leis+care+wed+nisa+toPot;
+  const spend=live+kidLive+edu+rent+loanPay+keep+costs+hev+ins+car+leis+care+wed+nisa+toPot+scMed+scFun;
   const flow=income-spend;
   cash+=flow;
   inv=0;AC.forEach(a=>{const age=y-(a.who==='H'?o.byH:o.byW);
@@ -1155,6 +1219,9 @@ function model(o,termOverride){
   const notes=[];
   o.births.forEach((b,k)=>{if(y===b)notes.push(`第${k+1}子誕生`);if(y===b+6)notes.push(`第${k+1}子小学校`);if(y===b+12)notes.push(`第${k+1}子中学校`);if(y===b+15)notes.push(`第${k+1}子高校`);if(y===b+18&&o.univ!=='no')notes.push(`第${k+1}子大学入学`);if(y===b+28)notes.push(`第${k+1}子結婚援助`)});
   if(lv.H>0&&o.lvWho==='H')notes.push(NH+'育休');if(lv.W>0&&o.lvWho!=='H')notes.push(NW+(o.lvWho==='none'?'産休':'育休'));
+  if(sc&&y===scT)notes.push((scD==='H'?NH:NW)+(sc.type==='death'?'が亡くなる':'が働けなくなる'));
+  if(inX&&y===scEnd&&scEnd<o['by'+scD]+64)notes.push((scD==='H'?NH:NW)+'が翌年に仕事へ復帰');
+  if(inD&&y===scT&&scC)notes.push(scC===1?'団信でローンがなくなる':'団信でローンが半分に');
   if(BUY&&y===BUY)notes.push('住宅購入');
   AC.forEach(a=>{if(y===Y0+a.yrs&&a.m>0)notes.push(`${a.who==='H'?NH:NW}の${ATYPE[a.type]}積立終了`+({keep:'',bond:'・債券へ',cash:a.type==='ideco'?'':'・預貯金へ'})[a.after])});
   if(o.car&&i%10===6&&aH<=70)notes.push('車の買替');
@@ -1167,7 +1234,7 @@ function model(o,termOverride){
   if(loanPay>0&&!(ln.pay[y+1]))notes.push('ローン完済');
   if(hev)notes.push(y===BUY+35?'リフォーム':'住宅メンテナンス');
   if(care)notes.push('介護費用');
-  rows.push({y,aH,aW,income,spend,loanPay,edu,flow,cash,inv,fa:cash+inv,bal,ded:dedPaid,pot,netH:net(gH),netW:net(gW),ben,kb,bH:lv.bH,bW:lv.bW,sevH,sevW,penH,penW,live,kidLive,car,leis,ins,ev:hev+care+wed,hev,care,wed,rentY,loanPay,keep:keepBase,kidsAges,house:rent+loanPay+keep+costs+hev,save:nisa+toPot,notes});
+  rows.push({y,aH,aW,income,spend,loanPay,edu,flow,cash,inv,fa:cash+inv,bal,ded:dedPaid,pot,netH:net(gH),netW:net(gW),ben,kb,bH:lv.bH,bW:lv.bW,sevH,sevW,penH,penW,live,kidLive,car,leis,ins,ev:hev+care+wed,hev,care,wed,rentY,loanPay,keep:keepBase,kidsAges,house:rent+loanPay+keep+costs+hev,save:nisa+toPot,scPub,scIns,scMed,scFun,notes});
  }
  const r65=rows.find(r=>r.aH===65)||rows[0];
  return {rows,ln,rate,r65,PH,PW,cap,dedYears,Y1};
@@ -1438,6 +1505,7 @@ function render(){
  const death=renderHokan(o,M);
  if(o.buy)renderLoanChecks(o,M);
  const md=renderMed(o,M,death);
+ renderSc(o,M);
  // キャッシュフロー表
  const kidTxt=r=>r.kidsAges.length?r.kidsAges.map(a=>a+'歳').join('・'):'';
  const n0=v=>Math.abs(v)<0.5?'-':fmt(v);
@@ -1496,6 +1564,71 @@ function acctsLine(o){const A=o.accts.filter(a=>a.m>0&&acctUse(o,a));return A.ma
 $('acctAdd').addEventListener('click',()=>{const L=readAccts();if(L.length>=8)return;L.push({who:L.some(a=>a.who==='H')&&$('sp').checked?'W':'H',type:'nisa',m:1,yrs:25,ret:5,after:'keep',bond:1.5});buildAccts(L);render()});
 $('acctList').addEventListener('input',e=>{if(!e.target.closest('#acctList'))return;render()});
 $('acctList').addEventListener('click',e=>{const b=e.target.closest('.a-del');if(!b)return;b.closest('.acct').remove();render()});
+
+
+// ===== 万が一のときのキャッシュフロー =====
+let scType='death',scWho='H';
+function renderSc(o,M){
+ const D=o.sp?scWho:'H',S=D==='H'?'W':'H',nD=D==='H'?NH:NW,nS=S==='H'?NH:NW,bD=o['by'+D],PD=D==='H'?M.PH:M.PW,dis=scType==='dis';
+ document.querySelectorAll('#scType button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===scType));
+ document.querySelectorAll('#scWho button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===D);b.textContent=b.dataset.v==='H'?NH:NW;b.disabled=!o.sp&&b.dataset.v==='W'});
+ $('scNF').style.display=$('scMedF').style.display=dis?'':'none';
+ const lastT=Math.max(Y0,dis?bD+Math.min(PD.J.ret,65)-1:bD+64),sl=$('scY');sl.min=Y0;sl.max=lastT;
+ let t=+sl.value;if(t<Y0||t>lastT){t=Math.min(lastT,Y0+4);sl.value=t}
+ $('scYV').textContent=`${t}年（${nD}${t-bD}歳）`;$('scMedV').textContent=$('scMed').value+'万円';
+ const N=$('scN').value,to=dis?(N==='99'?bD+64:t+(+N)-1):0;
+ const lump=+$('have').value,insM=+$('haveM').value;
+ const base={type:scType,who:D,from:t,to,forever:dis&&N==='99',surv:+$('surv').value/100,wk:+$('wk').value,dan:$('dan').checked,med:+$('scMed').value};
+ const oo=dis?o:{...o,births:o.births.filter(b=>b<=t)};
+ const A=model({...oo,sc:{...base,lump:0,insM:0}}),B=model({...oo,sc:{...base,lump,insM}});
+ const refP=dis?D:(o.sp?S:'H'),bR=o['by'+refP],nR=refP==='H'?NH:NW,y65=bR+65,yEnd=Math.min(M.Y1,bR+90);
+ const at=(R,y)=>R.rows.find(r=>r.y===y);
+ const neg=R=>R.rows.find(r=>r.y>=t&&r.fa<0);
+ const h65=at(M,y65),a65=at(A,y65),b65=at(B,y65);
+ const nLab=dis?(N==='99'?'ずっと':N+'年間'):'';
+ $('scHead').textContent=dis?`${nD}が${t}年から${nLab}働けなくなった場合（今の保険あり）`:`${nD}が${t}年に亡くなった場合（今の保険あり）`;
+ if(b65&&h65){$('scBig').textContent=`${nR}${65}歳時点 ${man(b65.fa)}`;$('scSub').textContent=`何もなかった場合（${man(h65.fa)}）より ${man(Math.abs(h65.fa-b65.fa))}${b65.fa<=h65.fa?'少ない':'多い'}。保険なしなら ${man(a65.fa)}`}
+ else{const r=B.rows[B.rows.length-1];$('scBig').textContent=man(r.fa);$('scSub').textContent=`${r.y}年時点`}
+ const nA=neg(A),nB=neg(B),minB=B.rows.filter(r=>r.y>=t).reduce((a,r)=>r.fa<a.fa?r:a,{fa:Infinity,y:t});
+ const sumIns=B.rows.reduce((s,r)=>s+r.scIns,0),sumPub=B.rows.filter(r=>r.y>=t).reduce((s,r)=>s+r.scPub,0);
+ $('scKpi').innerHTML=[
+  ['金融資産がマイナスになる年（保険なし）',nA?nA.y+'年':'なし',nA?'neg':'pos'],
+  ['金融資産がマイナスになる年（今の保険あり）',nB?nB.y+'年':'なし',nB?'neg':'pos'],
+  ['いちばん少ない年（今の保険あり）',minB.fa===Infinity?'-':`${minB.y}年 ${man(minB.fa)}`,minB.fa<0?'neg':''],
+  [dis?'公的な給付の合計（傷病手当金・障害年金など）':'遺族年金の合計',man(sumPub),''],
+  [dis?'就業不能保険の合計':'死亡保険金（団信を除く）',man(sumIns),'']
+ ].map(([a,b,c])=>`<div><p>${a}</p><b class="num ${c}">${b}</b></div>`).join('');
+ // グラフ
+ {const svg=$('scc'),W=svg.clientWidth||700,H=320,pl=58,pr=14,pt=16,pb=30,Y1=yEnd;
+  const R=[M,A,B].map(m=>m.rows.filter(r=>r.y<=Y1));
+  const vals=R.flat().map(r=>r.fa);let lo=Math.min(0,...vals),hi=Math.max(...vals,100);
+  const raw=(hi-lo)/6,mag=10**Math.floor(Math.log10(raw||1)),step=[1,2,5,10].map(f=>f*mag).find(f=>f>=raw);
+  lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+  const x=y=>pl+(y-Y0)/(Y1-Y0)*(W-pl-pr),yy=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  let g='';
+  for(let v=lo;v<=hi;v+=step)g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy(v)}" y2="${yy(v)}" stroke="${v===0?'#d8c6d4':'#f3e6ee'}"/><text x="${pl-8}" y="${yy(v)+4}" text-anchor="end" font-size="12" fill="#8a809f">${Math.abs(v)>=10000?(v/10000)+'億':fmt(v)}</text>`;
+  for(let y=Math.ceil((Y0+1)/10)*10;y<=Y1;y+=10)g+=`<text x="${x(y)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#8a809f">${y}</text>`;
+  g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${pt}" y2="${H-pb}" stroke="#e0546e" stroke-dasharray="3 4"/><text x="${x(t)+5}" y="${pt+12}" font-size="12" fill="#e0546e">${dis?'働けなくなる':'万一'}</text>`;
+  if(dis&&to<bD+64&&to<Y1)g+=`<line x1="${x(to+1)}" x2="${x(to+1)}" y1="${pt}" y2="${H-pb}" stroke="#2bb58a" stroke-dasharray="3 4"/><text x="${x(to+1)+5}" y="${pt+28}" font-size="12" fill="#2bb58a">復帰</text>`;
+  const pl_=(rows,c,w,d)=>`<polyline points="${rows.map(r=>`${x(r.y).toFixed(1)},${yy(r.fa).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+  g+=pl_(R[0],'#b9b3c9',2,'5 4')+pl_(R[1],'#ff6f8e',2.5,'')+pl_(R[2],'#3fb0e0',3,'');
+  if(b65&&y65<=Y1)g+=`<circle cx="${x(y65)}" cy="${yy(b65.fa)}" r="5" fill="#3fb0e0"/><text x="${x(y65)}" y="${yy(b65.fa)-10}" text-anchor="middle" font-size="12" font-weight="700" fill="#3b3355">${fmt(b65.fa)}万円</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;}
+ // 表
+ $('scTH').textContent=NH;$('scTW').textContent=o.sp?NW:'';
+ const n0=v=>Math.abs(v)<0.5?'-':fmt(v);
+ $('scCf').innerHTML=B.rows.filter(r=>r.y>=t&&r.y<=yEnd).map(r=>{const a=at(A,r.y),h=at(M,r.y),work=r.netH+r.netW,pub=r.scPub+r.ben,oth=r.income-work-pub-r.scIns;
+  return `<tr class="${r.notes.length?'ev':''}"><td>${r.y}</td><td>${(D==='H'&&!dis&&r.y>t)?'-':r.aH+'歳'}</td><td>${o.sp?((D==='W'&&!dis&&r.y>t)?'-':r.aW+'歳'):''}</td><td class="l">${r.notes.join('、')}</td><td>${n0(work)}</td><td>${n0(pub)}</td><td>${n0(r.scIns)}</td><td>${n0(oth)}</td><td>${n0(r.income)}</td><td>${n0(r.spend)}</td><td>${n0(r.scMed+r.scFun)}</td><td class="${r.flow<0?'neg':''}">${fmt(r.flow)}</td><td class="${r.fa<0?'neg':''}"><b>${fmt(r.fa)}</b></td><td class="${a&&a.fa<0?'neg':''}">${a?fmt(a.fa):''}</td><td>${h?fmt(h.fa):''}</td></tr>`}).join('');
+ const J=PD.J;
+ $('scNote').textContent=dis
+  ?`働けない間、${nD}の給与の代わりに${J.pub?'病気休暇（90日）と休職中の給与（8割）、そのあと傷病手当金':J.kosei?'傷病手当金（給与の約3分の2）':'公的な休業補償はありません。その間の収入はなく'}${J.kosei||J.pub?'を1年6か月まで受け取り':''}、そのあとも働けない場合は障害年金2級を受け取る前提。就業不能保険は月${insM}万円（「病気・ケガへの備え」の「加入中の就業不能保障」）。働けない間、${nD}名義の積立は止めます。`
+  :(o.sp?`生活費は今の${$('surv').value}%、${nS}の働き方は「${$('wk').selectedOptions[0].text}」、団信は${$('dan').checked?'あり':'なし'}、死亡保険は${fmt(lump)}万円。いずれも上の「必要保障額」の設定を使っています。`:`お子さまの生活費（今の3割）と教育費・住まいを、遺族年金と貯蓄でまかなう前提です。死亡保険は${fmt(lump)}万円（上の「必要保障額」の設定）。`);
+ $('scFoot').textContent=dis
+  ?'公的な給付は、傷病手当金（給与の約3分の2・通算1年6か月まで）、公務員は病気休暇・休職中の給与、そのあとは障害年金2級（令和8年度の額・子の加算、厚生年金の方は報酬比例分と配偶者の加算を含む概算）。障害の等級や認定は個別に決まり、1級・3級や非該当の場合は金額が変わります。「ずっと」の場合は退職金を受け取らず、65歳からの老齢年金は障害年金と同じ程度に下がる前提です。働けない間も社会保険料はかかりますが、この計算には入れていません。治療費は高額療養費で抑えられる前提の目安です。'
+  :'遺族年金は上の「必要保障額」と同じ計算（令和8年度の額、2025年改正にあわせた遺族厚生年金の終了時期）。亡くなった年に葬儀などの費用150万円、死亡退職金（勤続年数に応じた概算）と死亡保険金を受け取る前提。亡くなった方名義の積立は止め、それまでに積み立てた分はそのまま運用します。';
+}
+document.getElementById('scType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scType=b.dataset.v;render()});
+document.getElementById('scWho').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;scWho=b.dataset.v;render()});
 
 $('presets').innerHTML=PRESETS.map(([n],i)=>`<button type="button" data-i="${i}">${n}</button>`).join('');
 ['H','W'].forEach(P=>$('job'+P).addEventListener('input',()=>{const J=JOBS[$('job'+P).value];$('la'+P).value=J.lateAge;$('lr'+P).value=Math.round(J.late*100);$('rt'+P).value=J.ret;}));
