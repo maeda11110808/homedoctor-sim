@@ -88,6 +88,7 @@ select{background:#fdf1f5;border:2px solid var(--line);border-radius:14px;paddin
 .kpi p:first-child{font-size:13px;color:var(--sub)}
 .kpi p:last-child{font-size:clamp(18px,1.9vw,23px);font-weight:900;overflow-wrap:anywhere}
 .kpi .warn{color:var(--pink)}
+.nsum{margin-top:6px;font-size:14px;background:#effaf5;border-radius:12px;padding:8px 12px;color:#2a6b57}.nsum b{font-size:17px;color:#1f8a6a}
 .mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
 @media(max-width:620px){.mix{grid-template-columns:1fr}}
 .mix>div{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:12px 14px}
@@ -148,7 +149,7 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 <div class="f"><label for="cash">今の預貯金 <b id="cashV" class="num"></b></label><input type="range" id="cash" min="0" max="5000" step="50"></div>
 <div class="f"><label for="nisa">NISAなどの積立（月・世帯） <b id="nisaV" class="num"></b></label><input type="range" id="nisa" min="0" max="20" step="0.5"></div>
 <div class="f"><label for="ret">運用利回り（積立中・年） <b id="retV" class="num"></b></label><input type="range" id="ret" min="0" max="8" step="0.5"></div>
-<div class="f"><label for="nisaYrs">積み立てる期間 <b id="nisaYrsV" class="num"></b></label><input type="range" id="nisaYrs" min="1" max="45" step="1"></div>
+<div class="f"><label for="nisaYrs">積み立てる期間 <b id="nisaYrsV" class="num"></b></label><input type="range" id="nisaYrs" min="1" max="45" step="1"><p class="nsum" id="nisaSum"></p></div>
 <div class="f"><label for="after">積み立てたあとの運用</label><select id="after"><option value="keep">同じ利回りで運用を続ける</option><option value="bond">債券中心に切り替える（値動きを小さく）</option><option value="cash">取り崩して預貯金に移す</option></select></div>
 <div class="f" id="bondBox"><label for="bondRet">切り替え後の利回り（年） <b id="bondRetV" class="num"></b></label><input type="range" id="bondRet" min="0" max="4" step="0.1"></div>
 <label class="chk needBuy"><input type="checkbox" id="dedInv"> 住宅ローン控除の減税分を積み立てる</label>
@@ -1377,7 +1378,8 @@ function render(){
  $('loanV').textContent=fmt(o.loan)+'万円';$('rateV').textContent=o.rate.toFixed(2)+'%';$('add50V').textContent='+'+o.add50.toFixed(2)+'%';
  $('incHV').textContent=fmt(o.incH)+'万円';$('incWV').textContent=fmt(+$('incW').value)+'万円';$('grV').textContent=(o.gr*100).toFixed(1)+'%';
  $('nisaV').textContent=o.nisa+'万円';$('retV').textContent=(o.ret*100).toFixed(1)+'%';
- {const ye=Y0+o.nisaYrs-1;$('nisaYrsV').textContent=`${o.nisaYrs}年（${ye}年まで・${NH}${ye-o.byH}歳）`;}
+ {const ye=Y0+o.nisaYrs-1;$('nisaYrsV').textContent=`${o.nisaYrs}年（${ye}年まで・${NH}${ye-o.byH}歳）`;
+ $('nisaSum').innerHTML=o.nisa>0?`積み立てる合計額 <b class="num">${man(o.nisa*12*o.nisaYrs)}</b>（月${o.nisa}万円×12か月×${o.nisaYrs}年）`:'毎月の積立額が0円のため、積み立てはありません';}
  $('bondRetV').textContent=(o.bondRet*100).toFixed(1)+'%';$('bondBox').style.display=o.after==='bond'?'':'none';
  $('liveV').textContent=o.live.toFixed(1)+'万円';$('cashV').textContent=fmt(o.cash)+'万円';$('rentV').textContent=o.rent.toFixed(1)+'万円';$('insMV').textContent=o.insM.toFixed(1)+'万円';
  document.querySelectorAll('#termSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===term));
