@@ -43,7 +43,7 @@ button,select,input{font:inherit;color:inherit}
 .printOnly{display:none}
 .pdfBar{margin:14px 0 0}.pdfBar p{font-size:12.5px;color:var(--sub);margin:6px 0 0}
 .pdfTop{margin:8px 0 4px}.pdfTop p{display:none}
-.pdfBtn{border:2px solid var(--sky);background:#fff;color:#2a7fb8;font:inherit;font-weight:900;border-radius:999px;padding:9px 18px;cursor:pointer}
+.pdfBtn{display:inline-block;text-decoration:none;border:2px solid var(--sky);background:#fff;color:#2a7fb8;font:inherit;font-weight:900;border-radius:999px;padding:9px 18px;cursor:pointer}
 .ph{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}.ph h2{margin:0 0 4px;font-size:20px}.ph .d{font-size:12px;color:var(--sub);margin:0 0 8px}
 .ph table{width:100%;border-collapse:collapse;font-size:11.5px}.ph th,.ph td{border-top:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top;position:static;background:none}.ph th{width:24%;color:var(--sub);font-weight:700}
 @media print{
@@ -212,7 +212,7 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 <div id="printHead" class="printOnly"></div>
 <p class="sub" id="who"></p>
 <h1 id="finding" style="margin-top:8px"></h1>
-<div class="pdfBar pdfTop"><button type="button" class="pdfBtn" onclick="printPdf()">この結果をPDFで保存・印刷する</button><p>印刷の画面で「PDFに保存」を選ぶとPDFになります。LINEの中で開いている場合は、右上のメニューから「ブラウザで開く」を選んでからお使いください。</p></div>
+<div class="pdfBar pdfTop"><a class="pdfBtn" href="#" target="_blank" onclick="return printPdf(this)">この結果をPDFで保存・印刷する</a><p>印刷の画面で「PDFに保存」を選ぶとPDFになります。LINEの中で開いている場合は、右上のメニューから「ブラウザで開く」を選んでからお使いください。</p></div>
 </div>
 <div class="kpi" id="kpi"></div>
 <div class="mix" id="mix"></div>
@@ -1026,7 +1026,7 @@ window.addEventListener('load',()=>setTimeout(render,50));
 <p class="sub">ボタンを押すと、下の内容が入った状態でLINEが開きます。そのまま送るだけで相談できます。</p>
 <pre id="ctaMsg"></pre>
 <a class="ctaBtn" id="ctaBtn" href="#" target="_blank" rel="noopener">LINEで相談する</a>
-<div class="pdfBar"><button type="button" class="pdfBtn" onclick="printPdf()">この結果をPDFで保存・印刷する</button><p>印刷の画面で「PDFに保存」を選ぶとPDFになります。LINEの中で開いている場合は、右上のメニューから「ブラウザで開く」を選んでからお使いください。</p></div>
+<div class="pdfBar"><a class="pdfBtn" href="#" target="_blank" onclick="return printPdf(this)">この結果をPDFで保存・印刷する</a><p>印刷の画面で「PDFに保存」を選ぶとPDFになります。LINEの中で開いている場合は、右上のメニューから「ブラウザで開く」を選んでからお使いください。</p></div>
 </div>
 </div>
 </div>
@@ -1639,7 +1639,16 @@ function preparePrint(){
 }
 function restorePrint(){_openDet.forEach(d=>d.open=false);_openDet=[];render()}
 window.addEventListener('beforeprint',preparePrint);window.addEventListener('afterprint',restorePrint);
-function printPdf(){try{window.print()}catch(e){alert('この画面では印刷を開けませんでした。ブラウザで開いてからお試しください。')}}
+const PAGES_URL='https://maeda11110808.github.io/homedoctor-sim/';
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+function printPdf(a){
+ if(inFrame){ // claude.aiなどの中では印刷が開けないため、公開ページを新しいタブで開いて印刷する
+  const o=read(),st={...o,gr:o.gr*100};delete st.ret;delete st.births;
+  // 入力内容はURLに入れず（アクセス解析に送らないため）、新しいタブの名前で渡す
+  a.href=PAGES_URL+'#print';a.target='hdp:'+JSON.stringify(st);return true;
+ }
+ window.print();return false;
+}
 
 // ===== 積立口座（人ごと・口座ごと） =====
 const ATYPE={nisa:'NISA',ideco:'iDeCo',kids:'学資・こども',other:'その他の積立'};
@@ -1806,8 +1815,10 @@ $('whoSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('hkWho').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;dead=b.dataset.v;render()});
 $('termSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;term=+b.dataset.v;render()});
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',render));
-let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+let saved=null,autoPrint=false;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(location.hash==='#print'){try{if(window.name.startsWith('hdp:')){saved=JSON.parse(window.name.slice(4));autoPrint=true}}catch(e){}window.name='';history.replaceState(null,'',location.pathname+location.search)}
 setInputs(saved||{});
+if(autoPrint)setTimeout(()=>window.print(),1500);
 render();
 try{const io=new IntersectionObserver(es=>es.forEach(e=>$('jump').classList.toggle('on',e.isIntersecting)));io.observe(document.querySelector('.ctrl'))}catch(e){}
 let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(render,120)});
