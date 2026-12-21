@@ -39,6 +39,32 @@ button,select,input{font:inherit;color:inherit}
 .srcItem ul{margin:6px 0 0;padding-left:1.2em;font-size:13.5px}.srcItem a{color:#2a7fb8;word-break:break-all}
 .srcOwn{padding-left:1.2em;margin:4px 0}.srcDate{background:var(--soft);border-radius:14px;padding:8px 12px;margin-top:8px}
 .srcNote{margin-top:14px;background:#fffaf0;border:2px solid #f6dfb0;border-radius:16px;padding:10px 14px}
+
+.printOnly{display:none}
+.pdfBar{margin:14px 0 0}.pdfBar p{font-size:12.5px;color:var(--sub);margin:6px 0 0}
+.pdfTop{margin:8px 0 4px}.pdfTop p{display:none}
+.pdfBtn{border:2px solid var(--sky);background:#fff;color:#2a7fb8;font:inherit;font-weight:900;border-radius:999px;padding:9px 18px;cursor:pointer}
+.ph{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px}.ph h2{margin:0 0 4px;font-size:20px}.ph .d{font-size:12px;color:var(--sub);margin:0 0 8px}
+.ph table{width:100%;border-collapse:collapse;font-size:11.5px}.ph th,.ph td{border-top:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top;position:static;background:none}.ph th{width:24%;color:var(--sub);font-weight:700}
+@media print{
+ @page{size:A4;margin:10mm}
+ html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12px}
+ .printOnly{display:block}
+ .top .ctrl,.jump,.pdfBar,.ctaBtn,#presets,.cta .ava,button.a-del,.addb,.srcBox>summary::after{display:none!important}
+ .top{display:block!important}
+ header.band.brand{padding:8px 0!important}
+ .band{padding:14px 0!important;background:#fff!important;break-inside:auto}
+ .wrap{max-width:none!important;padding:0 4px!important}
+ h2{font-size:18px!important;break-after:avoid}h3{break-after:avoid}
+ input[type=range]{display:none!important}
+ .scroll,.tx-scroll,.cfw{overflow:visible!important;max-height:none!important}
+ table{font-size:8.5px!important}th{position:static!important}
+ .tx-grid,.scm{grid-template-columns:minmax(0,1fr)!important}
+ .kpi>div,.tx-kpi>div,.mix>div,.tx-hero,.srcItem,.ph,svg{break-inside:avoid}
+ details>summary{list-style:none}
+ a{color:inherit;text-decoration:none}
+ .srcItem a::after{content:" " attr(href);font-size:9px;color:#777;word-break:break-all}
+}
 </style>
 <script>
 // ▼Googleアナリティクス（GA4）の測定ID（G-から始まるID）に書きかえてください
@@ -183,8 +209,10 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 
 <div id="res">
 <div class="head">
+<div id="printHead" class="printOnly"></div>
 <p class="sub" id="who"></p>
 <h1 id="finding" style="margin-top:8px"></h1>
+<div class="pdfBar pdfTop"><button type="button" class="pdfBtn" onclick="printPdf()">この結果をPDFで保存・印刷する</button><p>印刷の画面で「PDFに保存」を選ぶとPDFになります。LINEの中で開いている場合は、右上のメニューから「ブラウザで開く」を選んでからお使いください。</p></div>
 </div>
 <div class="kpi" id="kpi"></div>
 <div class="mix" id="mix"></div>
@@ -998,6 +1026,7 @@ window.addEventListener('load',()=>setTimeout(render,50));
 <p class="sub">ボタンを押すと、下の内容が入った状態でLINEが開きます。そのまま送るだけで相談できます。</p>
 <pre id="ctaMsg"></pre>
 <a class="ctaBtn" id="ctaBtn" href="#" target="_blank" rel="noopener">LINEで相談する</a>
+<div class="pdfBar"><button type="button" class="pdfBtn" onclick="printPdf()">この結果をPDFで保存・印刷する</button><p>印刷の画面で「PDFに保存」を選ぶとPDFになります。LINEの中で開いている場合は、右上のメニューから「ブラウザで開く」を選んでからお使いください。</p></div>
 </div>
 </div>
 </div>
@@ -1586,6 +1615,31 @@ function render(){
  try{const s={...o,gr:o.gr*100};delete s.ret;delete s.births;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
 }
 
+
+// ===== PDF保存・印刷 =====
+let _openDet=[];
+function preparePrint(){
+ _openDet=[...document.querySelectorAll('details')].filter(d=>!d.open);_openDet.forEach(d=>d.open=true);
+ const o=read(),M=model(o),d=new Date(),ds=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+ const J=P=>jobOf(o,P),pv=P=>person(o,P);
+ const job=P=>`${JOBS[o['job'+P]].n}・年収${fmt(o['inc'+P])}万円／${o['la'+P]}歳から給与${o['lr'+P]}%・${o['rt'+P]}歳まで働く／退職金${pv(P).sev>0?'約'+fmt(Math.round(pv(P).sev/10)*10)+'万円':'なし'}`;
+ const home=!o.buy?`賃貸のまま（家賃 月${o.rent}万円）`:o.buy<Y0?`${o.buy}年に購入済み／ローン残高${fmt(o.pbal)}万円・残り${o.prem}年・金利${o.rate.toFixed(2)}%（毎月 約${M.ln.m.toFixed(1)}万円）`:`${o.buy}年に購入／借入${fmt(o.loan)}万円・${term}年・金利${M.rate.toFixed(2)}%（毎月 約${M.ln.m.toFixed(1)}万円）`;
+ const rows=[
+  ['ご家族',$('who').textContent],
+  [NH,job('H')],
+  ...(o.sp?[[NW,job('W')]]:[]),
+  ['お子さま',o.kids?`${o.births.join('年・')}年生まれ／進路：${$('path').selectedOptions[0].text}・大学：${$('univ').selectedOptions[0].text}`:'なし'],
+  ['住まい',home],
+  ['暮らし',`生活費 月${o.live}万円・保険料 月${o.insM}万円・${o.car?'車あり':'車なし'}・今の預貯金${fmt(o.cash)}万円`],
+  ['積立',acctsLine(o)||'なし'],
+  ['結果',$('finding').textContent],
+ ];
+ $('printHead').innerHTML=`<div class="ph"><h2>ライフプラン・シミュレーション結果</h2><p class="d">作成日：${ds}　お金のHOMEドクター　｜　この結果は入力した条件にもとづく目安で、将来を保証するものではありません。</p><table>${rows.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table></div>`;
+ render();
+}
+function restorePrint(){_openDet.forEach(d=>d.open=false);_openDet=[];render()}
+window.addEventListener('beforeprint',preparePrint);window.addEventListener('afterprint',restorePrint);
+function printPdf(){try{window.print()}catch(e){alert('この画面では印刷を開けませんでした。ブラウザで開いてからお試しください。')}}
 
 // ===== 積立口座（人ごと・口座ごと） =====
 const ATYPE={nisa:'NISA',ideco:'iDeCo',kids:'学資・こども',other:'その他の積立'};
