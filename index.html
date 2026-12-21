@@ -65,6 +65,15 @@ button,select,input{font:inherit;color:inherit}
  a{color:inherit;text-decoration:none}
  .srcItem a::after{content:" " attr(href);font-size:9px;color:#777;word-break:break-all}
 }
+
+body.pdfMode .printOnly{display:block}
+body.pdfMode .top .ctrl,body.pdfMode .jump,body.pdfMode .pdfBar,body.pdfMode .ctaBtn,body.pdfMode #presets,body.pdfMode .cta .ava,body.pdfMode button.a-del,body.pdfMode .addb,body.pdfMode input[type=range]{display:none!important}
+body.pdfMode .top{display:block!important}
+body.pdfMode .wrap{max-width:none!important;padding:0 18px!important}
+body.pdfMode .scroll,body.pdfMode .tx-scroll,body.pdfMode .cfw{overflow:visible!important;max-height:none!important}
+body.pdfMode .cft,body.pdfMode .tx-tbl{font-size:10.5px!important}body.pdfMode th{position:static!important}
+body.pdfMode .tx-grid,body.pdfMode .scm{grid-template-columns:minmax(0,1fr)!important}
+body.pdfMode .band{padding:18px 0!important}
 </style>
 <script>
 // ▼Googleアナリティクス（GA4）の測定ID（G-から始まるID）に書きかえてください
@@ -212,7 +221,7 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 <div id="printHead" class="printOnly"></div>
 <p class="sub" id="who"></p>
 <h1 id="finding" style="margin-top:8px"></h1>
-<div class="pdfBar pdfTop"><a class="pdfBtn" href="#" target="_blank" onclick="return printPdf(this)">この結果をPDFで保存・印刷する</a><p>印刷の画面で「PDFに保存」を選ぶとPDFになります。LINEの中で開いている場合は、右上のメニューから「ブラウザで開く」を選んでからお使いください。</p></div>
+<div class="pdfBar pdfTop"><a class="pdfBtn" href="#" target="_blank" onclick="return printPdf(this)">この結果をPDFで保存・印刷する</a><p>押すとPDFファイルがダウンロードされます。LINEの中で開いている場合は、右上のメニューから「ブラウザで開く」を選んでからお使いください。</p></div>
 </div>
 <div class="kpi" id="kpi"></div>
 <div class="mix" id="mix"></div>
@@ -1026,7 +1035,7 @@ window.addEventListener('load',()=>setTimeout(render,50));
 <p class="sub">ボタンを押すと、下の内容が入った状態でLINEが開きます。そのまま送るだけで相談できます。</p>
 <pre id="ctaMsg"></pre>
 <a class="ctaBtn" id="ctaBtn" href="#" target="_blank" rel="noopener">LINEで相談する</a>
-<div class="pdfBar"><a class="pdfBtn" href="#" target="_blank" onclick="return printPdf(this)">この結果をPDFで保存・印刷する</a><p>印刷の画面で「PDFに保存」を選ぶとPDFになります。LINEの中で開いている場合は、右上のメニューから「ブラウザで開く」を選んでからお使いください。</p></div>
+<div class="pdfBar"><a class="pdfBtn" href="#" target="_blank" onclick="return printPdf(this)">この結果をPDFで保存・印刷する</a><p>押すとPDFファイルがダウンロードされます。LINEの中で開いている場合は、右上のメニューから「ブラウザで開く」を選んでからお使いください。</p></div>
 </div>
 </div>
 </div>
@@ -1647,8 +1656,54 @@ function printPdf(a){
   // 入力内容はURLに入れず（アクセス解析に送らないため）、新しいタブの名前で渡す
   a.href=PAGES_URL+'#print';a.target='hdp:'+JSON.stringify(st);return true;
  }
- window.print();return false;
+ makePdf();return false;
 }
+// ===== PDFファイルを直接作る（印刷画面を使わない） =====
+const PDF_LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+function loadScript(u){return new Promise((ok,ng)=>{if([...document.scripts].some(s=>s.src===u))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=ng;document.head.appendChild(s)})}
+let pdfBusy=false;
+async function makePdf(){
+ if(pdfBusy)return;pdfBusy=true;
+ const btns=[...document.querySelectorAll('.pdfBtn')],old=btns.map(b=>b.textContent);
+ btns.forEach(b=>b.textContent='PDFを作成中…（10〜30秒ほどかかります）');
+ try{
+  await Promise.all(PDF_LIBS.map(loadScript));
+ }catch(e){btns.forEach((b,i)=>b.textContent=old[i]);pdfBusy=false;window.print();return}
+ const html=document.documentElement,prevW=document.body.style.width;
+ try{
+  preparePrint();document.body.classList.add('pdfMode');document.body.style.width='960px';
+  render();await new Promise(r=>setTimeout(r,350));render();await new Promise(r=>setTimeout(r,250));
+  const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4',compress:true});
+  const M0=10,W=190,PH=297-M0*2;let y=M0,first=true;
+  const blocks=[...document.body.children].filter(e=>/^(HEADER|SECTION)$/.test(e.tagName)&&getComputedStyle(e).display!=='none'&&e.offsetHeight>0);
+  const SEL='tr,p,h2,h3,h4,li,.f,svg,img,table,.srcItem,.kpi>div,.tx-kpi>div,.mix>div,.tx-hero,.leg,.legend,.ph,.cta,details>summary,.grid>*,.cards>*,.tip,.tx-warn,.eq';
+  for(const el of blocks){
+   const r0=el.getBoundingClientRect(),hPx=el.offsetHeight,wPx=el.offsetWidth,k=W/wPx;
+   const brk=[...new Set([...el.querySelectorAll(SEL)].map(c=>Math.round(c.getBoundingClientRect().bottom-r0.top)).filter(v=>v>0&&v<hPx))].sort((a,b)=>a-b);brk.push(hPx);
+   const cv=await html2canvas(el,{scale:1.4,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:960});
+   const sc=cv.width/wPx;
+   let s=0;
+   while(s<hPx-1){
+    let avail=(M0+PH-y)/k;
+    if(!first&&y>M0+1&&avail<Math.min(hPx-s,PH/k*0.18)){pdf.addPage();y=M0;continue}
+    let e;
+    if(hPx-s<=avail)e=hPx;
+    else{const c=brk.filter(b=>b>s+8&&b<=s+avail);e=c.length?c[c.length-1]:s+avail;
+     if(e-s<avail*0.35&&y>M0+1&&hPx-s>avail){pdf.addPage();y=M0;continue}}
+    const sy=Math.round(s*sc),sh=Math.max(1,Math.min(Math.round((e-s)*sc),cv.height-sy));
+    const part=document.createElement('canvas');part.width=cv.width;part.height=sh;const g=part.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,part.width,sh);
+    g.drawImage(cv,0,sy,cv.width,sh,0,0,cv.width,sh);
+    pdf.addImage(part.toDataURL('image/jpeg',0.85),'JPEG',M0,y,W,sh/sc*k);
+    first=false;y+=(e-s)*k;s=e;
+    if(s<hPx-1){pdf.addPage();y=M0}
+   }
+   y+=2;
+  }
+  const d=new Date();pdf.save(`ライフプラン_シミュレーション結果_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.pdf`);
+ }catch(err){console.error(err);alert('PDFを作れませんでした。印刷の画面から「PDFに保存」を選んでください。');window.print()}
+ finally{document.body.classList.remove('pdfMode');document.body.style.width=prevW;restorePrint();btns.forEach((b,i)=>b.textContent=old[i]);pdfBusy=false}
+}
+
 
 // ===== 積立口座（人ごと・口座ごと） =====
 const ATYPE={nisa:'NISA',ideco:'iDeCo',kids:'学資・こども',other:'その他の積立'};
@@ -1818,7 +1873,7 @@ document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input
 let saved=null,autoPrint=false;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(location.hash==='#print'){try{if(window.name.startsWith('hdp:')){saved=JSON.parse(window.name.slice(4));autoPrint=true}}catch(e){}window.name='';history.replaceState(null,'',location.pathname+location.search)}
 setInputs(saved||{});
-if(autoPrint)setTimeout(()=>window.print(),1500);
+if(autoPrint)setTimeout(()=>makePdf(),1200);
 render();
 try{const io=new IntersectionObserver(es=>es.forEach(e=>$('jump').classList.toggle('on',e.isIntersecting)));io.observe(document.querySelector('.ctrl'))}catch(e){}
 let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(render,120)});
