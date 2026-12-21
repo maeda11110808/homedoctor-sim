@@ -218,6 +218,7 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 </div>
 <h3>暮らしと貯蓄</h3>
 <div class="f"><label for="live">生活費（月・家賃と保険料を除く） <b id="liveV" class="num"></b></label><input type="range" id="live" min="10" max="60" step="0.5"></div>
+<div class="wkbox"><p class="wkh">年齢による生活費の変化（ご本人の年齢で切り替え）</p><div class="f"><label for="lvA1">1回目に変わる年齢 <b id="lvA1V" class="num"></b></label><input type="range" id="lvA1" min="40" max="90" step="1"></div><div class="f"><label for="lvP1">変わったあとの生活費（今の何%） <b id="lvP1V" class="num"></b></label><input type="range" id="lvP1" min="40" max="130" step="5"></div><div class="f"><label for="lvA2">2回目に変わる年齢 <b id="lvA2V" class="num"></b></label><input type="range" id="lvA2" min="40" max="95" step="1"></div><div class="f"><label for="lvP2">変わったあとの生活費（今の何%） <b id="lvP2V" class="num"></b></label><input type="range" id="lvP2" min="40" max="130" step="5"></div><p class="nsum" id="lvS"></p></div><div class="f"><label for="cpi">物価上昇率（年・生活費とお子さまの生活費にかけます）</label><select id="cpi"><option value="0">0%（物価は変わらない）</option><option value="0.5">0.5%</option><option value="1">1%（標準）</option><option value="1.5">1.5%</option><option value="2">2%（日本銀行の物価目標）</option><option value="2.5">2.5%</option><option value="3">3%</option></select></div>
 <div class="f"><label for="insM">保険料（月・世帯） <b id="insMV" class="num"></b></label><input type="range" id="insM" min="0" max="15" step="0.5"></div>
 <label class="chk"><input type="checkbox" id="car"> 車を持つ（10年ごとに買い替え）</label>
 <div class="f"><label for="cash">今の預貯金 <b id="cashV" class="num"></b></label><input type="range" id="cash" min="0" max="5000" step="50"></div>
@@ -1100,7 +1101,7 @@ window.addEventListener('load',()=>setTimeout(render,50));
 <h3>公的な制度</h3><div class="srcItem"><h4>年金（老齢・遺族・障害）</h4><p>令和8年度の額で計算しています（基礎年金の満額847,300円、子の加算1・2人目243,800円・3人目以降81,300円）。厚生年金の報酬比例部分は平均年収×5.481/1000×加入月数の概算、遺族厚生年金はその4分の3（加入25年未満は300月とみなす）、障害年金は2級を受け取る前提です。将来の目減りを見込んで、老齢年金は9割で計算しています。</p><ul><li><a href="https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html" target="_blank" rel="noopener">日本年金機構「令和8年4月分からの年金額等について」</a></li><li><a href="https://www.nenkin.go.jp/service/jukyu/seido/izokunenkin/jukyu-yoken/20150401-04.html" target="_blank" rel="noopener">日本年金機構「遺族基礎年金」</a></li><li><a href="https://www.nenkin.go.jp/service/jukyu/seido/izokunenkin/jukyu-yoken/20150424.html" target="_blank" rel="noopener">日本年金機構「遺族厚生年金」</a></li><li><a href="https://www.nenkin.go.jp/service/jukyu/seido/shougainenkin/jukyu-yoken/20150514.html" target="_blank" rel="noopener">日本年金機構「障害基礎年金」</a></li></ul></div><div class="srcItem"><h4>遺族厚生年金の見直し（2025年改正）</h4><p>子のない配偶者への遺族厚生年金を原則5年の有期給付とし、男女差をなくす見直し（2028年4月施行予定）にあわせて計算しています。女性だけが対象の「中高齢寡婦加算」は段階的に縮小されるため、この計算には入れていません。</p><ul><li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00020.html" target="_blank" rel="noopener">厚生労働省「遺族厚生年金の見直しについて」</a></li></ul></div><div class="srcItem"><h4>児童手当</h4><p>2024年10月分からの制度（所得制限なし・高校生年代まで・3歳未満月1.5万円、3歳以上月1万円、第3子以降月3万円）で計算しています。</p><ul><li><a href="https://www.gov-online.go.jp/tokusyu/jidoteate/" target="_blank" rel="noopener">政府広報オンライン「もっと子育て応援！児童手当」</a></li></ul></div><div class="srcItem"><h4>育児休業の給付</h4><p>育児休業給付（最初の180日は67%、その後50%）と、2025年4月に始まった出生後休業支援給付（28日間13%上乗せ）で計算しています。</p><ul><li><a href="https://www.mhlw.go.jp/content/11900000/001599643.pdf" target="_blank" rel="noopener">厚生労働省「出生後休業支援給付制度が始まっています」（リーフレット）</a></li></ul></div><div class="srcItem"><h4>傷病手当金</h4><p>会社員は給与の約3分の2を、支給開始から通算1年6か月まで受け取る前提です。</p><ul><li><a href="https://www.mhlw.go.jp/stf/newpage_22308.html" target="_blank" rel="noopener">厚生労働省「傷病手当金の支給期間が通算化されます」</a></li></ul></div><div class="srcItem"><h4>高額療養費・入院中の食事代</h4><p>2026年8月診療分からの自己負担の上限（70歳未満）と年間上限、2026年6月からの食事代1食550円で計算しています。2027年8月から所得区分がさらに細かくなる予定です。</p><ul><li><a href="https://www.pref.kumamoto.jp/soshiki/43/274945.html" target="_blank" rel="noopener">熊本県「高額療養費制度の見直し（令和8年8月施行・令和9年8月施行）」</a></li><li><a href="https://www.kyoukaikenpo.or.jp/senpo/case/001/002/index.html" target="_blank" rel="noopener">協会けんぽ「入院時の食事・生活療養の負担額」</a></li></ul></div><div class="srcItem"><h4>住宅ローン控除</h4><p>令和8年度税制改正（2026〜2030年入居）の内容で計算しています。年末のローン残高の0.7%が戻る前提です。</p><ul><li><a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000017.html" target="_blank" rel="noopener">国土交通省「住宅ローン減税」</a></li></ul></div>
 <h3>統計・調査</h3><div class="srcItem"><h4>教育費</h4><p>幼稚園〜高校は文部科学省「令和5年度 子供の学習費調査」、大学は日本政策金融公庫「令和3年度 教育費負担の実態調査結果」の1人あたりの平均です（塾・習い事を含む）。なお、文部科学省は2026年1月16日に令和5年度調査の一部の数値を訂正しています。このツールの小・中・高校の額は訂正前の公表値をもとにしているため、訂正後の値と少し違う場合があります。</p><ul><li><a href="https://www.mext.go.jp/content/20241225-mxt_chousa01_000039333_1.pdf" target="_blank" rel="noopener">文部科学省「令和5年度子供の学習費調査の結果」</a></li><li><a href="https://www.mext.go.jp/content/20260327-mxt_chousa01-000048552_11.pdf" target="_blank" rel="noopener">文部科学省「子供の学習費調査」結果の訂正について</a></li><li><a href="https://www.jfc.go.jp/n/release/pdf/topics_211220a.pdf" target="_blank" rel="noopener">日本政策金融公庫「令和3年度 教育費負担の実態調査結果」</a></li></ul></div><div class="srcItem"><h4>入院日数・入院医療費</h4><p>病気ごとの平均の入院日数は厚生労働省「令和5年 患者調査」、1回の入院医療費（10割）は全日本病院協会「診療アウトカム評価事業」2023年度年間集計（急性期）です。</p><ul><li><a href="https://www.mhlw.go.jp/toukei/saikin/hw/kanja/23/index.html" target="_blank" rel="noopener">厚生労働省「令和5年（2023）患者調査の概況」</a></li><li><a href="https://www.ajha.or.jp/hms/qualityhealthcare/pdf/2023/all/2023all_outcome_acute_09a.pdf" target="_blank" rel="noopener">全日本病院協会「診療アウトカム評価事業」2023年度 医療費（年間・急性期）</a></li></ul></div><div class="srcItem"><h4>入院中の自己負担の平均</h4><p>入院1日あたりの自己負担の平均24,300円は、生命保険文化センター「生活保障に関する調査」（2025年度）です。</p><ul><li><a href="https://www.jili.or.jp/lifeplan/lifesecurity/1210.html" target="_blank" rel="noopener">生命保険文化センター「入院費用（自己負担額）はどれくらい？」</a></li></ul></div><div class="srcItem"><h4>がんにかかる確率</h4><p>「一生のうちに約2人に1人」は、国立がん研究センターの累積罹患リスクの推計です。</p><ul><li><a href="https://ganjoho.jp/reg_stat/statistics/qa_words/word/ruisekirikanrisuku.html" target="_blank" rel="noopener">国立がん研究センター がん情報サービス「累積罹患リスク」</a></li></ul></div>
 <h3>このツールで置いている前提（目安）</h3>
-<ul class="srcOwn"><li>手取り額：年収ごとの手取り率の概算（税・社会保険料の平均的な目安）。扶養や住民税の条件で実際とは違います。</li><li>収入の推移：お仕事ごとの昇給・昇給停止・定年後の給与の目安。「定年・再雇用」で変えられます。</li><li>退職金：お仕事ごと・勤続年数に応じた概算。お勤め先の規程で大きく変わるため、「定年・再雇用」の欄で「金額を入れる」「なし」に変えられます。</li><li>生活費：物価上昇を年1%、65歳以降は生活費を85%として計算。</li><li>運用：利回りは仮定で、毎年同じ利回りが続く前提です。実際の運用は値動きがあり、元本割れすることもあります。税金・手数料は入れていません。</li><li>住宅の維持費・修繕費、車の買い替え（10年ごと）、旅行・趣味、介護費用、結婚援助は、一般的な目安の額です。</li><li>万が一のとき：葬儀などの費用150万円、育児・家事のサポート費（未就学の子1人月3万円・小学生1人月1.5万円）、配偶者の時短勤務は、このツールで置いた目安です。生活費の割合などは画面で変えられます。</li><li>公務員の病気休暇（90日・給与あり）と休職中の給与（8割）は、一般的な制度をもとにした目安です。お勤め先の規程をご確認ください。</li></ul>
+<ul class="srcOwn"><li>手取り額：年収ごとの手取り率の概算（税・社会保険料の平均的な目安）。扶養や住民税の条件で実際とは違います。</li><li>収入の推移：お仕事ごとの昇給・昇給停止・定年後の給与の目安。「定年・再雇用」で変えられます。</li><li>退職金：お仕事ごと・勤続年数に応じた概算。お勤め先の規程で大きく変わるため、「定年・再雇用」の欄で「金額を入れる」「なし」に変えられます。</li><li>生活費：初期値は物価上昇を年1%、65歳以降は今の85%として計算。物価上昇率と、年齢による生活費の変化（2回まで）は「暮らしと貯蓄」で変えられます。物価上昇は生活費とお子さまの生活費にかけ、給与・年金・教育費などにはかけていません。</li><li>運用：利回りは仮定で、毎年同じ利回りが続く前提です。実際の運用は値動きがあり、元本割れすることもあります。税金・手数料は入れていません。</li><li>住宅の維持費・修繕費、車の買い替え（10年ごと）、旅行・趣味、介護費用、結婚援助は、一般的な目安の額です。</li><li>万が一のとき：葬儀などの費用150万円、育児・家事のサポート費（未就学の子1人月3万円・小学生1人月1.5万円）、配偶者の時短勤務は、このツールで置いた目安です。生活費の割合などは画面で変えられます。</li><li>公務員の病気休暇（90日・給与あり）と休職中の給与（8割）は、一般的な制度をもとにした目安です。お勤め先の規程をご確認ください。</li></ul>
 <p class="srcNote">このシミュレーターは、ご家族の将来のお金の流れをつかむための目安です。実際の年金額・給付額・税金は、加入記録やお勤め先の制度、お住まいの地域などで変わります。個別の金融商品や保険の加入をすすめるものではありません。年金の見込み額は「ねんきんネット」、教員・公務員の方は各共済組合でも確認できます。</p>
 </div></details>
 </div>
@@ -1136,15 +1137,15 @@ const PERF={
  old_std:['中古・省エネ基準適合',2000,3000,13],
  old_oth:['中古・その他',2000,2000,10]
 };
-const DEF={pbal:2500,prem:25,pded:0,pdr:'0.7',pcap:'4000',svH:'std',saH:1500,svW:'std',saW:1000,laH:60,lrH:60,rtH:65,laW:60,lrW:60,rtW:65,nmH:'',nmW:'',byH:1996,byW:1997,jobH:'co_l',jobW:'co_s',incH:550,incW:380,sp:true,gr:1.4,kids:2,by1:2028,by2:2031,by3:2034,lvWho:'W',lvLen:'12',path:'pub',univ:'sb',buy:2028,loan:4500,term:35,rate:1.3,add50:0.1,perf:'new_zeh',owner:'H',rent:10,live:25,insM:3,car:true,cash:300,accts:[{who:'H',type:'nisa',m:2,yrs:25,ret:5,after:'keep',bond:1.5},{who:'W',type:'nisa',m:1,yrs:25,ret:5,after:'keep',bond:1.5}],dedInv:true};
+const DEF={lvA1:65,lvP1:85,lvA2:75,lvP2:85,cpi:'1',pbal:2500,prem:25,pded:0,pdr:'0.7',pcap:'4000',svH:'std',saH:1500,svW:'std',saW:1000,laH:60,lrH:60,rtH:65,laW:60,lrW:60,rtW:65,nmH:'',nmW:'',byH:1996,byW:1997,jobH:'co_l',jobW:'co_s',incH:550,incW:380,sp:true,gr:1.4,kids:2,by1:2028,by2:2031,by3:2034,lvWho:'W',lvLen:'12',path:'pub',univ:'sb',buy:2028,loan:4500,term:35,rate:1.3,add50:0.1,perf:'new_zeh',owner:'H',rent:10,live:25,insM:3,car:true,cash:300,accts:[{who:'H',type:'nisa',m:2,yrs:25,ret:5,after:'keep',bond:1.5},{who:'W',type:'nisa',m:1,yrs:25,ret:5,after:'keep',bond:1.5}],dedInv:true};
 const PRESETS=[
  ['50年返済',o=>({term:50})],
  ['金利+1%',o=>({rate:Math.min(3,o.rate+1)})],
  ['借入+500万円',o=>({loan:Math.min(10000,o.loan+500)})],
  ['積立なし',o=>({nisa0:true,dedInv:false})]
 ];
-const NUMS=['pbal','prem','pded','saH','saW','incH','incW','laH','lrH','rtH','laW','lrW','rtW','gr','kids','loan','rate','add50','rent','live','insM','cash'];
-const SELS=['byH','byW','jobH','jobW','by1','by2','by3','lvWho','lvLen','path','univ','buy','perf','owner','svH','svW','pdr','pcap'];
+const NUMS=['lvA1','lvP1','lvA2','lvP2','pbal','prem','pded','saH','saW','incH','incW','laH','lrH','rtH','laW','lrW','rtW','gr','kids','loan','rate','add50','rent','live','insM','cash'];
+const SELS=['byH','byW','jobH','jobW','by1','by2','by3','lvWho','lvLen','path','univ','buy','perf','owner','svH','svW','pdr','pcap','cpi'];
 let term=35,dead='H',who='H';
 let NH='ご本人',NW='配偶者';
 
@@ -1315,8 +1316,9 @@ function model(o,termOverride){
   const ded=(cap>0&&BUY&&y>=dedFrom&&y<dedFrom+dedYears)?Math.min(bal,cap)*dedRate:0;
   const dedPaid=prevDed;prevDed=ded;
   const income=net(gH)+net(gW)+ben+sevH+sevW+penH+penW+dedPaid+scPub+scIns;
-  const infl=1.01**i;
-  const live=o.live*12*infl*(aR>65?.85:1)*(inD?(o.sp?sc.surv:(kidsAges.some(a=>a<=22)?.3:0)):1);
+  const infl=(1+(+o.cpi||0)/100)**i;
+  const lvF=aR>=Math.max(o.lvA1,o.lvA2)?(o.lvA2>=o.lvA1?o.lvP2:o.lvP1)/100:aR>=Math.min(o.lvA1,o.lvA2)?(o.lvA2>=o.lvA1?o.lvP1:o.lvP2)/100:1;
+  const live=o.live*12*infl*lvF*(inD?(o.sp?sc.surv:(kidsAges.some(a=>a<=22)?.3:0)):1);
   const kidLive=24*infl*kidsAges.filter(a=>a<=22).length;
   const edu=kidsAges.reduce((s,a)=>s+eduCost(a,o),0);
   const rentY=o.rent*12+(i%2===1?o.rent:0);
@@ -1590,6 +1592,7 @@ function render(){
  $('loanV').textContent=fmt(o.loan)+'万円';$('rateV').textContent=o.rate.toFixed(2)+'%';$('add50V').textContent='+'+o.add50.toFixed(2)+'%';
  $('incHV').textContent=fmt(o.incH)+'万円';$('incWV').textContent=fmt(+$('incW').value)+'万円';$('grV').textContent=(o.gr*100).toFixed(1)+'%';
  updAccts(o);
+ lvLabels(o,NH);
  ['H','W'].forEach(P=>{const J=jobOf(o,P),la=o['la'+P],lr=o['lr'+P],rt=o['rt'+P];$('la'+P+'V').textContent=la+'歳';$('lr'+P+'V').textContent=lr+'%';$('rt'+P+'V').textContent=rt+'歳';
   $('wk'+P+'S').textContent=(rt<=la||lr>=100?`${rt}歳になるまで今の給与のまま働く`:lr===0?`${la}歳で仕事をやめる`:`${la}歳から給与${wari(lr)}で、${rt}歳になるまで働く`)+(J.sevAge?`／退職金 約${fmt(Math.round(person(o,P).sev/10)*10)}万円（${J.sevAge}歳）`:'／退職金なし');
   $('sa'+P+'Box').style.display=o['sv'+P]==='amt'?'':'none';$('sa'+P+'V').textContent=fmt(o['sa'+P])+'万円';});
@@ -1793,6 +1796,11 @@ function renderDx(o,M){
  dxLast={all,items};
  return dxLast;
 }
+
+function lvLabels(o,NM){const a1=Math.min(o.lvA1,o.lvA2),a2=Math.max(o.lvA1,o.lvA2),p1=o.lvA2>=o.lvA1?o.lvP1:o.lvP2,p2=o.lvA2>=o.lvA1?o.lvP2:o.lvP1;
+ $('lvA1V').textContent=o.lvA1+'歳から';$('lvA2V').textContent=o.lvA2+'歳から';$('lvP1V').textContent=o.lvP1+'%';$('lvP2V').textContent=o.lvP2+'%';
+ const m=v=>(o.live*v/100).toFixed(1);
+ $('lvS').textContent=`今 月${o.live.toFixed(1)}万円 → ${NM}${a1}歳から 月${m(p1)}万円（${p1}%）→ ${a2}歳から 月${m(p2)}万円（${p2}%）。いずれも今の物価での額で、毎年${(+o.cpi).toString()}%の物価上昇を加えて計算します。`;}
 
 // ===== 積立口座（人ごと・口座ごと） =====
 const ATYPE={nisa:'NISA',ideco:'iDeCo',kids:'学資・こども',other:'その他の積立'};
