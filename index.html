@@ -318,8 +318,8 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 <div class="box">
 <h3>「借りられる額」と「返せる額」</h3>
 <div class="f"><label for="shinsa">銀行の審査金利 <b id="shinsaV" class="num"></b></label><input type="range" id="shinsa" min="2.5" max="4.5" step="0.1" value="3.5"></div>
-<div class="vs" id="vs"></div>
-<p class="sub" style="margin-top:8px">借りられる額は、年収の35%までを返済に充てられるとして審査金利・35年で計算した目安。返せる額は、今の手取りの25%を返済に充て、実際の金利・返済期間で計算した目安です。</p>
+<div class="f"><label for="okLv">「返せる額」の考え方</label><select id="okLv"><option value="strict">厳しめ（おすすめ）</option><option value="vstrict">かなり厳しめ（育休・時短にも備える）</option><option value="std">ゆるめ（手取りの25%・今の金利）</option></select></div><div class="vs" id="vs"></div>
+<p class="sub" style="margin-top:8px">借りられる額は、年収の35%までを返済に充てられるとして審査金利・35年で計算した目安。返せる額は「厳しめ」が初期値です。共働きは育休・時短で収入が減る時期があること、金利が上がる可能性、修繕費・固定資産税などの維持費、退職後に返済が残らないことを見込んで、家計が無理なく返せる額を出しています。</p>
 </div>
 </div>
 <div class="tips">
@@ -1566,8 +1566,13 @@ function renderLoanChecks(o,M){
  const pv=(pay,r,n)=>{const i=r/100/12;return i?pay*(1-(1+i)**-n)/i:pay*n};
  const rt=g=>g<400?.30:.35;
  const canH=pv(o.incH*rt(o.incH)/12,sr,420),canB=pv((o.incH+o.incW)*rt(o.incH+o.incW)/12,sr,420);
- const ok=pv(take*.25/12,base,t*12);
- $('vs').innerHTML=`<div><span class="sub">借りられる額（${NH}お一人）</span><b class="num">${man(canH)}</b></div>`+(o.sp&&o.incW>0?`<div><span class="sub">借りられる額（お二人の収入合算・ペア）</span><b class="num">${man(canB)}</b></div>`:'')+`<div style="grid-column:1/-1;background:#eefaf6"><span class="sub">無理なく返せる額の目安（手取りの25%・${t}年・${base.toFixed(2)}%）</span><b class="num" style="color:#2fa58b">${man(ok)}</b><span class="sub">希望の借入額${fmt(L)}万円は、この目安の${(L/ok*100).toFixed(0)}%です</span></div>`;
+const LV={std:{r:.25,w:1,add:0,end:999,keep:false},strict:{r:.20,w:1,add:1,end:70,keep:true},vstrict:{r:.20,w:.5,add:1.5,end:65,keep:true}}[$('okLv').value]||{r:.20,w:1,add:1,end:70,keep:true};
+ const [tA,tB]=[net(o.incH),o.sp?net(o.incW):0],tMain=Math.max(tA,tB),tSub=Math.min(tA,tB),takeOk=tMain+tSub*LV.w;
+ const age0=(o.buy||Y0)-o.byH,nY=Math.max(10,Math.min(t,LV.end-age0)),rOk=base+LV.add,ii=rOk/100/12,nn=nY*12,ff=ii?ii/(1-(1+ii)**-nn):1/nn;
+ const kp=LV.keep?.0055/12:0,budget=takeOk*LV.r/12;
+ const ok=Math.max(0,budget/(ff+kp));
+ const okNote=`手取り 年${fmt(Math.round(takeOk))}万円${tSub>0&&LV.w<1?`（収入の少ない方は${LV.w?'半分':'入れず'}に計算）`:''}の${LV.r*100}%${LV.keep?'から修繕・固定資産税などの維持費を引いた額':''}を返済に回し、金利${rOk.toFixed(2)}%${LV.add?`（今+${LV.add}%）`:''}・${nY}年（${NH}${age0+nY}歳で完済）で計算`;
+ $('vs').innerHTML=`<div><span class="sub">借りられる額（${NH}お一人）</span><b class="num">${man(canH)}</b></div>`+(o.sp&&o.incW>0?`<div><span class="sub">借りられる額（お二人の収入合算・ペア）</span><b class="num">${man(canB)}</b></div>`:'')+`<div style="grid-column:1/-1;background:#eefaf6"><span class="sub">無理なく返せる額の目安</span><b class="num" style="color:#2fa58b">${man(ok)}</b><span class="sub" style="display:block">${okNote}</span><span class="sub" style="display:block;margin-top:4px;font-weight:700;color:${L>ok?'#e0546e':'#2fa58b'}">希望の借入額${fmt(L)}万円は、この目安の${(L/Math.max(1,ok)*100).toFixed(0)}%です${L>ok?`（約${fmt(Math.round((L-ok)/10)*10)}万円多い）`:''}</span></div>`;
 }
 
 function render(){
