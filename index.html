@@ -74,6 +74,17 @@ body.pdfMode .scroll,body.pdfMode .tx-scroll,body.pdfMode .cfw{overflow:visible!
 body.pdfMode .cft,body.pdfMode .tx-tbl{font-size:10.5px!important}body.pdfMode th{position:static!important}
 body.pdfMode .tx-grid,body.pdfMode .scm{grid-template-columns:minmax(0,1fr)!important}
 body.pdfMode .band{padding:18px 0!important}
+
+.dx{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr);gap:18px;margin-top:14px;align-items:start}@media(max-width:760px){.dx{grid-template-columns:minmax(0,1fr)}}
+.dxAll{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px;text-align:center}.dxAll>p:first-child{margin:0;font-weight:900;color:var(--sub)}
+.dxBig{display:inline-grid;place-items:center;width:110px;height:110px;border-radius:50%;color:#fff;font-size:64px;font-weight:900;margin:8px 0;font-family:inherit}
+#dxAllT{margin:0;font-size:14px;line-height:1.7}#dxAllT b{font-size:17px}
+.dxList{display:grid;gap:10px}
+.dxRow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.dxG{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;color:#fff;font-size:26px;font-weight:900}
+.dxRow h4{margin:0 0 2px;font-size:16px}.dxRow h4 small{margin-left:8px;font-size:12.5px;color:var(--sub);font-weight:700}
+.dxRow p{margin:0;font-size:14px;line-height:1.65}.dxH{margin-top:6px!important;background:#fff6e5;border-radius:10px;padding:6px 10px;font-size:13.5px!important}.dxH.ok{background:#eefaf6}
+.dxScale{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:13px;color:var(--sub)}.dxScale i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;color:#fff;font-style:normal;font-weight:900;margin-right:5px}
 </style>
 <script>
 // ▼Googleアナリティクス（GA4）の測定ID（G-から始まるID）に書きかえてください
@@ -231,6 +242,30 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 </div>
 </div>
 </section>
+<section class="band" id="dxSec">
+<div class="wrap">
+<h2>お金の健康診断の結果</h2>
+<p class="sub">健康診断の判定のように、家計の項目ごとにS〜Dで判定しました。CとDの項目には改善のヒントを付けています。</p>
+<div class="dx">
+<div class="dxAll"><p>総合判定</p><b id="dxAll" class="dxBig"></b><p id="dxAllT"></p></div>
+<div class="dxList" id="dxList"></div>
+</div>
+<div class="dxScale"><span><i style="background:#1f9d8a">S</i>とても良好</span><span><i style="background:#4cc3a8">A</i>良好</span><span><i style="background:#3fb0e0">B</i>おおむね良好</span><span><i style="background:#f2ad2e">C</i>要注意（見直しを）</span><span><i style="background:#ff5a6e">D</i>要改善（早めの対策を）</span></div>
+<details class="srcBox"><summary>判定のしかた（基準）を見る</summary><div class="srcIn">
+<ul class="srcOwn">
+<li><b>老後のお金</b>：90歳まで金融資産（預貯金＋運用）がマイナスにならなければA、65歳以降もいちばん少ない時に生活費1年分以上残ればS。マイナスになる年齢が85歳以上ならB、75〜84歳ならC、75歳未満ならD。</li>
+<li><b>家計の余裕</b>：今から65歳までで金融資産がいちばん少ない年に、生活費の何か月分が残るか。12か月以上S、6か月以上A、3か月以上B、0以上C、マイナスはD。</li>
+<li><b>住まいの負担</b>：住宅ローンの返済（賃貸は家賃）が手取りに占める割合。15%以下S、20%以下A、25%以下B、30%以下C、それ以上D。完済が75歳をこえる場合は1段階下げます。</li>
+<li><b>教育費のピーク</b>：お子さまが15〜22歳の時期で金融資産がいちばん少ない年に、生活費の何か月分が残るか。24か月以上S、12か月以上A、6か月以上B、0以上C、マイナスはD。</li>
+<li><b>万一のことがあった場合／働けなくなった場合</b>：来年に起きたとして（収入の多い方が対象）、「万が一のときのキャッシュフロー」と同じ計算で金融資産がマイナスになるかどうか。基準は「老後のお金」と同じです。今の保障額と、そのコーナーの設定を使います。</li>
+<li><b>貯蓄・資産づくり</b>：今後5年間の手取り収入のうち、貯蓄と積立に回せる割合の平均（住宅購入や出産などの年も含みます）。20%以上S、15%以上A、10%以上B、5%以上C、5%未満D。</li>
+<li><b>総合判定</b>：S=5点、A=4点、B=3点、C=2点、D=1点の平均。4.5点以上S、3.75点以上A、2.9点以上B、2.1点以上C、それ未満D。</li>
+</ul>
+<p class="srcNote">判定の基準は、家計相談でよく使われる目安をもとに、お金のHOMEドクターが決めたものです。公的な基準ではありません。入力した条件にもとづく目安で、将来を保証するものではありません。</p>
+</div></details>
+</div>
+</section>
+
 
 <style>
 .alt{background:#f0faf6}
@@ -1607,6 +1642,7 @@ function render(){
  if(o.buy&&o.buy<Y0){const end=Y0-1+o.prem;$('pastS').textContent=`毎月の返済 約${M.ln.m.toFixed(1)}万円・完済は${end}年（${NH}${end-o.byH}歳）`+(o.pded?`／住宅ローン控除はあと${o.pded}年（${Y0}〜${Y0+o.pded-1}年分）`:'');}
  const md=renderMed(o,M,death);
  renderSc(o,M);
+ renderDx(o,M);
  // キャッシュフロー表
  const kidTxt=r=>r.kidsAges.length?r.kidsAges.map(a=>a+'歳').join('・'):'';
  const n0=v=>Math.abs(v)<0.5?'-':fmt(v);
@@ -1641,7 +1677,7 @@ function preparePrint(){
   ['住まい',home],
   ['暮らし',`生活費 月${o.live}万円・保険料 月${o.insM}万円・${o.car?'車あり':'車なし'}・今の預貯金${fmt(o.cash)}万円`],
   ['積立',acctsLine(o)||'なし'],
-  ['結果',$('finding').textContent],
+  ['結果',$('finding').textContent],...(dxLast?[['お金の健康診断',`総合判定 ${dxLast.all}（${GRADE[dxLast.all].t}）／`+dxLast.items.map(i=>i.k.replace(/（.*?）/,'')+' '+i.g).join('・')]]:[]),
  ];
  $('printHead').innerHTML=`<div class="ph"><h2>ライフプラン・シミュレーション結果</h2><p class="d">作成日：${ds}　お金のHOMEドクター　｜　この結果は入力した条件にもとづく目安で、将来を保証するものではありません。</p><table>${rows.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table></div>`;
  render();
@@ -1704,6 +1740,59 @@ async function makePdf(){
  finally{document.body.classList.remove('pdfMode');document.body.style.width=prevW;restorePrint();btns.forEach((b,i)=>b.textContent=old[i]);pdfBusy=false}
 }
 
+
+// ===== お金の健康診断（S〜Dの判定） =====
+const GRADE={S:{t:'とても良好',c:'#1f9d8a'},A:{t:'良好',c:'#4cc3a8'},B:{t:'おおむね良好',c:'#3fb0e0'},C:{t:'要注意（見直しを）',c:'#f2ad2e'},D:{t:'要改善（早めの対策を）',c:'#ff5a6e'}};
+const GP={S:5,A:4,B:3,C:2,D:1};
+const byStep=(v,th)=>v>=th[0]?'S':v>=th[1]?'A':v>=th[2]?'B':v>=th[3]?'C':'D';
+let dxLast=null;
+function renderDx(o,M){
+ const R=M.rows,r0=R.find(r=>r.y===Y0)||R[0],r1=R.find(r=>r.y===Y0+1)||r0;
+ const spendM=Math.max(1,(r0.spend-r0.save)/12),take=Math.max(1,r1.netH+r1.netW);
+ const items=[];
+ const sustain=(MM,by,from)=>{const neg=MM.rows.find(r=>r.y>=from&&r.fa<0);if(!neg){const mn=Math.min(...MM.rows.filter(r=>r.y>=from).map(r=>r.fa));return {g:mn>=spendM*12?'S':'A',neg:null,mn}}const a=neg.y-by;return {g:a>=85?'B':a>=75?'C':'D',neg,a}};
+ // 1 老後資金
+ {const y65=o.byH+65,s=sustain(M,o.byH,y65),r65=R.find(r=>r.y===y65);
+  items.push({k:'老後のお金',g:s.g,v:s.neg?`${NH}${s.a}歳（${s.neg.y}年）で金融資産がマイナスに`:`${NH}90歳まで金融資産はマイナスにならない（65歳時点 ${man(r65?r65.fa:0)}）`,
+   h:'積立の額や期間、退職後の働き方、生活費を見直すと改善します。上の設定を動かして確かめてみましょう。'});}
+ // 2 家計の余裕（今〜65歳）
+ {const rs=R.filter(r=>r.y>=Y0&&r.y<o.byH+65),mn=rs.reduce((a,r)=>r.fa<a.fa?r:a,rs[0]||r0),mo=mn.fa/spendM;
+  items.push({k:'家計の余裕（今から65歳まで）',g:byStep(mo,[12,6,3,0]),v:`いちばん少ない${mn.y}年に ${man(mn.fa)}（生活費の約${Math.max(0,mo).toFixed(1)}か月分）`,
+   h:'生活費の6か月分を目安に預貯金を残しておくと安心です。住宅購入や教育費の時期が重なっていないか確かめましょう。'});}
+ // 3 住まいの負担
+ {let share,label,last=null;
+  if(o.buy){share=M.ln.m*12/take;label=`住宅ローンの返済は手取りの${(share*100).toFixed(1)}%`;const lr=R.filter(r=>r.loanPay>0);last=lr.length?lr[lr.length-1].y:null}
+  else{share=o.rent*12/take;label=`家賃は手取りの${(share*100).toFixed(1)}%`}
+  let g=share<=.15?'S':share<=.20?'A':share<=.25?'B':share<=.30?'C':'D';
+  const endAge=last?last-o.byH:0;if(endAge>75&&g!=='D')g='SABCD'[Math.min(4,'SABCD'.indexOf(g)+1)];
+  items.push({k:'住まいの負担',g,v:label+(last?`／完済は${last}年（${NH}${endAge}歳）`:''),
+   h:o.buy?'返済は手取りの20〜25%以内が目安です。借入額・返済期間・繰上返済を見直しましょう。完済が75歳をこえると老後の負担になります。':'住居費は手取りの25%以内が目安です。'});}
+ // 4 教育費のピーク
+ {const B=o.births;if(B.length){const rs=R.filter(r=>B.some(b=>r.y-b>=15&&r.y-b<=22));
+   if(rs.length){const mn=rs.reduce((a,r)=>r.fa<a.fa?r:a,rs[0]),mo=mn.fa/spendM;
+    items.push({k:'教育費のピーク',g:byStep(mo,[24,12,6,0]),v:`高校〜大学の時期でいちばん少ない${mn.y}年に ${man(mn.fa)}（生活費の約${Math.max(0,mo).toFixed(1)}か月分）`,
+     h:'大学の時期に向けて早めに教育費をためておくと、負担が平らになります。進路の選び方でも大きく変わります。'});}}}
+ // 5・6 万が一（今年の終わりに起きた場合）
+ {const P=o.sp&&o.incW>o.incH?'W':'H',S=P==='H'?'W':'H',t=Y0+1,nP=P==='H'?NH:NW,nS=S==='H'?NH:NW;
+  const base={who:P,from:t,surv:+$('surv').value/100,wk:o.sp?+$('scWk').value:1,dan:$('dan').checked,sup0:+$('scSup0').value,sup1:+$('scSup1').value};
+  const D=model({...o,births:o.births.filter(b=>b<=t),sc:{...base,type:'death',to:0,med:0,lump:+$('have').value,insM:0}});
+  const refD=o.sp?S:'H',sD=sustain(D,o['by'+refD],t);
+  items.push({k:`${nP}に万一のことがあった場合`,g:sD.g,v:sD.neg?`${t}年に亡くなった場合、${refD==='H'?NH:NW}${sD.a}歳（${sD.neg.y}年）で金融資産がマイナスに（今の死亡保障 ${fmt(+$('have').value)}万円で計算）`:`${t}年に亡くなった場合も、金融資産はマイナスにならない（今の死亡保障 ${fmt(+$('have').value)}万円で計算）`,
+   h:'遺族年金・団信・貯蓄でまかなえない分を、「必要保障額」と「万が一のときのキャッシュフロー」で確かめましょう。'});
+  const X=model({...o,sc:{...base,type:'dis',to:t+4,forever:false,med:+$('scMed').value,lump:0,insM:+$('haveM').value}}),sX=sustain(X,o['by'+P],t);
+  items.push({k:`${nP}が5年働けなくなった場合`,g:sX.g,v:sX.neg?`${nP}${sX.a}歳（${sX.neg.y}年）で金融資産がマイナスに（今の就業不能保障 月${fmt(+$('haveM').value)}万円で計算）`:`金融資産はマイナスにならない（今の就業不能保障 月${fmt(+$('haveM').value)}万円で計算）`,
+   h:'傷病手当金・障害年金と預貯金で何年もちこたえられるかを、「万が一のときのキャッシュフロー」で確かめましょう。'});}
+ // 7 貯蓄・資産づくり（今後5年の平均）
+ {const rs=R.filter(r=>r.y>=Y0&&r.y<Y0+5),inc=rs.reduce((a,r)=>a+r.income,0)||1,sv=rs.reduce((a,r)=>a+r.flow+r.save,0),rate=sv/inc,mon=rs.reduce((a,r)=>a+r.save,0)/rs.length/12;
+  items.push({k:'貯蓄・資産づくり（今後5年の平均）',g:byStep(rate,[.20,.15,.10,.05]),v:`手取り収入のうち約${(rate*100).toFixed(1)}%を貯蓄・積立に回せる見込み（うち積立は毎月約${mon.toFixed(1)}万円）`,
+   h:'手取りの10〜20%を貯蓄・積立に回すのが目安です。固定費（通信費・保険料・車など）から見直すと続けやすくなります。'});}
+ const avg=items.reduce((s,i)=>s+GP[i.g],0)/items.length,all=avg>=4.5?'S':avg>=3.75?'A':avg>=2.9?'B':avg>=2.1?'C':'D';
+ const msg={S:'とても良い状態です。今の計画を続けながら、年に1回見直しましょう。',A:'良い状態です。大きな見直しは必要ありません。年に1回確かめましょう。',B:'おおむね良好です。気になる項目だけ、ようすを見ながら整えていきましょう。',C:'見直したい項目があります。下の「改善のヒント」から始めましょう。',D:'早めに対策したい項目があります。一度いっしょに確かめてみませんか。'}[all];
+ $('dxAll').textContent=all;$('dxAll').style.background=GRADE[all].c;$('dxAllT').innerHTML=`<b>${GRADE[all].t}</b><br>${msg}`;
+ $('dxList').innerHTML=items.map(i=>`<div class="dxRow"><span class="dxG" style="background:${GRADE[i.g].c}">${i.g}</span><div><h4>${i.k}<small>${GRADE[i.g].t}</small></h4><p>${i.v}</p>${'CD'.includes(i.g)?`<p class="dxH">改善のヒント：${i.h}</p>`:i.g==='B'?'<p class="dxH ok">大きな問題はありません。年に1回見直しましょう。</p>':'<p class="dxH ok">今の状態を続けましょう。</p>'}</div></div>`).join('');
+ dxLast={all,items};
+ return dxLast;
+}
 
 // ===== 積立口座（人ごと・口座ごと） =====
 const ATYPE={nisa:'NISA',ideco:'iDeCo',kids:'学資・こども',other:'その他の積立'};
