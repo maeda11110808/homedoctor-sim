@@ -94,6 +94,8 @@ body.pdfMode .band{padding:18px 0!important}
 .shareBox{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:start;margin-top:14px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px}
 @media(max-width:700px){.shareBox{grid-template-columns:minmax(0,1fr)}}
 .shareBtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;margin:0 8px 8px 0;border-radius:999px;border:2px solid var(--sky);background:#fff;color:#2a7fb8;font:inherit;font-weight:900;text-decoration:none;cursor:pointer}
+.shareStep{margin:4px 0 6px;font-weight:900;color:var(--ink,#1f2d3d)}#shareWho{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-bottom:12px}#shareTxt{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.7;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fbfdff;resize:vertical}
+body.pdfMode .shareTpl{display:none!important}@media print{.shareTpl{display:none!important}}
 .shareBtn.shLine{background:#06c755;border-color:#06c755;color:#fff}
 .shareQR{text-align:center}.shareP p{margin:0 0 10px;line-height:1.8}.shareBig{font-size:20px;font-weight:900}#qr{display:block;width:fit-content;margin:0 auto;padding:8px;background:#fff;border:2px solid var(--line);border-radius:14px;min-width:160px;min-height:160px}#qr img,#qr canvas{display:block}
 body.pdfMode #shareSec .shareBtn,body.pdfMode #shareSec .shareCode,body.pdfMode #shareMsg{display:none!important}
@@ -1142,8 +1144,10 @@ window.addEventListener('load',()=>setTimeout(render,50));
 <div class="shareBox">
 <div class="shareL">
 <div class="printOnly shareP"><p class="shareBig">ご家族やご友人で、お金のことが気になっている方はいませんか？</p><p>右のQRコードをスマホのカメラで読み取ると、同じ「お金の健康診断」を無料で使えます。入力した内容は外に送られません。結果を見て気になることがあれば、お金のHOMEドクターの公式LINEから無料で相談できます。</p></div>
-<a class="shareBtn shLine" id="shareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
-<button type="button" class="shareBtn" id="shareCopy">リンクをコピーする</button>
+<div class="shareTpl"><p class="shareStep">① だれに送りますか？</p><div class="seg" id="shareWho"><button type="button" data-t="friend">友だち</button><button type="button" data-t="mama">子育て仲間</button><button type="button" data-t="family">親・きょうだい</button><button type="button" data-t="partner">パートナー</button><button type="button" data-t="work">職場の人</button></div>
+<p class="shareStep">② 送る文面（自由に書きかえられます）</p><textarea id="shareTxt" rows="11" maxlength="600"></textarea><p class="sub" style="font-size:12.5px;margin:4px 0 10px">文面の最後に、このツールのリンクが自動で付きます。スタンプは、送ったあとにLINEのトーク画面で続けて送ってください（リンクからはスタンプを付けられません）。</p></div>
+<a class="shareBtn shLine" id="shareLine" href="#" target="_blank" rel="noopener">③ LINEで送る</a>
+<button type="button" class="shareBtn" id="shareCopy">文面とリンクをコピーする</button>
 <p class="sub" id="shareMsg" style="min-height:1.4em"></p>
 <div class="f shareCode"><label for="myCode">紹介コード（担当者からお伝えしたもの・なくても使えます）</label><input type="text" id="myCode" maxlength="12" placeholder="例：A12" autocomplete="off"></div>
 <p class="sub shareCode" style="font-size:12.5px">紹介コードを入れておくと、送ったリンクからご相談があったときに、あなたからのご紹介だとわかります。</p>
@@ -1906,18 +1910,71 @@ const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},lsSe
  if(okCode(me))lsSet('hdMyCode',me);
  if(okCode(from)&&from!==lsGet('hdMyCode')){lsSet('hdRefFrom',from);try{window.hdTrack('referral_visit',{ref_code:from})}catch(e){}}
 })();
+const SHARE_TPL={
+friend:`😊 ちょっといいもの見つけたからシェアするね！
+
+家族の年収や子どもの年齢を入れるだけで
+💰 老後のお金
+🏠 住宅ローン
+🎒 教育費
+☂️ もしものとき
+まで「お金の健康診断」をしてくれて、S〜Dで判定が出るの📊
+
+わたしもやってみたら、うちの家計のどこが弱いのかがわかってスッキリした✨
+無料で、名前や連絡先の登録もいらないよ👍
+気が向いたらやってみてね〜🍀`,
+mama:`👶 教育費っていつ・いくらかかるのか、ずっと気になってたんだけど…
+
+このツールで見てみたら、子どもの年齢ごとにグラフで出てきてわかりやすかった！📈
+住宅ローンや老後のお金、もしものときまで、S〜Dで判定してくれるよ✨
+
+無料で、名前の登録もいらないし、入れた数字は外に送られないから安心😊
+よかったら使ってみて〜🎒`,
+family:`📮 この前話してたお金のこと、これでざっくり見られるよ。
+
+年齢や収入を入れると
+👴👵 年金がいくらもらえそうか
+💡 老後に足りなくなりそうな額
+☂️ もしものときのお金
+まで、グラフとS〜Dの判定で出してくれるよ📊
+
+無料で、名前の登録もいらないし、入れた数字は外に送られないよ。
+今度会ったとき、一緒に見てみよう😊`,
+partner:`💑 今度の休みに、一緒にこれ見てみない？
+
+ふたりの収入や子どもの予定を入れると
+🏠 家はいくらまでなら無理なく買えるか
+🎒 教育費がいつ増えるか
+👴👵 老後にいくら残りそうか
+をグラフで見られて、S〜Dで判定してくれるよ📊
+
+わたしもちょっとやってみたけど、話し合うきっかけにちょうどよさそう☺️`,
+work:`お疲れさまです😊
+この前お金の話が出たので、参考になりそうなツールを共有します📊
+
+家族の条件を入れると、老後のお金・住宅ローン・教育費・もしものときまで「お金の健康診断」をしてくれて、S〜Dで判定が出ます。
+無料で、名前や連絡先の登録も不要、入力した数字は外に送られない仕組みです🙆
+
+よければ使ってみてください🍀`};
+let shareKind='friend',shareEdited=false;
+function setTpl(k){shareKind=k;$('shareTxt').value=SHARE_TPL[k];shareEdited=false;document.querySelectorAll('#shareWho button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));updLine()}
+function updLine(){const body=($('shareTxt').value||'').trim();$('shareLine').href='https://line.me/R/share?text='+encodeURIComponent((body?body+'\n\n':'')+'👇 ここからできます\n'+shareUrl())}
+$('shareWho').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(shareEdited&&!confirm('書きかえた文面を、選んだ相手向けの文面に戻しますか？'))return;setTpl(b.dataset.t)});
+$('shareTxt').addEventListener('input',()=>{shareEdited=true;updLine()});
+
 function shareUrl(){const c=lsGet('hdMyCode');return SHARE_BASE+(okCode(c)?'?from='+encodeURIComponent(c):'')}
 let qrLast='';
 function drawQR(){const u=shareUrl();$('shareUrlTxt').textContent=u;
- $('shareLine').href='https://line.me/R/share?text='+encodeURIComponent('お金の健康診断ができるシミュレーターだよ。家族の条件を入れると、老後のお金・住宅ローン・万が一のときまでS〜Dで判定してくれる（無料・入力した内容は外に送られない）\n'+u);
+ updLine();
  if(u===qrLast)return;qrLast=u;
  const go=()=>{try{$('qr').innerHTML='';const tmp=document.createElement('div');new QRCode(tmp,{text:u,width:160,height:160,correctLevel:QRCode.CorrectLevel.M});const cv=tmp.querySelector('canvas');if(cv){const c2=document.createElement('canvas');c2.width=cv.width;c2.height=cv.height;c2.getContext('2d').drawImage(cv,0,0);c2.style.cssText='display:block;width:160px;height:160px';c2.setAttribute('role','img');c2.setAttribute('aria-label','このシミュレーターのQRコード');$('qr').appendChild(c2)}else{const im=tmp.querySelector('img');if(im){im.style.display='block';$('qr').appendChild(im)}}}catch(e){$('qr').textContent=''}};
  if(window.QRCode)go();else loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js').then(go).catch(()=>{$('qr').style.display='none'});
 }
 $('myCode').value=lsGet('hdMyCode');
 $('myCode').addEventListener('input',e=>{const v=e.target.value.trim();if(!v||okCode(v)){lsSet('hdMyCode',v);$('shareMsg').textContent='';drawQR()}else $('shareMsg').textContent='紹介コードは英数字12文字までです'});
-$('shareCopy').addEventListener('click',async()=>{const u=shareUrl();try{await navigator.clipboard.writeText(u);$('shareMsg').textContent='リンクをコピーしました'}catch(e){$('shareMsg').textContent='コピーできませんでした。下のURLを長押ししてコピーしてください'}try{window.hdTrack('share_copy',{})}catch(e){}});
-$('shareLine').addEventListener('click',()=>{try{window.hdTrack('share_line',{})}catch(e){}});
+$('shareCopy').addEventListener('click',async()=>{const body=($('shareTxt').value||'').trim(),u=(body?body+'\n\n':'')+'👇 ここからできます\n'+shareUrl();try{await navigator.clipboard.writeText(u);$('shareMsg').textContent='文面とリンクをコピーしました。InstagramやメールにもそのままA貼り付けられます'.replace('A','')}catch(e){$('shareMsg').textContent='コピーできませんでした。下のURLを長押ししてコピーしてください'}try{window.hdTrack('share_copy',{})}catch(e){}});
+$('shareLine').addEventListener('click',()=>{try{window.hdTrack('share_line',{to:shareKind,edited:shareEdited?1:0})}catch(e){}});
+setTpl('friend');
 
 // ===== 積立口座（人ごと・口座ごと） =====
 const ATYPE={nisa:'NISA',ideco:'iDeCo',kids:'学資・こども',other:'その他の積立'};
