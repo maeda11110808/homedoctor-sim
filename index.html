@@ -23,10 +23,12 @@
  var KEYS=['feature','step_number','step_name','mode','location','method','section','link_type','link_domain','ref_code','status','template'];
  w.hdTrack=function(name,p){
   if(!w.HD_TRACK||!/^[a-z0-9_]{1,40}$/.test(name))return;p=p||{};
-  var o={event:'hd_event',hd_event_name:name};
-  KEYS.forEach(function(k){var v=p[k];o['hd_'+k]=(v===undefined||v===null||v==='')?undefined:String(v).slice(0,100)});
-  w.dataLayer.push(o);
+  var o={event:'hd_event',hd_event_name:name},g={};
+  KEYS.forEach(function(k){var v=p[k];v=(v===undefined||v===null||v==='')?undefined:String(v).slice(0,100);o['hd_'+k]=v;if(v!==undefined)g[k]=v});
+  w.dataLayer.push(o); // GTMで今後タグを足すときに使う合図（GA4へはこれでは送らない）
+  w.gtag('event',name,g); // GTMの中のGoogleタグ（G-8Y3TC2L9JM）がGA4へ送る
  };
+ w.gtag=w.gtag||function(){w.dataLayer.push(arguments)};
  if(w.HD_TRACK){
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(w,document,'script','dataLayer','GTM-5SR5CHBN');
   if(ref)w.hdTrack('referral_visit',{ref_code:ref});
