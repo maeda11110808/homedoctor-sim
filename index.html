@@ -90,6 +90,14 @@ body.pdfMode .band{padding:18px 0!important}
 .penCard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 16px}.penCard h4{margin:0 0 6px;font-size:16px}
 .penCard .l{margin:6px 0 0;font-size:12.5px;color:var(--sub)}.penCard .v{margin:0;font-size:22px;font-weight:900}.penCard .v small{font-size:13px;font-weight:700;margin-left:6px;color:var(--sub)}
 .penCard .s{margin:8px 0 0;font-size:12.5px;color:var(--sub);background:var(--soft);border-radius:10px;padding:6px 10px}
+
+.shareBox{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:start;margin-top:14px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px}
+@media(max-width:700px){.shareBox{grid-template-columns:minmax(0,1fr)}}
+.shareBtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;margin:0 8px 8px 0;border-radius:999px;border:2px solid var(--sky);background:#fff;color:#2a7fb8;font:inherit;font-weight:900;text-decoration:none;cursor:pointer}
+.shareBtn.shLine{background:#06c755;border-color:#06c755;color:#fff}
+.shareQR{text-align:center}.shareP p{margin:0 0 10px;line-height:1.8}.shareBig{font-size:20px;font-weight:900}#qr{display:block;width:fit-content;margin:0 auto;padding:8px;background:#fff;border:2px solid var(--line);border-radius:14px;min-width:160px;min-height:160px}#qr img,#qr canvas{display:block}
+body.pdfMode #shareSec .shareBtn,body.pdfMode #shareSec .shareCode,body.pdfMode #shareMsg{display:none!important}
+@media print{#shareSec .shareBtn,#shareSec .shareCode,#shareMsg{display:none!important}}
 </style>
 <script>
 // ▼Googleアナリティクス（GA4）の測定ID（G-から始まるID）に書きかえてください
@@ -1127,6 +1135,25 @@ window.addEventListener('load',()=>setTimeout(render,50));
 </div>
 </section>
 
+<section class="band alt" id="shareSec">
+<div class="wrap">
+<h2>ご家族・ご友人にも「お金の健康診断」を</h2>
+<p class="sub">このシミュレーターは無料で使えます。気になっている方がいたら、リンクを送ってあげてください。送られるのはこのページのリンクとひと言だけで、あなたが入力した数字や結果は送られません。</p>
+<div class="shareBox">
+<div class="shareL">
+<div class="printOnly shareP"><p class="shareBig">ご家族やご友人で、お金のことが気になっている方はいませんか？</p><p>右のQRコードをスマホのカメラで読み取ると、同じ「お金の健康診断」を無料で使えます。入力した内容は外に送られません。結果を見て気になることがあれば、お金のHOMEドクターの公式LINEから無料で相談できます。</p></div>
+<a class="shareBtn shLine" id="shareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+<button type="button" class="shareBtn" id="shareCopy">リンクをコピーする</button>
+<p class="sub" id="shareMsg" style="min-height:1.4em"></p>
+<div class="f shareCode"><label for="myCode">紹介コード（担当者からお伝えしたもの・なくても使えます）</label><input type="text" id="myCode" maxlength="12" placeholder="例：A12" autocomplete="off"></div>
+<p class="sub shareCode" style="font-size:12.5px">紹介コードを入れておくと、送ったリンクからご相談があったときに、あなたからのご紹介だとわかります。</p>
+</div>
+<div class="shareQR"><div id="qr"></div><p class="sub" style="font-size:12.5px;margin-top:6px">スマホのカメラで読み取ると、このシミュレーターが開きます</p><p class="sub num" id="shareUrlTxt" style="font-size:11.5px;word-break:break-all"></p></div>
+</div>
+</div>
+</section>
+
+
 
 <script>
 {
@@ -1678,7 +1705,7 @@ function render(){
  const n0=v=>Math.abs(v)<0.5?'-':fmt(v);
  $('cf').innerHTML=M.rows.map(r=>{const other=r.income-r.netH-r.netW;const oth=r.spend-r.live-r.kidLive-r.house-r.edu-r.save-r.ins-r.car-r.leis;return `<tr class="${r.notes.length?'ev':''}"><td>${r.y}</td><td>${r.aH}歳</td><td>${o.sp?r.aW+'歳':'-'}</td><td>${kidTxt(r)}</td><td class="l">${r.notes.join('、')}</td><td>${n0(r.netH)}</td><td>${n0(r.netW)}</td><td>${n0(other)}</td><td class="sum">${fmt(r.income)}</td><td>${n0(r.live+r.kidLive)}</td><td>${n0(r.house)}</td><td>${n0(r.edu)}</td><td>${n0(r.ins)}</td><td>${n0(r.car)}</td><td>${n0(r.leis)}</td><td>${n0(oth)}</td><td>${n0(r.save)}</td><td class="sum">${fmt(r.spend)}</td><td class="${r.flow<0?'neg':''}">${fmt(r.flow)}</td><td class="${r.cash<0?'neg':''}">${fmt(r.cash)}</td><td>${fmt(r.inv)}</td><td class="sum ${r.fa<0?'neg':''}">${fmt(r.fa)}</td><td>${n0(r.bal)}</td></tr>`}).join('');
  // LINE相談
- const msg=['シミュレーションの結果を見て、相談したいです。',
+ let msg=['シミュレーションの結果を見て、相談したいです。',
   `・${NH}65歳時点の金融資産：${man(k.fa65)}`,
   `・いちばん少ない年：${k.min.y}年 ${man(k.min.fa)}`,
   o.buy&&o.buy<Y0?`・住宅：${o.buy}年に購入済み／ローン残高${fmt(o.pbal)}万円・残り${o.prem}年／${M.rate.toFixed(2)}%（毎月 約${M.ln.m.toFixed(1)}万円）`:o.buy?`・住宅ローン：${fmt(o.loan)}万円／${term}年／${M.rate.toFixed(2)}%（毎月 約${M.ln.m.toFixed(1)}万円）`:'・住宅：賃貸のまま',
@@ -1686,6 +1713,7 @@ function render(){
   o.kids?`・教育費の総額：${man(k.edu)}`:'',
   `・必要保障額（${death.t}年）：${man(death.gap)}`].filter(Boolean).join('\n');
  $('ctaMsg').textContent=msg;
+ {const rf=lsGet('hdRefFrom');if(okCode(rf)&&!msg.includes('紹介コード')){msg+=`\n（紹介コード：${rf}）`;$('ctaMsg').textContent=msg}}
  $('ctaBtn').href=`https://line.me/R/oaMessage/${encodeURIComponent(LINE_ID)}/?${encodeURIComponent(msg)}`;
  try{const s={...o,gr:o.gr*100};delete s.ret;delete s.births;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
 }
@@ -1868,6 +1896,29 @@ function renderPen(o,M){
  $('penFoot').textContent=`年金の自動計算は、老齢基礎年金を満額（令和8年度847,300円）とし、老齢厚生年金を「20代前半からの平均年収×5.481/1000×加入年数」で見積もった概算です（加給年金・在職老齢年金・税金・社会保険料は含みません）。ねんきん定期便の見込み額を入れると、その額を使います。繰上げは1か月0.4%減、繰下げは1か月0.7%増で計算しています。不足額は、${NH}65〜90歳の毎年の「支出（積立を除く）−収入（年金・働いた分。退職金を除く）」の合計です。65歳以降の運用益はこの比較には含めていないため、運用を続けた場合の「90歳時点の金融資産」とは差が出ます。金額は物価上昇を含んだ将来の額です。`;
 }
 
+
+// ===== ご家族・ご友人への紹介（リンク・QR・紹介コード） =====
+const SHARE_BASE='https://maeda11110808.github.io/homedoctor-sim/';
+const okCode=c=>/^[A-Za-z0-9_-]{1,12}$/.test(c||'');
+const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},lsSet=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
+(()=>{const q=new URLSearchParams(location.search);
+ const me=q.get('me'),from=q.get('from');
+ if(okCode(me))lsSet('hdMyCode',me);
+ if(okCode(from)&&from!==lsGet('hdMyCode')){lsSet('hdRefFrom',from);try{window.hdTrack('referral_visit',{ref_code:from})}catch(e){}}
+})();
+function shareUrl(){const c=lsGet('hdMyCode');return SHARE_BASE+(okCode(c)?'?from='+encodeURIComponent(c):'')}
+let qrLast='';
+function drawQR(){const u=shareUrl();$('shareUrlTxt').textContent=u;
+ $('shareLine').href='https://line.me/R/share?text='+encodeURIComponent('お金の健康診断ができるシミュレーターだよ。家族の条件を入れると、老後のお金・住宅ローン・万が一のときまでS〜Dで判定してくれる（無料・入力した内容は外に送られない）\n'+u);
+ if(u===qrLast)return;qrLast=u;
+ const go=()=>{try{$('qr').innerHTML='';const tmp=document.createElement('div');new QRCode(tmp,{text:u,width:160,height:160,correctLevel:QRCode.CorrectLevel.M});const cv=tmp.querySelector('canvas');if(cv){const c2=document.createElement('canvas');c2.width=cv.width;c2.height=cv.height;c2.getContext('2d').drawImage(cv,0,0);c2.style.cssText='display:block;width:160px;height:160px';c2.setAttribute('role','img');c2.setAttribute('aria-label','このシミュレーターのQRコード');$('qr').appendChild(c2)}else{const im=tmp.querySelector('img');if(im){im.style.display='block';$('qr').appendChild(im)}}}catch(e){$('qr').textContent=''}};
+ if(window.QRCode)go();else loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js').then(go).catch(()=>{$('qr').style.display='none'});
+}
+$('myCode').value=lsGet('hdMyCode');
+$('myCode').addEventListener('input',e=>{const v=e.target.value.trim();if(!v||okCode(v)){lsSet('hdMyCode',v);$('shareMsg').textContent='';drawQR()}else $('shareMsg').textContent='紹介コードは英数字12文字までです'});
+$('shareCopy').addEventListener('click',async()=>{const u=shareUrl();try{await navigator.clipboard.writeText(u);$('shareMsg').textContent='リンクをコピーしました'}catch(e){$('shareMsg').textContent='コピーできませんでした。下のURLを長押ししてコピーしてください'}try{window.hdTrack('share_copy',{})}catch(e){}});
+$('shareLine').addEventListener('click',()=>{try{window.hdTrack('share_line',{})}catch(e){}});
+
 // ===== 積立口座（人ごと・口座ごと） =====
 const ATYPE={nisa:'NISA',ideco:'iDeCo',kids:'学資・こども',other:'その他の積立'};
 const AFTER={keep:'同じ利回りで運用を続ける',bond:'債券中心に切り替える（値動きを小さく）',cash:'取り崩して預貯金に移す'};
@@ -2038,6 +2089,7 @@ if(location.hash==='#print'){try{if(window.name.startsWith('hdp:')){saved=JSON.p
 setInputs(saved||{});
 if(autoPrint)setTimeout(()=>makePdf(),1200);
 render();
+drawQR();
 try{const io=new IntersectionObserver(es=>es.forEach(e=>$('jump').classList.toggle('on',e.isIntersecting)));io.observe(document.querySelector('.ctrl'))}catch(e){}
 let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(render,120)});
 ro.observe($('main'));
