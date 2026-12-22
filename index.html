@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="家族の条件を入れるだけで、老後・住宅ローン・教育費・もしものときのお金をS〜Dで判定。無料・登録なし。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="お金のHOMEドクター">
+<meta property="og:title" content="わが家のお金の健康診断｜お金のHOMEドクター">
+<meta property="og:description" content="老後・住宅ローン・教育費・もしものときのお金をS〜Dで判定。無料・登録なし。">
+<meta property="og:url" content="https://maeda11110808.github.io/homedoctor-sim/">
+<meta property="og:image" content="https://maeda11110808.github.io/homedoctor-sim/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>お金のHOMEドクター　ライフプラン・シミュレーター</title>
 <meta name="claude:search" content="お金のHOMEドクターのライフプラン診断ツール。ご家族の条件を入れて、住宅ローン・教育費・老後・保障を確かめるシミュレーター。借入額・返済期間・金利・積立・教育方針を変えると、金融資産の推移グラフ、35年と50年返済の比較、住宅ローン控除を積み立てた場合の増え方、金利上昇と借入可能額のチェック、教育費のタイムライン、万一のときの必要保障額、高額療養費をふまえた医療保険・就業不能保障の目安がすぐに切り替わる。ピンクとミントのパステル調で、白衣のドクター、女の子、本を持ったキツネのキャラクターが案内する、やさしい雰囲気の画面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1145,7 +1155,7 @@ window.addEventListener('load',()=>setTimeout(render,50));
 <div class="shareL">
 <div class="printOnly shareP"><p class="shareBig">ご家族やご友人で、お金のことが気になっている方はいませんか？</p><p>右のQRコードをスマホのカメラで読み取ると、同じ「お金の健康診断」を無料で使えます。入力した内容は外に送られません。結果を見て気になることがあれば、お金のHOMEドクターの公式LINEから無料で相談できます。</p></div>
 <div class="shareTpl"><p class="shareStep">① だれに送りますか？</p><div class="seg" id="shareWho"><button type="button" data-t="friend">友だち</button><button type="button" data-t="mama">子育て仲間</button><button type="button" data-t="family">親・きょうだい</button><button type="button" data-t="partner">パートナー</button><button type="button" data-t="work">職場の人</button></div>
-<p class="shareStep">② 送る文面（自由に書きかえられます）</p><textarea id="shareTxt" rows="11" maxlength="600"></textarea><p class="sub" style="font-size:12.5px;margin:4px 0 10px">文面の最後に、このツールのリンクが自動で付きます。スタンプは、送ったあとにLINEのトーク画面で続けて送ってください（リンクからはスタンプを付けられません）。</p></div>
+<p class="shareStep">② 送る文面（自由に書きかえられます）</p><textarea id="shareTxt" rows="5" maxlength="600"></textarea><p class="sub" style="font-size:12.5px;margin:4px 0 10px">文面の最後に、このツールのリンクが自動で付きます。スタンプは、送ったあとにLINEのトーク画面で続けて送ってください（リンクからはスタンプを付けられません）。</p></div>
 <a class="shareBtn shLine" id="shareLine" href="#" target="_blank" rel="noopener">③ LINEで送る</a>
 <button type="button" class="shareBtn" id="shareCopy">文面とリンクをコピーする</button>
 <p class="sub" id="shareMsg" style="min-height:1.4em"></p>
@@ -1911,54 +1921,24 @@ const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},lsSe
  if(okCode(from)&&from!==lsGet('hdMyCode')){lsSet('hdRefFrom',from);try{window.hdTrack('referral_visit',{ref_code:from})}catch(e){}}
 })();
 const SHARE_TPL={
-friend:`😊 ちょっといいもの見つけたからシェアするね！
-
-家族の年収や子どもの年齢を入れるだけで
-💰 老後のお金
-🏠 住宅ローン
-🎒 教育費
-☂️ もしものとき
-まで「お金の健康診断」をしてくれて、S〜Dで判定が出るの📊
-
-わたしもやってみたら、うちの家計のどこが弱いのかがわかってスッキリした✨
-無料で、名前や連絡先の登録もいらないよ👍
-気が向いたらやってみてね〜🍀`,
-mama:`👶 教育費っていつ・いくらかかるのか、ずっと気になってたんだけど…
-
-このツールで見てみたら、子どもの年齢ごとにグラフで出てきてわかりやすかった！📈
-住宅ローンや老後のお金、もしものときまで、S〜Dで判定してくれるよ✨
-
-無料で、名前の登録もいらないし、入れた数字は外に送られないから安心😊
-よかったら使ってみて〜🎒`,
-family:`📮 この前話してたお金のこと、これでざっくり見られるよ。
-
-年齢や収入を入れると
-👴👵 年金がいくらもらえそうか
-💡 老後に足りなくなりそうな額
-☂️ もしものときのお金
-まで、グラフとS〜Dの判定で出してくれるよ📊
-
-無料で、名前の登録もいらないし、入れた数字は外に送られないよ。
-今度会ったとき、一緒に見てみよう😊`,
-partner:`💑 今度の休みに、一緒にこれ見てみない？
-
-ふたりの収入や子どもの予定を入れると
-🏠 家はいくらまでなら無理なく買えるか
-🎒 教育費がいつ増えるか
-👴👵 老後にいくら残りそうか
-をグラフで見られて、S〜Dで判定してくれるよ📊
-
-わたしもちょっとやってみたけど、話し合うきっかけにちょうどよさそう☺️`,
+friend:`😊 これ面白かったからシェアするね！
+家族の条件を入れるだけで、老後や住宅ローンのお金をS〜Dで判定してくれるよ📊
+無料・登録なしで使えるよ👍`,
+mama:`👶 教育費がいつ・いくらかかるか、グラフでわかったよ！
+老後や住宅ローンのお金もS〜Dで判定してくれる📊
+無料・登録なしだよ😊`,
+family:`📮 前に話してたお金のこと、これで見られるよ。
+年金の見込みや老後に足りない額までわかるよ👴👵
+今度一緒に見てみよう😊`,
+partner:`💑 今度一緒にこれ見てみない？
+家や教育費、老後のお金をS〜Dで判定してくれるよ📊
+話し合うきっかけにちょうどよさそう☺️`,
 work:`お疲れさまです😊
-この前お金の話が出たので、参考になりそうなツールを共有します📊
-
-家族の条件を入れると、老後のお金・住宅ローン・教育費・もしものときまで「お金の健康診断」をしてくれて、S〜Dで判定が出ます。
-無料で、名前や連絡先の登録も不要、入力した数字は外に送られない仕組みです🙆
-
-よければ使ってみてください🍀`};
+老後や住宅ローンのお金をS〜Dで判定できるツールです📊
+無料・登録なしなので、よければ使ってみてください🍀`};
 let shareKind='friend',shareEdited=false;
 function setTpl(k){shareKind=k;$('shareTxt').value=SHARE_TPL[k];shareEdited=false;document.querySelectorAll('#shareWho button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));updLine()}
-function updLine(){const body=($('shareTxt').value||'').trim();$('shareLine').href='https://line.me/R/share?text='+encodeURIComponent((body?body+'\n\n':'')+'👇 ここからできます\n'+shareUrl())}
+function updLine(){const body=($('shareTxt').value||'').trim();$('shareLine').href='https://line.me/R/share?text='+encodeURIComponent((body?body+'\n\n':'')+shareUrl())}
 $('shareWho').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(shareEdited&&!confirm('書きかえた文面を、選んだ相手向けの文面に戻しますか？'))return;setTpl(b.dataset.t)});
 $('shareTxt').addEventListener('input',()=>{shareEdited=true;updLine()});
 
@@ -1972,7 +1952,7 @@ function drawQR(){const u=shareUrl();$('shareUrlTxt').textContent=u;
 }
 $('myCode').value=lsGet('hdMyCode');
 $('myCode').addEventListener('input',e=>{const v=e.target.value.trim();if(!v||okCode(v)){lsSet('hdMyCode',v);$('shareMsg').textContent='';drawQR()}else $('shareMsg').textContent='紹介コードは英数字12文字までです'});
-$('shareCopy').addEventListener('click',async()=>{const body=($('shareTxt').value||'').trim(),u=(body?body+'\n\n':'')+'👇 ここからできます\n'+shareUrl();try{await navigator.clipboard.writeText(u);$('shareMsg').textContent='文面とリンクをコピーしました。InstagramやメールにもそのままA貼り付けられます'.replace('A','')}catch(e){$('shareMsg').textContent='コピーできませんでした。下のURLを長押ししてコピーしてください'}try{window.hdTrack('share_copy',{})}catch(e){}});
+$('shareCopy').addEventListener('click',async()=>{const body=($('shareTxt').value||'').trim(),u=(body?body+'\n\n':'')+shareUrl();try{await navigator.clipboard.writeText(u);$('shareMsg').textContent='文面とリンクをコピーしました。InstagramやメールにもそのままA貼り付けられます'.replace('A','')}catch(e){$('shareMsg').textContent='コピーできませんでした。下のURLを長押ししてコピーしてください'}try{window.hdTrack('share_copy',{})}catch(e){}});
 $('shareLine').addEventListener('click',()=>{try{window.hdTrack('share_line',{to:shareKind,edited:shareEdited?1:0})}catch(e){}});
 setTpl('friend');
 
