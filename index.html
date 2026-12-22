@@ -85,6 +85,11 @@ body.pdfMode .band{padding:18px 0!important}
 .dxRow h4{margin:0 0 2px;font-size:16px}.dxRow h4 small{margin-left:8px;font-size:12.5px;color:var(--sub);font-weight:700}
 .dxRow p{margin:0;font-size:14px;line-height:1.65}.dxH{margin-top:6px!important;background:#fff6e5;border-radius:10px;padding:6px 10px;font-size:13.5px!important}.dxH.ok{background:#eefaf6}
 .dxScale{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:13px;color:var(--sub)}.dxScale i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;color:#fff;font-style:normal;font-weight:900;margin-right:5px}
+
+.penCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.penCard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 16px}.penCard h4{margin:0 0 6px;font-size:16px}
+.penCard .l{margin:6px 0 0;font-size:12.5px;color:var(--sub)}.penCard .v{margin:0;font-size:22px;font-weight:900}.penCard .v small{font-size:13px;font-weight:700;margin-left:6px;color:var(--sub)}
+.penCard .s{margin:8px 0 0;font-size:12.5px;color:var(--sub);background:var(--soft);border-radius:10px;padding:6px 10px}
 </style>
 <script>
 // ▼Googleアナリティクス（GA4）の測定ID（G-から始まるID）に書きかえてください
@@ -179,14 +184,14 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 <div class="f2"><div class="f"><label for="nmH">お名前（任意）</label><input type="text" id="nmH" maxlength="10" placeholder="例：たろう" autocomplete="off"></div><div class="f"><label for="byH">生まれ年</label><select id="byH"></select></div></div>
 <div class="f"><label for="jobH">お仕事</label><select id="jobH"></select></div>
 <div class="f"><label for="incH">年収（額面） <b id="incHV" class="num"></b></label><input type="range" id="incH" min="0" max="2000" step="10"></div>
-<div class="wkbox"><p class="wkh">定年・再雇用（お勤め先にあわせて変更できます）</p><div class="f"><label for="laH">給与が下がる年齢（定年など） <b id="laHV" class="num"></b></label><input type="range" id="laH" min="50" max="75" step="1"></div><div class="f"><label for="lrH">下がったあとの給与 <b id="lrHV" class="num"></b></label><input type="range" id="lrH" min="0" max="100" step="5"></div><div class="f"><label for="rtH">仕事をやめる年齢 <b id="rtHV" class="num"></b></label><input type="range" id="rtH" min="50" max="80" step="1"></div><div class="f"><label for="svH">退職金</label><select id="svH"><option value="std">あり（お仕事にあわせた概算）</option><option value="amt">金額を入れる</option><option value="none">なし</option></select></div><div class="f" id="saHBox"><label for="saH">退職金の額 <b id="saHV" class="num"></b></label><input type="range" id="saH" min="0" max="5000" step="10"></div><p class="nsum" id="wkHS"></p></div>
+<div class="wkbox"><p class="wkh">定年・再雇用（お勤め先にあわせて変更できます）</p><div class="f"><label for="laH">給与が下がる年齢（定年など） <b id="laHV" class="num"></b></label><input type="range" id="laH" min="50" max="75" step="1"></div><div class="f"><label for="lrH">下がったあとの給与 <b id="lrHV" class="num"></b></label><input type="range" id="lrH" min="0" max="100" step="5"></div><div class="f"><label for="rtH">仕事をやめる年齢 <b id="rtHV" class="num"></b></label><input type="range" id="rtH" min="50" max="80" step="1"></div><div class="f"><label for="svH">退職金</label><select id="svH"><option value="std">あり（お仕事にあわせた概算）</option><option value="amt">金額を入れる</option><option value="none">なし</option></select></div><div class="f" id="saHBox"><label for="saH">退職金の額 <b id="saHV" class="num"></b></label><input type="range" id="saH" min="0" max="5000" step="10"></div><div class="f"><label for="penSH">年金を受け取り始める年齢 <b id="penSHV" class="num"></b></label><input type="range" id="penSH" min="60" max="75" step="1"></div><div class="f"><label for="penOH">ねんきん定期便の見込み額（年額・0なら自動計算） <b id="penOHV" class="num"></b></label><input type="range" id="penOH" min="0" max="400" step="1"></div><p class="nsum" id="wkHS"></p></div>
 <label class="chk"><input type="checkbox" id="sp"> 配偶者がいる（予定も含む）</label>
 <div id="spBox" class="sub2">
 <h3>配偶者</h3>
 <div class="f2"><div class="f"><label for="nmW">お名前（任意）</label><input type="text" id="nmW" maxlength="10" placeholder="例：はなこ" autocomplete="off"></div><div class="f"><label for="byW">生まれ年</label><select id="byW"></select></div></div>
 <div class="f"><label for="jobW">お仕事</label><select id="jobW"></select></div>
 <div class="f"><label for="incW">年収（額面・専業主婦／主夫は0） <b id="incWV" class="num"></b></label><input type="range" id="incW" min="0" max="2000" step="10"></div>
-<div class="wkbox"><p class="wkh">定年・再雇用（お勤め先にあわせて変更できます）</p><div class="f"><label for="laW">給与が下がる年齢（定年など） <b id="laWV" class="num"></b></label><input type="range" id="laW" min="50" max="75" step="1"></div><div class="f"><label for="lrW">下がったあとの給与 <b id="lrWV" class="num"></b></label><input type="range" id="lrW" min="0" max="100" step="5"></div><div class="f"><label for="rtW">仕事をやめる年齢 <b id="rtWV" class="num"></b></label><input type="range" id="rtW" min="50" max="80" step="1"></div><div class="f"><label for="svW">退職金</label><select id="svW"><option value="std">あり（お仕事にあわせた概算）</option><option value="amt">金額を入れる</option><option value="none">なし</option></select></div><div class="f" id="saWBox"><label for="saW">退職金の額 <b id="saWV" class="num"></b></label><input type="range" id="saW" min="0" max="5000" step="10"></div><p class="nsum" id="wkWS"></p></div>
+<div class="wkbox"><p class="wkh">定年・再雇用（お勤め先にあわせて変更できます）</p><div class="f"><label for="laW">給与が下がる年齢（定年など） <b id="laWV" class="num"></b></label><input type="range" id="laW" min="50" max="75" step="1"></div><div class="f"><label for="lrW">下がったあとの給与 <b id="lrWV" class="num"></b></label><input type="range" id="lrW" min="0" max="100" step="5"></div><div class="f"><label for="rtW">仕事をやめる年齢 <b id="rtWV" class="num"></b></label><input type="range" id="rtW" min="50" max="80" step="1"></div><div class="f"><label for="svW">退職金</label><select id="svW"><option value="std">あり（お仕事にあわせた概算）</option><option value="amt">金額を入れる</option><option value="none">なし</option></select></div><div class="f" id="saWBox"><label for="saW">退職金の額 <b id="saWV" class="num"></b></label><input type="range" id="saW" min="0" max="5000" step="10"></div><div class="f"><label for="penSW">年金を受け取り始める年齢 <b id="penSWV" class="num"></b></label><input type="range" id="penSW" min="60" max="75" step="1"></div><div class="f"><label for="penOW">ねんきん定期便の見込み額（年額・0なら自動計算） <b id="penOWV" class="num"></b></label><input type="range" id="penOW" min="0" max="400" step="1"></div><p class="nsum" id="wkWS"></p></div>
 </div>
 <div class="f"><label for="gr">昇給率（年） <b id="grV" class="num"></b></label><input type="range" id="gr" min="0" max="3" step="0.1"></div>
 <h3>お子さま</h3>
@@ -266,6 +271,21 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
 </div></details>
 </div>
 </section>
+<section class="band alt" id="penSec">
+<div class="wrap">
+<h2>年金の見込みと、老後の不足額</h2>
+<p class="sub">もらえる年金の見込みと、老後の毎月の家計、90歳までに足りなくなる額を確かめます。単位は万円。</p>
+<div class="penCards" id="penCards"></div>
+<label class="chk" style="margin-top:10px"><input type="checkbox" id="penCut" checked> 将来の目減り（マクロ経済スライドなど）を見込んで、年金を9割で計算する</label>
+<div class="tx-grid" style="margin-top:14px">
+<div id="penM"></div>
+<div><svg id="penc" role="img" aria-label="老後の毎年の支出と年金" style="width:100%;height:260px;display:block"></svg>
+<div class="leg"><span><i style="background:#ffd3dc"></i>支出（積立を除く）</span><span><i style="background:#3fb0e0"></i>年金</span><span><i style="background:#bfe6f6"></i>年金以外の収入（働いた分など）</span></div></div>
+</div>
+<p class="sub" id="penFoot" style="margin-top:10px;font-size:13px"></p>
+</div>
+</section>
+
 
 
 <style>
@@ -1137,14 +1157,14 @@ const PERF={
  old_std:['中古・省エネ基準適合',2000,3000,13],
  old_oth:['中古・その他',2000,2000,10]
 };
-const DEF={lvA1:65,lvP1:85,lvA2:75,lvP2:85,cpi:'1',pbal:2500,prem:25,pded:0,pdr:'0.7',pcap:'4000',svH:'std',saH:1500,svW:'std',saW:1000,laH:60,lrH:60,rtH:65,laW:60,lrW:60,rtW:65,nmH:'',nmW:'',byH:1996,byW:1997,jobH:'co_l',jobW:'co_s',incH:550,incW:380,sp:true,gr:1.4,kids:2,by1:2028,by2:2031,by3:2034,lvWho:'W',lvLen:'12',path:'pub',univ:'sb',buy:2028,loan:4500,term:35,rate:1.3,add50:0.1,perf:'new_zeh',owner:'H',rent:10,live:25,insM:3,car:true,cash:300,accts:[{who:'H',type:'nisa',m:2,yrs:25,ret:5,after:'keep',bond:1.5},{who:'W',type:'nisa',m:1,yrs:25,ret:5,after:'keep',bond:1.5}],dedInv:true};
+const DEF={penSH:65,penSW:65,penOH:0,penOW:0,penCut:true,lvA1:65,lvP1:85,lvA2:75,lvP2:85,cpi:'1',pbal:2500,prem:25,pded:0,pdr:'0.7',pcap:'4000',svH:'std',saH:1500,svW:'std',saW:1000,laH:60,lrH:60,rtH:65,laW:60,lrW:60,rtW:65,nmH:'',nmW:'',byH:1996,byW:1997,jobH:'co_l',jobW:'co_s',incH:550,incW:380,sp:true,gr:1.4,kids:2,by1:2028,by2:2031,by3:2034,lvWho:'W',lvLen:'12',path:'pub',univ:'sb',buy:2028,loan:4500,term:35,rate:1.3,add50:0.1,perf:'new_zeh',owner:'H',rent:10,live:25,insM:3,car:true,cash:300,accts:[{who:'H',type:'nisa',m:2,yrs:25,ret:5,after:'keep',bond:1.5},{who:'W',type:'nisa',m:1,yrs:25,ret:5,after:'keep',bond:1.5}],dedInv:true};
 const PRESETS=[
  ['50年返済',o=>({term:50})],
  ['金利+1%',o=>({rate:Math.min(3,o.rate+1)})],
  ['借入+500万円',o=>({loan:Math.min(10000,o.loan+500)})],
  ['積立なし',o=>({nisa0:true,dedInv:false})]
 ];
-const NUMS=['lvA1','lvP1','lvA2','lvP2','pbal','prem','pded','saH','saW','incH','incW','laH','lrH','rtH','laW','lrW','rtW','gr','kids','loan','rate','add50','rent','live','insM','cash'];
+const NUMS=['penSH','penSW','penOH','penOW','lvA1','lvP1','lvA2','lvP2','pbal','prem','pded','saH','saW','incH','incW','laH','lrH','rtH','laW','lrW','rtW','gr','kids','loan','rate','add50','rent','live','insM','cash'];
 const SELS=['byH','byW','jobH','jobW','by1','by2','by3','lvWho','lvLen','path','univ','buy','perf','owner','svH','svW','pdr','pcap','cpi'];
 let term=35,dead='H',who='H';
 let NH='ご本人',NW='配偶者';
@@ -1161,14 +1181,14 @@ $('perf').innerHTML=Object.entries(PERF).map(([v,p])=>opt(v,p[0])).join('');
 function setInputs(o){
  const v={...DEF,...o};term=v.term;
  NUMS.forEach(k=>$(k).value=v[k]);SELS.forEach(k=>$(k).value=String(v[k]));
- $('nmH').value=v.nmH;$('nmW').value=v.nmW;$('sp').checked=v.sp;$('car').checked=v.car;$('dedInv').checked=v.dedInv;
+ $('nmH').value=v.nmH;$('nmW').value=v.nmW;$('sp').checked=v.sp;$('car').checked=v.car;$('dedInv').checked=v.dedInv;$('penCut').checked=v.penCut!==false;
  buildAccts(fixAccts(o&&Object.keys(o).length?o:{}));
 }
 function read(){
  const o={term,nmH:$('nmH').value.trim(),nmW:$('nmW').value.trim(),sp:$('sp').checked,car:$('car').checked,dedInv:$('dedInv').checked};
  NUMS.forEach(k=>o[k]=+$(k).value);SELS.forEach(k=>o[k]=$(k).value);
  ['byH','byW','by1','by2','by3','buy'].forEach(k=>o[k]=+o[k]);
- o.gr/=100;o.accts=readAccts();o.ret=(o.accts[0]?o.accts[0].ret:5)/100;
+ o.gr/=100;o.accts=readAccts();o.penCut=$('penCut').checked;o.ret=(o.accts[0]?o.accts[0].ret:5)/100;
  if(!o.sp){o.incW=0;if(o.lvWho==='W')o.lvWho='H';}
  o.births=[o.by1,o.by2,o.by3].slice(0,o.kids).sort((a,b)=>a-b);
  return o;
@@ -1206,7 +1226,7 @@ function person(o,p){
  const avg=n?s/n:0;
  const kosei=J.kosei&&avg>0?avg*5.481/1000*n:0;
  const peakG=gross(o,p,Math.min(J.peak,J.lateAge-1));
- return {pen:(84.73+kosei)*.9,sev:J.sevMode==='none'?0:J.sevMode==='amt'?J.sevAmt:J.sevR*peakG,avg,peakG,J,years:n};
+ return {penRaw:84.73+kosei,pen:(84.73+kosei)*.9,sev:J.sevMode==='none'?0:J.sevMode==='amt'?J.sevAmt:J.sevR*peakG,avg,peakG,J,years:n};
 }
 const sevFrac=s=>Math.min(43,s<=10?s:s<=20?10+(s-10)*1.6:s<=30?26+(s-20)*1.4:40+(s-30)*.6)/43;
 
@@ -1309,7 +1329,8 @@ function model(o,termOverride){
   let kb=0;kidsAges.forEach((a,k)=>{const rank=kidsAges.filter(x=>x<=22&&x>a).length+1;if(a<=18)kb+=rank>=3?36:(a<=2?18:12)});
   const ben=kb+(inX&&scD==='H'?0:lv.bH)+(inX&&scD==='W'?0:lv.bW);
   let sevH=(PH.J.sevAge&&aH===PH.J.sevAge)?PH.sev:0,sevW=(o.sp&&PW.J.sevAge&&aW===PW.J.sevAge)?PW.sev:0;
-  let penH=aH>=65?PH.pen:0,penW=o.sp&&aW>=65?PW.pen:0;
+  const pB=(P,PP)=>(o['penO'+P]>0?o['penO'+P]:PP.penRaw)*(o.penCut===false?1:.9)*penAdj(o['penS'+P]||65);
+  let penH=aH>=(o.penSH||65)?pB('H',PH):0,penW=o.sp&&aW>=(o.penSW||65)?pB('W',PW):0;
   if(inD){if(scD==='H'){sevH=y===scT?scDeathSev:0;penH=0}else{sevW=y===scT?scDeathSev:0;penW=0}}
   if(sc&&sc.type==='dis'&&sc.forever&&y>=scT){const dp=(84.73+(PX.J.kosei&&scGt>0?PX.avg/12*5.481/1000*300:0))*.9;if(scD==='H'){sevH=0;penH=penH?Math.min(penH,dp):0}else{sevW=0;penW=penW?Math.min(penW,dp):0}}
   let bal=!BUY||y<BUY?0:(ln.bal[y]??0);if(inD&&scC)bal*=1-scC;
@@ -1651,6 +1672,7 @@ function render(){
  const md=renderMed(o,M,death);
  renderSc(o,M);
  renderDx(o,M);
+ renderPen(o,M);
  // キャッシュフロー表
  const kidTxt=r=>r.kidsAges.length?r.kidsAges.map(a=>a+'歳').join('・'):'';
  const n0=v=>Math.abs(v)<0.5?'-':fmt(v);
@@ -1806,6 +1828,45 @@ function lvLabels(o,NM){const a1=Math.min(o.lvA1,o.lvA2),a2=Math.max(o.lvA1,o.lv
  $('lvA1V').textContent=o.lvA1+'歳から';$('lvA2V').textContent=o.lvA2+'歳から';$('lvP1V').textContent=o.lvP1+'%';$('lvP2V').textContent=o.lvP2+'%';
  const m=v=>(o.live*v/100).toFixed(1);
  $('lvS').textContent=`今 月${o.live.toFixed(1)}万円 → ${NM}${a1}歳から 月${m(p1)}万円（${p1}%）→ ${a2}歳から 月${m(p2)}万円（${p2}%）。いずれも今の物価での額で、毎年${(+o.cpi).toString()}%の物価上昇を加えて計算します。`;}
+
+// ===== 年金の見込みと老後の不足額 =====
+const penAdj=s=>s<65?1-.004*(65-s)*12:1+.007*(s-65)*12;
+function penRawOf(o,P){return o['penO'+P]>0?o['penO'+P]:person(o,P).penRaw}
+function renderPen(o,M){
+ const R=M.rows,people=o.sp?['H','W']:['H'],nm=P=>P==='H'?NH:NW,by=P=>P==='H'?o.byH:o.byW;
+ people.forEach(P=>{$('penS'+P+'V').textContent=o['penS'+P]+'歳から（'+((penAdj(o['penS'+P])-1)*100>=0?'+':'')+((penAdj(o['penS'+P])-1)*100).toFixed(1)+'%）';$('penO'+P+'V').textContent=o['penO'+P]>0?fmt(o['penO'+P])+'万円':'自動で計算'});
+ const cards=people.map(P=>{const raw=penRawOf(o,P),cut=o.penCut?.9:1,adj=penAdj(o['penS'+P]),act=raw*cut*adj;
+  return {P,raw,act,html:`<div class="penCard"><h4>${nm(P)}</h4><p class="l">65歳から受け取る場合の見込み${o['penO'+P]>0?'（ねんきん定期便の額）':'（年収と勤続からの概算）'}</p><p class="v num">年 約${raw.toFixed(0)}万円<small>（月 約${(raw/12).toFixed(1)}万円）</small></p>
+  <p class="l">${o['penS'+P]}歳から受け取る${o.penCut?'・目減りを見込んで9割':''}と</p><p class="v num" style="color:#2a7fb8">年 約${act.toFixed(0)}万円<small>（月 約${(act/12).toFixed(1)}万円）</small></p>
+  <p class="s">受け取り開始：${by(P)+o['penS'+P]}年（${o['penS'+P]}歳）／${o['penS'+P]<65?`繰上げで${((1-adj)*100).toFixed(1)}%減ったまま一生続きます`:o['penS'+P]>65?`繰下げで${((adj-1)*100).toFixed(1)}%増えたまま一生続きます`:'65歳から（繰上げ・繰下げなし）'}</p></div>`}});
+ $('penCards').innerHTML=cards.map(c=>c.html).join('');
+ // 老後（ご本人65歳〜90歳）
+ const y65=o.byH+65,yEnd=Math.min(R[R.length-1].y,o.byH+90),old=R.filter(r=>r.y>=y65&&r.y<=yEnd);
+ const exp=r=>r.spend-r.save,inc=r=>r.income-(r.sevH||0)-(r.sevW||0),pen=r=>(r.penH||0)+(r.penW||0);
+ const n=Math.max(1,old.length),avgE=old.reduce((a,r)=>a+exp(r),0)/n,avgI=old.reduce((a,r)=>a+inc(r),0)/n,avgP=old.reduce((a,r)=>a+pen(r),0)/n;
+ const total=old.reduce((s,r)=>s+exp(r)-inc(r),0),gapM=total/n/12,r65=R.find(r=>r.y===y65),fa65=r65?r65.fa:0,rest=fa65-total;
+ const monthsLeft=Math.max(1,(y65-Y0)*12);
+ $('penM').innerHTML=`<div class="tx-hero"><p class="l">老後（${NH}65〜90歳）の毎月の家計（平均）</p>
+  <p class="v num" style="font-size:clamp(26px,4vw,36px);color:${gapM>0?'#e0546e':'#2fa58b'}">${gapM>0?'毎月 約'+gapM.toFixed(1)+'万円の不足':'毎月 約'+(-gapM).toFixed(1)+'万円の黒字'}</p>
+  <p class="l">支出 月 約${(avgE/12).toFixed(1)}万円 − 年金など 月 約${(avgI/12).toFixed(1)}万円（うち年金 月 約${(avgP/12).toFixed(1)}万円）。車の買い替えや介護費用などがある年も含めた平均です</p></div>
+  <div class="tx-kpi"><div><p>${NH}65〜90歳の不足額の合計（支出−年金など）</p><b class="num ${total>0?'neg':'pos'}">${total>0?man(total):'不足なし（'+man(-total)+'の黒字）'}</b></div>
+  <div><p>${NH}65歳時点の金融資産（預貯金＋運用・退職金を含む）</p><b class="num">${man(fa65)}</b></div>
+  <div><p>金融資産 − 不足額の合計</p><b class="num ${rest<0?'neg':'pos'}">${rest<0?'足りない '+man(-rest):'足りる（'+man(rest)+'残る）'}</b></div>
+  <div><p>参考：65歳以降も運用を続けた場合の${NH}90歳時点の金融資産（上のグラフと同じ計算）</p><b class="num ${(R.find(r=>r.y===yEnd)||{fa:0}).fa<0?'neg':'pos'}">${man((R.find(r=>r.y===yEnd)||{fa:0}).fa)}</b></div>
+  ${rest<0?`<div><p>65歳までに準備するなら（運用なしの単純計算）</p><b class="num neg">毎月 約${(-rest/monthsLeft).toFixed(1)}万円</b></div>`:''}</div>`;
+ // グラフ：毎年の支出と年金
+ {const svg=$('penc'),W=svg.clientWidth||700,H=260,pl=50,pr=12,pt=14,pb=28;const mx=Math.max(...old.map(r=>Math.max(exp(r),inc(r))),10);
+  const bw=(W-pl-pr)/old.length,yy=v=>pt+(1-v/mx)*(H-pt-pb);let g='';
+  const step=mx>800?200:mx>400?100:50;
+  for(let v=0;v<=mx;v+=step)g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy(v)}" y2="${yy(v)}" stroke="#f3e6ee"/><text x="${pl-6}" y="${yy(v)+4}" text-anchor="end" font-size="11" fill="#8a809f">${fmt(v)}</text>`;
+  old.forEach((r,i)=>{const x=pl+i*bw,e=exp(r),c=inc(r),p=pen(r);
+   g+=`<rect x="${x+1}" y="${yy(e)}" width="${Math.max(1,bw-2)}" height="${H-pb-yy(e)}" fill="#ffd3dc"/>`;
+   g+=`<rect x="${x+bw*.2}" y="${yy(c)}" width="${Math.max(1,bw*.6)}" height="${H-pb-yy(c)}" fill="#bfe6f6"/>`;
+   g+=`<rect x="${x+bw*.2}" y="${yy(p)}" width="${Math.max(1,bw*.6)}" height="${H-pb-yy(p)}" fill="#3fb0e0"/>`;
+   if((r.y-o.byH)%5===0)g+=`<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="#8a809f">${r.y-o.byH}歳</text>`;});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;}
+ $('penFoot').textContent=`年金の自動計算は、老齢基礎年金を満額（令和8年度847,300円）とし、老齢厚生年金を「20代前半からの平均年収×5.481/1000×加入年数」で見積もった概算です（加給年金・在職老齢年金・税金・社会保険料は含みません）。ねんきん定期便の見込み額を入れると、その額を使います。繰上げは1か月0.4%減、繰下げは1か月0.7%増で計算しています。不足額は、${NH}65〜90歳の毎年の「支出（積立を除く）−収入（年金・働いた分。退職金を除く）」の合計です。65歳以降の運用益はこの比較には含めていないため、運用を続けた場合の「90歳時点の金融資産」とは差が出ます。金額は物価上昇を含んだ将来の額です。`;
+}
 
 // ===== 積立口座（人ごと・口座ごと） =====
 const ATYPE={nisa:'NISA',ideco:'iDeCo',kids:'学資・こども',other:'その他の積立'};
