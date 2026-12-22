@@ -3,6 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// ===== アクセス解析（Googleタグマネージャー GTM-5SR5CHBN 経由で GA4 G-8Y3TC2L9JM）=====
+// 送るのは「どの機能が使われたか」だけです。入力した年収・資産・名前・生まれ年・家族・健康の情報は送りません。
+// GA4の設定（Googleタグ）はGTMの中にあります。このページから gtag.js を直接読み込まないので、二重計測になりません。
+(function(){
+ var w=window;w.dataLayer=w.dataLayer||[];
+ var ok=function(c){return /^[A-Za-z0-9_-]{1,12}$/.test(c||'')};
+ var ls=function(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}};
+ var ref='';
+ try{var q=new URLSearchParams(location.search),me=q.get('me'),fr=q.get('from');
+  if(ok(me))ls('hdMyCode',me);
+  if(ok(fr)&&fr!==ls('hdMyCode')){ls('hdRefFrom',fr);ref=fr}
+  // 紹介コードはURLから消してから計測を始める（utm_ などの流入元の情報は残す）
+  if(q.has('me')||q.has('from')){q.delete('me');q.delete('from');var rest=q.toString();history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+location.hash)}
+ }catch(e){}
+ w.HD_TRACK=location.hostname==='maeda11110808.github.io'&&ls('hdNoTrack')!=='1';
+ // イベントで送ってよい項目（ここにない項目は送らない）
+ var KEYS=['feature','step_number','step_name','mode','location','method','section','link_type','link_domain','ref_code','status','template'];
+ w.hdTrack=function(name,p){
+  if(!w.HD_TRACK||!/^[a-z0-9_]{1,40}$/.test(name))return;p=p||{};
+  var o={event:'hd_event',hd_event_name:name};
+  KEYS.forEach(function(k){var v=p[k];o['hd_'+k]=(v===undefined||v===null||v==='')?undefined:String(v).slice(0,100)});
+  w.dataLayer.push(o);
+ };
+ if(w.HD_TRACK){
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(w,document,'script','dataLayer','GTM-5SR5CHBN');
+  if(ref)w.hdTrack('referral_visit',{ref_code:ref});
+ }
+})();
+</script>
 <meta name="description" content="家族の条件を入れるだけで、老後・住宅ローン・教育費・もしものときのお金をS〜Dで判定。無料・登録なし。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="お金のHOMEドクター">
@@ -112,22 +142,9 @@ body.pdfMode .shareTpl{display:none!important}@media print{.shareTpl{display:non
 body.pdfMode #shareSec .shareBtn,body.pdfMode #shareSec .shareCode,body.pdfMode #shareMsg{display:none!important}
 @media print{#shareSec .shareBtn,#shareSec .shareCode,#shareMsg{display:none!important}}
 </style>
-<script>
-// ▼Googleアナリティクス（GA4）の測定ID（G-から始まるID）に書きかえてください
-window.GA_ID='G-XXXXXXXXXX';
-(function(){
- window.hdTrack=function(){};
- if(!/^G-[A-Z0-9]+$/.test(window.GA_ID)||window.GA_ID==='G-XXXXXXXXXX')return;
- try{
-  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+window.GA_ID;document.head.appendChild(s);
-  window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
-  gtag('js',new Date());gtag('config',window.GA_ID);
-  window.hdTrack=function(n,p){try{gtag('event',n,p||{})}catch(e){}};
- }catch(e){}
-})();
-</script>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5SR5CHBN" height="0" width="0" style="display:none;visibility:hidden" title="アクセス解析"></iframe></noscript>
 <style>
 .brand{background:linear-gradient(180deg,#ffe6ee,#fffaf6);padding-block:18px 6px}
 .brand .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -215,6 +232,13 @@ body.easy .top .ctrl .adv{display:none!important}
 body.pdfMode .planBar,body.pdfMode #modeSeg,body.pdfMode .histBox details,body.pdfMode .planT button,body.pdfMode .dnCtl,body.pdfMode #easyNote{display:none!important}
 @media print{.planBar,#modeSeg,.histBox details,.planT button,.dnCtl{display:none!important}}
 .ev1 .acctHd .e-k{flex:0 0 92px;width:92px}.ev1 .e-nm{flex:1 1 auto;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit}
+.siteFoot{padding:22px 0 90px;text-align:center;font-size:13px;color:var(--sub)}.siteFoot a{color:#2a7fb8}
+.ckLink{font:inherit;font-size:12.5px;background:none;border:0;color:#2a7fb8;text-decoration:underline;cursor:pointer;padding:0 4px}
+.ckBar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:760px;margin:0 auto;background:#fff;border:2px solid var(--line);border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:13px;line-height:1.6}
+.ckBar[hidden]{display:none}.ckBar p{margin:0;flex:1}.ckBar a{color:#2a7fb8}.ckBar div{display:flex;gap:6px;flex-shrink:0;align-items:center}
+#ckOk{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--sky);color:#fff;padding:8px 18px;cursor:pointer}
+@media(max-width:560px){.ckBar{flex-direction:column;align-items:stretch}.ckBar div{justify-content:flex-end}}
+body.pdfMode .ckBar,body.pdfMode .siteFoot{display:none!important}@media print{.ckBar,.siteFoot{display:none!important}}
 </style>
 <section class="band">
 <div class="wrap top">
@@ -1895,6 +1919,7 @@ async function makePdf(){
    }
    y+=2;
   }
+  try{window.hdTrack('pdf_download',{status:'success'})}catch(e){}
   const d=new Date();pdf.save(`ライフプラン_シミュレーション結果_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.pdf`);
  }catch(err){console.error(err);alert('PDFを作れませんでした。印刷の画面から「PDFに保存」を選んでください。');window.print()}
  finally{document.body.classList.remove('pdfMode');document.body.style.width=prevW;restorePrint();btns.forEach((b,i)=>b.textContent=old[i]);pdfBusy=false}
@@ -2010,7 +2035,7 @@ const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},lsSe
 (()=>{const q=new URLSearchParams(location.search);
  const me=q.get('me'),from=q.get('from');
  if(okCode(me))lsSet('hdMyCode',me);
- if(okCode(from)&&from!==lsGet('hdMyCode')){lsSet('hdRefFrom',from);try{window.hdTrack('referral_visit',{ref_code:from})}catch(e){}}
+ if(okCode(from)&&from!==lsGet('hdMyCode')){lsSet('hdRefFrom',from)}
 })();
 const SHARE_TPL={
 friend:`😊 これ面白かったからシェアするね！
@@ -2030,13 +2055,13 @@ work:`お疲れさまです😊
 無料・登録なしなので、よければ使ってみてください🍀`};
 let shareKind='friend',shareEdited=false;
 function setTpl(k){shareKind=k;$('shareTxt').value=SHARE_TPL[k];shareEdited=false;document.querySelectorAll('#shareWho button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));updLine()}
-function updLine(){const body=($('shareTxt').value||'').trim();$('shareLine').href='https://line.me/R/share?text='+encodeURIComponent((body?body+'\n\n':'')+shareUrl())}
+function updLine(){const body=($('shareTxt').value||'').trim();$('shareLine').href='https://line.me/R/share?text='+encodeURIComponent((body?body+'\n\n':'')+shareUrl('line'))}
 $('shareWho').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(shareEdited&&!confirm('書きかえた文面を、選んだ相手向けの文面に戻しますか？'))return;setTpl(b.dataset.t)});
 $('shareTxt').addEventListener('input',()=>{shareEdited=true;updLine()});
 
-function shareUrl(){const c=lsGet('hdMyCode');return SHARE_BASE+(okCode(c)?'?from='+encodeURIComponent(c):'')}
+function shareUrl(src){const c=lsGet('hdMyCode'),q=[];if(okCode(c))q.push('from='+encodeURIComponent(c));q.push('utm_source='+(src||'share'),'utm_medium='+(src==='qr'?'offline':'social'),'utm_campaign=friend_share');return SHARE_BASE+'?'+q.join('&')}
 let qrLast='';
-function drawQR(){const u=shareUrl();$('shareUrlTxt').textContent=u;
+function drawQR(){const u=shareUrl('qr');$('shareUrlTxt').textContent=u;
  updLine();
  if(u===qrLast)return;qrLast=u;
  const go=()=>{try{$('qr').innerHTML='';const tmp=document.createElement('div');new QRCode(tmp,{text:u,width:160,height:160,correctLevel:QRCode.CorrectLevel.M});const cv=tmp.querySelector('canvas');if(cv){const c2=document.createElement('canvas');c2.width=cv.width;c2.height=cv.height;c2.getContext('2d').drawImage(cv,0,0);c2.style.cssText='display:block;width:160px;height:160px';c2.setAttribute('role','img');c2.setAttribute('aria-label','このシミュレーターのQRコード');$('qr').appendChild(c2)}else{const im=tmp.querySelector('img');if(im){im.style.display='block';$('qr').appendChild(im)}}}catch(e){$('qr').textContent=''}};
@@ -2044,8 +2069,8 @@ function drawQR(){const u=shareUrl();$('shareUrlTxt').textContent=u;
 }
 $('myCode').value=lsGet('hdMyCode');
 $('myCode').addEventListener('input',e=>{const v=e.target.value.trim();if(!v||okCode(v)){lsSet('hdMyCode',v);$('shareMsg').textContent='';drawQR()}else $('shareMsg').textContent='紹介コードは英数字12文字までです'});
-$('shareCopy').addEventListener('click',async()=>{const body=($('shareTxt').value||'').trim(),u=(body?body+'\n\n':'')+shareUrl();try{await navigator.clipboard.writeText(u);$('shareMsg').textContent='文面とリンクをコピーしました。InstagramやメールにもそのままA貼り付けられます'.replace('A','')}catch(e){$('shareMsg').textContent='コピーできませんでした。下のURLを長押ししてコピーしてください'}try{window.hdTrack('share_copy',{})}catch(e){}});
-$('shareLine').addEventListener('click',()=>{try{window.hdTrack('share_line',{to:shareKind,edited:shareEdited?1:0})}catch(e){}});
+$('shareCopy').addEventListener('click',async()=>{const body=($('shareTxt').value||'').trim(),u=(body?body+'\n\n':'')+shareUrl('share_link');try{await navigator.clipboard.writeText(u);$('shareMsg').textContent='文面とリンクをコピーしました。InstagramやメールにもそのままA貼り付けられます'.replace('A','')}catch(e){$('shareMsg').textContent='コピーできませんでした。下のURLを長押ししてコピーしてください'}try{window.hdTrack('share',{method:'copy',template:shareKind})}catch(e){}});
+$('shareLine').addEventListener('click',()=>{try{window.hdTrack('share',{method:'line',template:shareKind,status:shareEdited?'edited':'as_is'})}catch(e){}});
 setTpl('friend');
 
 // ===== そのほかの出費・収入（イベント） =====
@@ -2111,7 +2136,7 @@ function renderPlans(o,M){
 }
 $('planSave').addEventListener('click',()=>{const P=lsJ('hdPlans',[]);if(P.length>=4){$('planMsg').textContent='保存できるのは4つまでです。使わないプランを削除してください。';return}
  const name=$('planName').value.trim()||('プラン'+'ABCD'[P.length]);const d=new Date(),ds=`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;
- P.push({name,d:ds,s:curState||stateOf(read())});lsJS('hdPlans',P);$('planName').value='';render();try{window.hdTrack('plan_save',{})}catch(e){}});
+ P.push({name,d:ds,s:curState||stateOf(read())});lsJS('hdPlans',P);$('planName').value='';render();try{window.hdTrack('feature_use',{feature:'plan_save'})}catch(e){}});
 $('planT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const P=lsJ('hdPlans',[]);
  if(b.dataset.del!=null){P.splice(+b.dataset.del,1);lsJS('hdPlans',P);render();return}
  if(b.dataset.open!=null){const p=P[+b.dataset.open];if(!p)return;setInputs(p.s);render();document.querySelector('.top .ctrl').scrollIntoView({behavior:'smooth'})}});
@@ -2124,7 +2149,7 @@ function renderHist(o){const H=lsJ('hdHist',[]);if(!H.length){$('histRes').inner
  $('histRes').innerHTML=diff+`<div class="cfw"><table class="planT"><thead><tr><th>記録した日</th><th>総合判定</th><th>${NH}65歳時点の金融資産</th><th>90歳時点</th><th></th></tr></thead><tbody>${H.slice().reverse().map((h,j)=>`<tr><td>${h.d}</td><td><span class="g" style="background:${GRADE[h.all].c}">${h.all}</span></td><td class="num">${man(h.fa65)}</td><td class="num">${man(h.fa90)}</td><td><button type="button" data-hdel="${H.length-1-j}">削除</button></td></tr>`).join('')}</tbody></table></div>`;}
 $('histSave').addEventListener('click',()=>{const o=read(),M=model(o),k=kpis(M,o),dx=dxLast||dxCalc(o,M),d=new Date(),ds=`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;
  const H=lsJ('hdHist',[]);H.push({d:ds,all:dx.all,items:dx.items.map(i=>({k:i.k,g:i.g})),fa65:k.fa65,fa90:k.fa90});while(H.length>20)H.shift();lsJS('hdHist',H);
- $('histMsg').textContent=`${ds}の結果を記録しました。来年もこのページで記録すると、変化を比べられます。`;render();try{window.hdTrack('history_save',{})}catch(e){}});
+ $('histMsg').textContent=`${ds}の結果を記録しました。来年もこのページで記録すると、変化を比べられます。`;render();try{window.hdTrack('feature_use',{feature:'history_save'})}catch(e){}});
 $('histRes').addEventListener('click',e=>{const b=e.target.closest('[data-hdel]');if(!b)return;const H=lsJ('hdHist',[]);H.splice(+b.dataset.hdel,1);lsJS('hdHist',H);render()});
 $('codeMake').addEventListener('click',()=>{try{const t='HD1:'+btoa(unescape(encodeURIComponent(JSON.stringify(curState||stateOf(read())))));$('codeTxt').value=t;$('codeTxt').select();$('codeMsg').textContent='コードを作りました。コピーして保存してください。';}catch(e){$('codeMsg').textContent='コードを作れませんでした。'}});
 $('codeLoad').addEventListener('click',()=>{const t=$('codeTxt').value.trim();try{if(!t.startsWith('HD1:'))throw 0;const v=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));if(!v||typeof v!=='object')throw 0;setInputs(v);render();$('codeMsg').textContent='コードを読み込みました。上の条件が入れかわっています。'}catch(e){$('codeMsg').textContent='コードを読み込めませんでした。「HD1:」から始まるコードを、そのまま貼り付けてください。'}});
@@ -2140,7 +2165,7 @@ function applyMode(o){const easy=uiMode==='easy';document.body.classList.toggle(
  if(!easy){$('easyNote').textContent='';return}
  const AA=o.accts.filter(a=>a.m>0&&acctUse(o,a)),mon=AA.reduce((t,a)=>t+a.m,0);
  $('easyNote').textContent=`そのほかの条件は標準的な値で計算しています（お仕事：${JOBS[o.jobH].n}、積立 月${mon}万円、保険料 月${o.insM}万円、車${o.car?'あり':'なし'}、物価上昇 年${o.cpi}%、${o.laH}歳から給与${wari(o.lrH)}で${o.rtH}歳まで働く など）。「くわしく入力」で変えられます。`;}
-$('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;uiMode=b.dataset.m;lsSet('hdMode',uiMode);render();try{window.hdTrack('mode_'+uiMode,{})}catch(e){}});
+$('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;uiMode=b.dataset.m;lsSet('hdMode',uiMode);render();try{window.hdTrack('feature_use',{feature:'mode_change',mode:uiMode})}catch(e){}});
 
 // ===== 積立口座（人ごと・口座ごと） =====
 const ATYPE={nisa:'NISA',ideco:'iDeCo',kyosai:'小規模企業共済',kids:'学資・こども',other:'その他の積立'};
@@ -2320,29 +2345,69 @@ let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(render,12
 ro.observe($('main'));
 }
 </script>
+<footer class="siteFoot" id="siteFoot"><div class="wrap">
+<p>お金のHOMEドクター（FP 前田裕也）　<a href="./privacy.html">プライバシーポリシー・アクセス解析について</a></p>
+<p class="sub">このシミュレーターは、アクセス解析にGoogleアナリティクスとGoogleタグマネージャーを使っています。入力した内容は送りません。<span id="ckState"></span>　<button type="button" class="ckLink" id="ckToggle">アクセス解析をオフにする</button></p><p class="sub" id="ckMsg"></p>
+</div></footer>
+<div class="ckBar" id="ckBar" hidden role="region" aria-label="Cookieとアクセス解析のお知らせ"><p>このサイトでは、使われ方を知って改善するためにCookieを使ったアクセス解析（Googleアナリティクス）をしています。入力した金額や名前などは送りません。<a href="./privacy.html">くわしく</a></p><div><button type="button" id="ckOk">OK</button><button type="button" id="ckOff" class="ckLink">計測しない</button></div></div>
 <script>
-// アクセス解析のイベント（入力した数字や名前などの個人の情報は送りません）
+// ===== アクセス解析のイベント =====
+// 送るのは「どの機能を使ったか・どこまで進んだか」だけ。入力した値・名前・結果の金額や判定は送りません。
 (function(){
  var T=function(n,p){try{window.hdTrack(n,p)}catch(e){}};
+ var $=function(i){return document.getElementById(i)};
+ var mode=function(){return document.body.classList.contains('easy')?'easy':'full'};
+ // 見出しに入る名前を「ご本人」「配偶者」に置きかえてから使う（名前を送らないため）
+ var clean=function(t){t=(t||'').replace(/\s+/g,' ').trim();['nmH','nmW'].forEach(function(id,k){var v=($(id)&&$(id).value||'').trim();if(v)t=t.split(v+'さん').join(k?'配偶者':'ご本人').split(v).join(k?'配偶者':'ご本人')});return t.slice(0,40)};
+ var ctrl=document.querySelector('.top .ctrl');
+ var STEPS=['ご本人','配偶者','お子さま','住まい','暮らしと貯蓄'];
+ var heads=ctrl?[].slice.call(ctrl.querySelectorAll('h3')):[];
+ var stepOf=function(el){if(!el||!ctrl||!ctrl.contains(el))return 0;if(el.id==='sp')return 2;var n=0;
+  heads.forEach(function(h){var k=STEPS.indexOf(h.textContent.trim());if(k>=0&&(h.compareDocumentPosition(el)&4))n=k+1});return n};
+ var started=false,done=false,seenStep={},seenFeat={};
+ // 入力の開始と、各ステップ（ご本人・配偶者・お子さま・住まい・暮らしと貯蓄）
+ var onCtrl=function(el){if(el.closest&&el.closest('#modeSeg'))return;
+  if(!started){started=true;T('simulation_start',{mode:mode()})}
+  var st=stepOf(el);if(st&&!seenStep[st]){seenStep[st]=1;T('simulation_step',{step_number:st,step_name:STEPS[st-1],mode:mode()})}};
+ // 入力欄の外の機能（万が一・年金・保険・税金などのコーナー）は、ページを開くたびに1回だけ数える
+ var onFeature=function(el){if(el.closest('#dnBox')){if(!seenFeat.dn){seenFeat.dn=1;T('feature_use',{feature:'downside'})}return}var sec=el.closest&&el.closest('section');if(!sec)return;var h=sec.querySelector('h2');
+  var key=sec.id||(h?clean(h.textContent):'');if(!key||seenFeat[key])return;seenFeat[key]=1;
+  T('feature_use',{feature:'section_input',section:h?clean(h.textContent):key})};
+ var onAny=function(e){var el=e.target;if(!el||!el.closest)return;
+  if(el.closest('#planName,#codeTxt,#shareTxt,#myCode'))return; // 文字の入力欄は数えない
+  if(ctrl&&ctrl.contains(el))onCtrl(el);else onFeature(el)};
+ document.addEventListener('input',onAny,true);document.addEventListener('change',onAny,true);
+ // シミュレーションの完了：入力を始めたあとで「お金の健康診断の結果」まで見た
+ var complete=function(how){if(done||!started)return;done=true;T('simulation_complete',{mode:mode(),location:how})};
+ try{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)complete('result_view')})},{threshold:.25});var dx=$('dxSec');if(dx)io.observe(dx)}catch(e){}
  // どのコーナーまで見られたか
- try{
-  var seen={};
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target.id==='hkT'?'必要保障額':(e.target.textContent||'').trim().slice(0,40);if(!t||seen[t])return;seen[t]=1;T('section_view',{section_name:t})})},{threshold:.6});
-  document.querySelectorAll('section h2').forEach(function(h){io.observe(h)});
- }catch(e){}
- // 最初に入力を始めたとき（1回だけ）
- var started=false;
- document.addEventListener('input',function(e){if(started)return;started=true;T('start_input',{field:(e.target&&e.target.id)||''})},true);
- // ボタンのクリック
- document.addEventListener('click',function(e){
-  var a=e.target.closest('#ctaBtn');if(a){T('line_consult_click',{});return}
-  var x=e.target.closest('.exBtn,.links a');if(x){T('outbound_click',{link_text:(x.textContent||'').trim().slice(0,40),link_url:x.href||''});return}
-  var tb=e.target.closest('.tx-tabs button');if(tb){T('tax_tab_click',{tab:tb.textContent.trim()});return}
-  var pr=e.target.closest('#presets button');if(pr){T('preset_click',{preset:pr.textContent.trim()});return}
-  if(e.target.closest('#reset'))T('reset_click',{});
-  if(e.target.closest('#jump'))T('jump_to_result',{});
+ try{var seen={};var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var t=clean(x.target.textContent);if(!t||seen[t])return;seen[t]=1;T('section_view',{section:t})})},{threshold:.5});
+  document.querySelectorAll('section h2').forEach(function(h){io2.observe(h)})}catch(e){}
+ // ボタン・リンクのクリック
+ var BTN={planSave:0,histSave:0,ckOk:0,ckOff:0,ckToggle:0,codeMake:'code_make',codeLoad:'code_load',evAdd:'event_add',acctAdd:'account_add',reset:'reset',jump:'jump_to_result'};
+ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var a;
+  if(t.closest('#ctaBtn')){T('consult_click',{location:'result_bottom'});return}
+  if(a=t.closest('.pdfBtn')){T('pdf_click',{location:a.closest('.pdfTop')?'result_top':'result_bottom'});return}
+  if(t.closest('#shareLine,#shareCopy'))return; // 紹介は share イベントで別に送る
+  if(a=t.closest('a[href]')){var u;try{u=new URL(a.href,location.href)}catch(err){u=null}
+   if(u&&/^https?:$/.test(u.protocol)&&u.hostname!==location.hostname){var d=u.hostname;
+    T('link_click',{link_type:/line\.me$/.test(d)?'line':/(\.go\.jp|\.lg\.jp|\.or\.jp|ganjoho\.jp)$/.test(d)?'official_source':'other',link_domain:d})}
+   return}
+  var b=t.closest('button');if(!b)return;
+  if(b.id&&b.id in BTN){if(BTN[b.id])T('feature_use',{feature:BTN[b.id]});if(b.id==='jump')complete('jump_button');return}
+  if(b.closest('#planT')){T('feature_use',{feature:b.dataset.del!=null?'plan_delete':'plan_open'});return}
+  if(b.closest('#histRes')){T('feature_use',{feature:'history_delete'});return}
+  if(b.closest('#presets')){T('feature_use',{feature:'preset',section:clean(b.textContent)});if(ctrl)onCtrl(b);return}
+  if(ctrl&&ctrl.contains(b)){onCtrl(b);return}
+  onFeature(b);
  },true);
- document.addEventListener('change',function(e){if(e.target&&e.target.id==='csDis')T('disease_select',{disease:e.target.value})},true);
+ // Cookieとアクセス解析のお知らせ
+ try{var bar=$('ckBar');if(bar&&!localStorage.getItem('hdCookieOk')&&location.hostname==='maeda11110808.github.io')bar.hidden=false;
+  $('ckOk').addEventListener('click',function(){try{localStorage.setItem('hdCookieOk','1')}catch(e){}bar.hidden=true});
+  var upd=function(){var off=localStorage.getItem('hdNoTrack')==='1';$('ckState').textContent=off?'いまは計測しない設定です':'いまは計測する設定です';$('ckToggle').textContent=off?'アクセス解析をオンにする':'アクセス解析をオフにする'};
+  $('ckToggle').addEventListener('click',function(){var off=localStorage.getItem('hdNoTrack')==='1';try{off?localStorage.removeItem('hdNoTrack'):localStorage.setItem('hdNoTrack','1');localStorage.setItem('hdCookieOk','1')}catch(e){}bar.hidden=true;upd();$('ckMsg').textContent=off?'次にページを開いたときから計測します。':'次にページを開いたときから計測しません（このブラウザだけの設定です）。'});
+  $('ckOff').addEventListener('click',function(){try{localStorage.setItem('hdNoTrack','1');localStorage.setItem('hdCookieOk','1')}catch(e){}bar.hidden=true;upd()});
+  upd()}catch(e){}
 })();
 </script>
 </body>
