@@ -746,7 +746,7 @@ window.addEventListener('load',()=>setTimeout(render,50));
 <tr class="grp"><th colspan="5" class="g0">年齢とできごと</th><th colspan="4" class="g1">収入（手取り）</th><th colspan="6" class="g2">支出</th><th colspan="5" class="g3">お金の残り</th></tr>
 <tr><th>年</th><th data-n="H"></th><th data-n="W"></th><th>お子さま</th><th class="l">できごと</th><th data-n="H"></th><th data-n="W"></th><th>その他</th><th>合計</th><th>生活費</th><th>住まい</th><th>教育費</th><th>その他</th><th>積立</th><th>合計</th><th>年間収支</th><th>預貯金</th><th>運用資産</th><th>合計</th><th>ローン残高</th></tr>
 </thead><tbody id="cf"></tbody></table></div>
-<p class="sub" style="margin-top:8px">年収の推移はお仕事ごとの目安（公務員は55歳で昇給停止・61歳から7割・65歳退職、会社員は50〜52歳で昇給停止・60歳で退職金・65歳まで再雇用で6割、自営業は70歳まで）を初期値にしています。給与が下がる年齢・下がったあとの給与・仕事をやめる年齢は、上の「定年・再雇用」でお勤め先にあわせて変えられます。年金は平均年収と加入年数からの概算に、将来の目減りを見込んで9割で計算。出産は5月、育休中は給与の代わりに育児休業給付（最初の180日は67%、28日間13%上乗せ、その後50%）。もう一方の親も出産時に1か月半の育休。「その他」は児童手当・育休中の給付金・退職金・年金・住宅ローン控除です。</p>
+<p class="sub" style="margin-top:8px">年収の推移はお仕事ごとの目安（公務員は55歳で昇給停止・61歳から7割・65歳退職、会社員は50〜52歳で昇給停止・60歳で退職金・65歳まで再雇用で6割、自営業は70歳まで）を初期値にしています。給与が下がる年齢・下がったあとの給与・仕事をやめる年齢は、上の「定年・再雇用」でお勤め先にあわせて変えられます。年金は平均年収と加入年数からの概算に、将来の目減りを見込んで9割で計算。出産は5月、育休中は給与の代わりに育児休業給付（最初の180日は67%、28日間13%上乗せ、その後50%）。もう一方の親も出産時に1か月半の育休。収入の「その他」は児童手当・育休中の給付金・退職金・年金・住宅ローン控除、支出の「その他」は保険料・車（10年ごとの買い替えと維持費）・旅行や趣味・介護費用（80歳の年）・お子さまの結婚援助（28歳の年）です。</p>
 </details>
 </div>
 </section>
@@ -1676,7 +1676,7 @@ function render(){
  // キャッシュフロー表
  const kidTxt=r=>r.kidsAges.length?r.kidsAges.map(a=>a+'歳').join('・'):'';
  const n0=v=>Math.abs(v)<0.5?'-':fmt(v);
- $('cf').innerHTML=M.rows.map(r=>{const other=r.income-r.netH-r.netW;const oth=r.ins+r.car+r.leis+r.ev;return `<tr class="${r.notes.length?'ev':''}"><td>${r.y}</td><td>${r.aH}歳</td><td>${o.sp?r.aW+'歳':'-'}</td><td>${kidTxt(r)}</td><td class="l">${r.notes.join('、')}</td><td>${n0(r.netH)}</td><td>${n0(r.netW)}</td><td>${n0(other)}</td><td class="sum">${fmt(r.income)}</td><td>${n0(r.live+r.kidLive)}</td><td>${n0(r.house)}</td><td>${n0(r.edu)}</td><td>${n0(oth)}</td><td>${n0(r.save)}</td><td class="sum">${fmt(r.spend)}</td><td class="${r.flow<0?'neg':''}">${fmt(r.flow)}</td><td class="${r.cash<0?'neg':''}">${fmt(r.cash)}</td><td>${fmt(r.inv)}</td><td class="sum ${r.fa<0?'neg':''}">${fmt(r.fa)}</td><td>${n0(r.bal)}</td></tr>`}).join('');
+ $('cf').innerHTML=M.rows.map(r=>{const other=r.income-r.netH-r.netW;const oth=r.spend-r.live-r.kidLive-r.house-r.edu-r.save;return `<tr class="${r.notes.length?'ev':''}"><td>${r.y}</td><td>${r.aH}歳</td><td>${o.sp?r.aW+'歳':'-'}</td><td>${kidTxt(r)}</td><td class="l">${r.notes.join('、')}</td><td>${n0(r.netH)}</td><td>${n0(r.netW)}</td><td>${n0(other)}</td><td class="sum">${fmt(r.income)}</td><td>${n0(r.live+r.kidLive)}</td><td>${n0(r.house)}</td><td>${n0(r.edu)}</td><td>${n0(oth)}</td><td>${n0(r.save)}</td><td class="sum">${fmt(r.spend)}</td><td class="${r.flow<0?'neg':''}">${fmt(r.flow)}</td><td class="${r.cash<0?'neg':''}">${fmt(r.cash)}</td><td>${fmt(r.inv)}</td><td class="sum ${r.fa<0?'neg':''}">${fmt(r.fa)}</td><td>${n0(r.bal)}</td></tr>`}).join('');
  // LINE相談
  const msg=['シミュレーションの結果を見て、相談したいです。',
   `・${NH}65歳時点の金融資産：${man(k.fa65)}`,
