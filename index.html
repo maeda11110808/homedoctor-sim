@@ -2351,7 +2351,7 @@ document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input
 let saved=null,autoPrint=false;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(location.hash==='#print'){try{if(window.name.startsWith('hdp:')){saved=JSON.parse(window.name.slice(4));autoPrint=true}}catch(e){}window.name='';history.replaceState(null,'',location.pathname+location.search)}
 let fromBoard=false;
-if(location.hash==='#board'){try{if(window.name.startsWith('hdb:')){const b=JSON.parse(window.name.slice(4));saved={...b,evs:[],nmH:'',nmW:''};if(!b.accts)saved.accts=DEF.accts.map(a=>({...a}));fromBoard=true;uiMode='full'}}catch(e){}window.name='';history.replaceState(null,'',location.pathname+location.search)}
+if(location.hash==='#board'){try{let b=null;try{const h=JSON.parse(localStorage.getItem('hdBoardHand')||'null');if(h&&Date.now()-h.t<10*60*1000)b=h.s;localStorage.removeItem('hdBoardHand')}catch(e){}if(!b&&window.name.startsWith('hdb:'))b=JSON.parse(window.name.slice(4));if(b){saved={...b,evs:b.evs||[],nmH:'',nmW:''};if(!b.accts)saved.accts=DEF.accts.map(a=>({...a}));fromBoard=true;uiMode='full'}}catch(e){}window.name='';history.replaceState(null,'',location.pathname)}
 setInputs(saved||{});
 if(fromBoard)setTimeout(()=>{const r=$('res');if(r)r.scrollIntoView({behavior:'smooth'})},600);
 if(!uiMode)uiMode=saved?'full':'easy';
