@@ -2183,7 +2183,7 @@ function applyMode(o){const easy=uiMode==='easy';document.body.classList.toggle(
 $('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;uiMode=b.dataset.m;lsSet('hdMode',uiMode);render();try{window.hdTrack('feature_use',{feature:'mode_change',mode:uiMode})}catch(e){}});
 
 // ===== 積立口座（人ごと・口座ごと） =====
-const ATYPE={nisa:'NISA',ideco:'iDeCo',kyosai:'小規模企業共済',kids:'学資・こども',other:'その他の積立'};
+const ATYPE={nisa:'NISA',ideco:'iDeCo',kyosai:'小規模企業共済',kids:'学資保険・こども',pension:'個人年金・貯蓄型保険',zaikei:'財形・社内預金',other:'その他の積立'};
 const LOCK={ideco:60,kyosai:65};
 const AFTER={keep:'同じ利回りで運用を続ける',bond:'債券中心に切り替える（値動きを小さく）',cash:'取り崩して預貯金に移す'};
 function acctHTML(a){
