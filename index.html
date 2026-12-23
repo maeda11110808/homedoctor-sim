@@ -2350,7 +2350,10 @@ $('termSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',render));
 let saved=null,autoPrint=false;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(location.hash==='#print'){try{if(window.name.startsWith('hdp:')){saved=JSON.parse(window.name.slice(4));autoPrint=true}}catch(e){}window.name='';history.replaceState(null,'',location.pathname+location.search)}
+let fromBoard=false;
+if(location.hash==='#board'){try{if(window.name.startsWith('hdb:')){const b=JSON.parse(window.name.slice(4));saved={...b,evs:[],nmH:'',nmW:''};if(!b.accts)saved.accts=DEF.accts.map(a=>({...a}));fromBoard=true;uiMode='full'}}catch(e){}window.name='';history.replaceState(null,'',location.pathname+location.search)}
 setInputs(saved||{});
+if(fromBoard)setTimeout(()=>{const r=$('res');if(r)r.scrollIntoView({behavior:'smooth'})},600);
 if(!uiMode)uiMode=saved?'full':'easy';
 if(autoPrint)setTimeout(()=>makePdf(),1200);
 render();
