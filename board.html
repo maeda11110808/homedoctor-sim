@@ -276,7 +276,7 @@ function parse(){
   var yy=ln2.match(/([0-9]{1,2})\s*年間/);
   var dup=ac.some(function(x){return x.type===type&&x.who===who&&Math.abs(x.m-mv)<0.01});
   if(!dup&&mv>0)ac.push({who:who,type:type,m:Math.round(mv*2)/2,yrs:yy?+yy[1]:(type==='kids'?18:25),ret:RET[type],after:'keep',bond:1.5,src:'メモ：'+am[0]})}
- if(ac.length)out.push({k:'accts',v:ac.slice(0,8),src:ac.length+'本'});
+ if(ac.length)out.push({k:'accts',v:ac.slice(0,20),src:ac.length+'本'});
  // これからの予定（大きな出費・収入）
  var ev=[];norm($('tE').value).split('\n').forEach(function(line){var t=line.trim();if(!t)return;
   var am2=t.match(/(年|月)?\s*([0-9]+(?:\.[0-9]+)?)\s*(億|千万|百万|万)円?(?!.*[0-9]+(?:\.[0-9]+)?\s*(億|千万|百万|万))/);if(!am2)return;

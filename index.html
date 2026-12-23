@@ -2220,7 +2220,7 @@ function updAccts(o){
  $('acctSum').innerHTML=els.length?`世帯の積立 <b class="num">月${Math.round(mon*10)/10}万円</b>／積み立てる元本の合計 <b class="num">${man(tot)}</b>`+(per.W>0?`<br>（${NH} ${man(per.H)}・${NW} ${man(per.W)}）`:''):'積立は設定されていません。「＋ 積立を追加する」から追加できます。';
 }
 function acctsLine(o){const A=o.accts.filter(a=>a.m>0&&acctUse(o,a));return A.map(a=>`${a.who==='H'?NH:NW}の${ATYPE[a.type]} 月${a.m}万円×${a.yrs}年（年${a.ret.toFixed(1)}%）`+{keep:'',bond:`→債券 年${a.bond.toFixed(1)}%`,cash:'→預貯金へ'}[a.after]).join('、')}
-$('acctAdd').addEventListener('click',()=>{const L=readAccts();if(L.length>=8)return;L.push({who:L.some(a=>a.who==='H')&&$('sp').checked?'W':'H',type:'nisa',m:1,yrs:25,ret:5,after:'keep',bond:1.5});buildAccts(L);render()});
+$('acctAdd').addEventListener('click',()=>{const L=readAccts();if(L.length>=20)return;L.push({who:L.some(a=>a.who==='H')&&$('sp').checked?'W':'H',type:'nisa',m:1,yrs:25,ret:5,after:'keep',bond:1.5});buildAccts(L);render()});
 $('acctList').addEventListener('input',e=>{if(!e.target.closest('#acctList'))return;render()});
 $('acctList').addEventListener('click',e=>{const b=e.target.closest('.a-del');if(!b)return;b.closest('.acct').remove();render()});
 
