@@ -59,7 +59,7 @@ details.miss{margin-top:10px;font-size:13.5px;color:var(--sub)}
 .acRow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .acRow select,.acRow input{font:inherit;font-size:15px;border:2px solid var(--line);border-radius:10px;padding:4px 6px;background:#fff}
 .acRow input{width:4.5em;text-align:right}.acRow .del{border:0;background:none;color:#d4567a;font:inherit;font-size:14px;cursor:pointer}
-.acSum{font-size:13.5px;color:var(--sub);margin:2px 0 6px}
+.acSum{font-size:13.5px;color:var(--sub);margin:2px 0 6px}.acRow input.need{border-color:#ff9db3;background:#fff5f7}
 @media print{#acAdd,.acRow .del{display:none}.acRow select,.acRow input{border:0;appearance:none;-webkit-appearance:none;padding:0}}
 </style>
 </head>
@@ -186,10 +186,13 @@ var AMAP={nisa:'nisa',ideco:'ideco',kyosai:'kyosai',kids:'kids',pension:'pension
 function acHTML(a){a=a||{who:'H',type:'nisa',m:'',yrs:''};
  return '<div class="acRow"><select data-f="who"><option value="H"'+(a.who!=='W'?' selected':'')+'>ご本人</option><option value="W"'+(a.who==='W'?' selected':'')+'>配偶者</option></select>'+
  '<select data-f="type">'+Object.keys(AT2).map(function(t){return '<option value="'+t+'"'+(t===a.type?' selected':'')+'>'+AT2[t]+'</option>'}).join('')+'</select>'+
- '月<input type="number" data-f="m" min="0" step="0.1" value="'+(a.m===''?'':a.m)+'" placeholder="3">万円 '+
- '<input type="number" data-f="yrs" min="1" max="50" step="1" value="'+(a.yrs||'')+'" placeholder="25">年間 <button type="button" class="del">削除</button></div>'}
+ '月<input type="number" data-f="m" min="0" step="0.1" value="'+(a.m===''?'':a.m)+'" placeholder="金額">万円 '+
+ '<input type="number" data-f="yrs" min="1" max="50" step="1" value="'+(a.yrs||25)+'">年間 <button type="button" class="del">削除</button></div>'}
 function readAc(){return [].map.call(document.querySelectorAll('#acRows .acRow'),function(r){var g=function(f){return r.querySelector('[data-f='+f+']').value};return{who:g('who'),type:g('type'),m:g('m')===''?'':+g('m'),yrs:g('yrs')===''?'':+g('yrs')}})}
-function acSum(){var L=readAc().filter(function(a){return a.m>0}),t=L.reduce(function(x,a){return x+a.m},0);$('acSum').textContent=L.length?'積立 '+L.length+'本・合計 月'+(Math.round(t*10)/10)+'万円':'まだ積立は入っていません'}
+function noAmtRows(){var A=readAc();if(A.length===1&&A[0].m===''&&A[0].type==='nisa'&&A[0].who==='H')return 0;return A.filter(function(a){return !(a.m>0)}).length}
+function acSum(){var A=readAc(),L=A.filter(function(a){return a.m>0}),t=L.reduce(function(x,a){return x+a.m},0),e=noAmtRows();
+ [].forEach.call(document.querySelectorAll('#acRows .acRow'),function(r){var m=r.querySelector('[data-f=m]');m.classList.toggle('need',m.value===''&&e>0)});
+ $('acSum').innerHTML=(L.length?'積立 '+L.length+'本・合計 月'+(Math.round(t*10)/10)+'万円':'まだ積立は入っていません')+(e?'　<b style="color:#d4567a">金額が入っていない行が'+e+'つあります（金額を入れないとグラフに入りません）</b>':'')}
 function buildAc(list){$('acRows').innerHTML=(list&&list.length?list:[{who:'H',type:'nisa',m:'',yrs:''}]).map(acHTML).join('');acSum()}
 $('acAdd').addEventListener('click',function(){$('acRows').insertAdjacentHTML('beforeend',acHTML());acSum();save();var r=$('acRows').lastElementChild;if(r)r.querySelector('[data-f=m]').focus()});
 $('acRows').addEventListener('click',function(e){if(e.target.classList.contains('del')){e.target.closest('.acRow').remove();acSum();save()}});
@@ -314,7 +317,7 @@ function cell(o){var k=o.k,v=o.v;
  if(k==='sp'||k==='car')return '<label><input type="checkbox" data-k="'+k+'"'+(v?' checked':'')+'> '+(k==='sp'?'いる':'持つ')+'</label>';
  if(/^job/.test(k))return '<select data-k="'+k+'">'+Object.keys(JOBN).map(function(j){return '<option value="'+j+'"'+(j===v?' selected':'')+'>'+JOBN[j]+'</option>'}).join('')+'</select>';
  if(k==='svH'||k==='svW')return '<select data-k="'+k+'"><option value="std">あり（概算）</option><option value="none" selected>なし</option></select>';
- if(k==='evs')return v.map(function(e,i){return '<div style="margin:3px 0"><input type="text" data-e="'+i+'" data-f="nm" value="'+esc(e.nm)+'" style="width:8em;font:inherit;border:2px solid var(--line);border-radius:10px;padding:3px 6px"> <select data-e="'+i+'" data-f="kind"><option value="out"'+(e.kind==='out'?' selected':'')+'>出費</option><option value="in"'+(e.kind==='in'?' selected':'')+'>収入</option></select> <input type="number" data-e="'+i+'" data-f="y" value="'+e.y+'" style="width:5.5em">年から<input type="number" data-e="'+i+'" data-f="n" value="'+e.n+'" min="1" max="30" style="width:3.5em">年 年<input type="number" data-e="'+i+'" data-f="amt" value="'+e.amt+'" style="width:5em">万円</div>'}).join('');
+ if(k==='evs')return v.map(function(e,i){return '<div style="margin:3px 0"><input type="text" data-e="'+i+'" data-f="nm" value="'+esc(e.nm)+'" style="width:8em;font:inherit;border:2px solid var(--line);border-radius:10px;padding:3px 6px"> <select data-e="'+i+'" data-f="kind"><option value="out"'+(e.kind==='out'?' selected':'')+'>出費</option><option value="in"'+(e.kind==='in'?' selected':'')+'>収入</option></select> <input type="number" data-e="'+i+'" data-f="y" value="'+e.y+'" style="width:5.5em">年から <input type="number" data-e="'+i+'" data-f="n" value="'+e.n+'" min="1" max="30" style="width:3.5em">年間・1年あたり <input type="number" data-e="'+i+'" data-f="amt" value="'+e.amt+'" style="width:5em">万円</div>'}).join('');
  if(SELO[k])return '<select data-k="'+k+'">'+Object.keys(SELO[k]).map(function(j){return '<option value="'+j+'"'+(String(j)===String(v)?' selected':'')+'>'+SELO[k][j]+'</option>'}).join('')+'</select>';
  if(k==='buy')return '<select data-k="buy"><option value="0"'+(v===0?' selected':'')+'>購入しない（賃貸のまま）</option>'+(function(){var s='';for(var y=Y0+15;y>=1980;y--)s+='<option value="'+y+'"'+(y===v?' selected':'')+'>'+y+'年'+(y<Y0?'（購入済み）':'')+'</option>';return s})()+'</select>';
  if(k==='accts'&&!v.length)return 'なし';
@@ -325,7 +328,7 @@ function openRes(){cur=parse();cur.sort(function(a,b){return ORDER.indexOf(a.k)-
  var got={};cur.forEach(function(o){got[o.k]=1});
  $('resBody').innerHTML=cur.length?cur.map(function(o){return '<tr><td>'+LAB[o.k]+'</td><td>'+cell(o)+'</td><td class="src">'+esc(o.src)+'</td></tr>'}).join(''):'<tr class="miss"><td colspan="3">数字を読み取れませんでした。「年収600万」「家賃10万」「32歳」のように書くと読み取れます。</td></tr>';
  var miss=['byH','jobH','incH','sp','kids','rent','buy','live','insM','cash','car'].filter(function(k){return !got[k]}).map(function(k){return LAB[k]});
- $('missList').textContent=miss.join('、');$('missBox').style.display=miss.length?'':'none';$('res').classList.add('on')}
+ var noAmt=noAmtRows();if(noAmt)$('resBody').insertAdjacentHTML('afterbegin','<tr><td colspan="3" style="color:#d4567a;font-weight:700">積立の欄に、金額が入っていない行が'+noAmt+'つあります。「メモにもどる」で金額を入れると、グラフに入ります。</td></tr>');$('missList').textContent=miss.join('、');$('missBox').style.display=miss.length?'':'none';$('res').classList.add('on')}
 function collect(){var s={};cur.forEach(function(o){s[o.k]=o.v});
  [].forEach.call($('resBody').querySelectorAll('[data-k]'),function(e){var k=e.dataset.k;s[k]=e.type==='checkbox'?e.checked:(/^job|path|univ|^sv/.test(k)?e.value:+e.value)});
  if(s.accts){s.accts=s.accts.map(function(a){var b={};for(var x in a)if(x!=='src')b[x]=a[x];return b});[].forEach.call($('resBody').querySelectorAll('[data-a]'),function(e){var a=s.accts[+e.dataset.a];a[e.dataset.f]=/^(m|yrs)$/.test(e.dataset.f)?+e.value:e.value});s.accts=s.accts.filter(function(a){return a.m>0})}
