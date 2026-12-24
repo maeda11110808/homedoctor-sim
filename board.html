@@ -64,7 +64,7 @@ details.miss{margin-top:10px;font-size:13.5px;color:var(--sub)}
 .cbar{flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--line);font-size:14px}
 .cbar label{font-weight:900}.cbar select{font:inherit;font-weight:700;font-size:16px;border:2px solid var(--sky);border-radius:999px;padding:5px 12px;max-width:16em;background:#fff}
 .cbar button{font:inherit;font-weight:700;font-size:13.5px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
-.cbar #cDel,.cbar #clear{color:#d4567a}.cinfo{font-size:12.5px;color:var(--sub)}
+.cbar #cDel,.cbar #clear{color:#d4567a}.cbar #cUndo{color:#2a5f9e;border-color:#9cc3ec;background:#eef5fd}.cinfo{font-size:12.5px;color:var(--sub)}
 .btn[disabled]{opacity:.45;cursor:default}
 @media print{.cbar{display:none}}
 </style>
@@ -84,7 +84,7 @@ details.miss{margin-top:10px;font-size:13.5px;color:var(--sub)}
 <button type="button" id="cExp">ファイルに保存</button>
 <button type="button" id="cImp">ファイルから開く</button><input type="file" id="cFile" accept=".json,application/json" hidden>
 <button type="button" id="clear">メモを消す</button>
-<button type="button" id="cDel">一覧から消す</button>
+<button type="button" id="cDel">一覧から消す</button><button type="button" id="cUndo" hidden>消したお客さまを戻す</button>
 <span class="cinfo" id="cInfo"></span>
 </div>
 </header>
@@ -411,9 +411,23 @@ $('openSim').addEventListener('click',function(){var sim=null;try{sim=JSON.parse
 $('cSel').addEventListener('change',function(){save();var id=this.value;setTimeout(function(){loadClient(id)},450)});
 $('cNew').addEventListener('click',function(){var n=prompt('お客さまの名前（またはイニシャル・番号）を入れてください','');if(n===null)return;n=n.trim()||('お客さま'+(CL.list.length+1));save();var id=newId();CL.list.push({id:id,name:n.slice(0,30),upd:Date.now()});clSave();setTimeout(function(){loadClient(id)},450)});
 $('cRen').addEventListener('click',function(){var c=CL.list.find(function(x){return x.id===CL.cur});var n=prompt('新しい名前',c.name);if(n===null||!n.trim())return;c.name=n.trim().slice(0,30);clSave();renderCl()});
-$('cDel').addEventListener('click',function(){var nm=cName(CL.cur);if(!confirm(nm+' さまを一覧から消します。メモ・手書き・保存したグラフ・プラン・記録がこのパソコンから消えます。元にはもどせません。\\n（残したい場合は、先に「ファイルに保存」をしてください）\\n消してよいですか？'))return;
- var id=CL.cur;['hdBoard:','hdClientSim:','hdPlans:','hdHist:'].forEach(function(k){try{localStorage.removeItem(k+id)}catch(e){}});CL.list=CL.list.filter(function(x){return x.id!==id});
- if(!CL.list.length){var nid=newId();CL.list.push({id:nid,name:'新しいお客さま',upd:Date.now()})}clSave();loadClient(CL.list.slice().sort(function(a,b){return (b.upd||0)-(a.upd||0)})[0].id)});
+var PFX=['hdBoard:','hdClientSim:','hdPlans:','hdHist:'];
+function trGet(){try{var t=JSON.parse(localStorage.getItem('hdTrash')||'[]');var lim=Date.now()-30*864e5;return t.filter(function(x){return x&&x.del>lim})}catch(e){return []}}
+function trSet(t){try{localStorage.setItem('hdTrash',JSON.stringify(t.slice(0,20)))}catch(e){try{localStorage.setItem('hdTrash',JSON.stringify(t.slice(0,3)))}catch(e2){}}}
+function undoBtn(){var t=trGet();$('cUndo').hidden=!t.length;$('cUndo').textContent='消したお客さまを戻す（'+t.length+'）'}
+$('cDel').addEventListener('click',function(){var nm=cName(CL.cur);if(!confirm(nm+' さまを一覧から消しますか？\n（消したあと30日間は「消したお客さまを戻す」で元に戻せます）'))return;
+ clearTimeout(tmr);save();var id=CL.cur;var rec={id:id,name:nm,del:Date.now()};PFX.forEach(function(k){rec[k]=localStorage.getItem(k+id)});var t=trGet();t.unshift(rec);trSet(t);
+ PFX.forEach(function(k){try{localStorage.removeItem(k+id)}catch(e){}});CL.list=CL.list.filter(function(x){return x.id!==id});
+ if(!CL.list.length){var nid=newId();CL.list.push({id:nid,name:'新しいお客さま',upd:Date.now()})}clSave();loadClient(CL.list.slice().sort(function(a,b){return (b.upd||0)-(a.upd||0)})[0].id);undoBtn();$('saved').textContent=nm+' さまを消しました（「消したお客さまを戻す」で戻せます）'});
+$('cUndo').addEventListener('click',function(){var t=trGet();if(!t.length)return;var n=1;
+ if(t.length>1){var a=prompt('戻すお客さまの番号を入れてください\n'+t.map(function(x,i){return (i+1)+'. '+x.name+'（'+fmtD(x.del)+' に消した）'}).join('\n'),'1');if(a===null)return;n=parseInt(String(a).normalize('NFKC'),10);if(!(n>=1&&n<=t.length))return}
+ var r=t[n-1];save();PFX.forEach(function(k){if(r[k]!=null&&!localStorage.getItem(k+r.id)){try{localStorage.setItem(k+r.id,r[k])}catch(e){}}});
+ if(!CL.list.some(function(x){return x.id===r.id}))CL.list.push({id:r.id,name:r.name,upd:Date.now()});t.splice(n-1,1);trSet(t);clSave();
+ setTimeout(function(){loadClient(r.id);undoBtn();$('saved').textContent=r.name+' さまを戻しました'},300)});
+// 一覧にないのにデータが残っているお客さま（グラフの画面を開いたままだった場合など）を一覧に戻す
+function rescue(){var ids={},known={};CL.list.forEach(function(c){known[c.id]=1});trGet().forEach(function(x){known[x.id]=1});
+ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);PFX.forEach(function(p){if(k&&k.indexOf(p)===0){var id=k.slice(p.length);if(id&&!known[id])ids[id]=1}})}
+ var add=Object.keys(ids);if(!add.length)return;var d=new Date();add.forEach(function(id){CL.list.push({id:id,name:'戻したお客さま（'+(d.getMonth()+1)+'/'+d.getDate()+'）',upd:Date.now()})});clSave();renderCl()}
 // ファイルに保存・ファイルから開く（パソコンのお客さまフォルダーで管理）
 function jget(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 $('cExp').addEventListener('click',function(){clearTimeout(tmr);var d={};IDS.forEach(function(k){d[k]=$(k).value});d.padH=pad.height;d.ac=readAc();d.shapes=shapes;if(bg)d.pad=bg.src;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
@@ -438,7 +452,8 @@ window.addEventListener('focus',renderCl);
 // ---- PDF（印刷） ----
 function prep(){IDS.forEach(function(k){$(k).nextElementSibling.textContent=$(k).value});var d=new Date();$('ptitle').textContent=cName(CL.cur)+' さま　面談メモ　'+d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日　お金のHOMEドクター'}
 window.addEventListener('beforeprint',prep);$('print').addEventListener('click',function(){prep();window.print()});
-loadClient(CL.cur);
+rescue();loadClient(CL.cur);undoBtn();
+window.addEventListener('focus',function(){var n=CL.list.length;rescue();if(CL.list.length!==n){renderCl()}undoBtn()});
 })();
 </script>
 </body>
