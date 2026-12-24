@@ -155,6 +155,8 @@ section.tabOff{display:none!important}
 .quickBar button{flex:1;font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:12px 8px;cursor:pointer;color:#fff;background:var(--pink)}.quickBar button+button{background:var(--sky)}
 .tabRow button{font-size:13.5px;padding:7px 12px}.tabNav{padding-left:10px;padding-right:10px}.jump{bottom:calc(78px + env(safe-area-inset-bottom))!important}}
 body.pdfMode .tabNav,body.pdfMode .quickBar{display:none!important}@media print{.tabNav,.quickBar{display:none!important}}
+.cliBar{background:#3b3355;color:#fff;font-size:14px;padding:8px max(5vw,14px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}.cliBar b{font-size:16px}.cliBar span{opacity:.8;font-size:12.5px}.cliBar a{color:#ffd84d;font-weight:700;margin-left:auto}.cliBar button{font:inherit;font-size:12.5px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:3px 10px;cursor:pointer}
+body.pdfMode .cliBar{display:none}@media print{.cliBar{display:none}}
 </style>
 </head>
 <body>
@@ -1264,6 +1266,8 @@ const fmt=v=>Math.round(v).toLocaleString('ja-JP');
 const man=v=>{if(Math.abs(v)<0.5)return '0円';const a=Math.abs(v),sg=v<0?'▲':'';if(a>=10000){const o=Math.floor(a/10000),r=Math.round((a%10000)/10)*10;return '約'+sg+o+'億'+(r?r.toLocaleString('ja-JP')+'万':'')+'円'}return '約'+sg+fmt(a)+'万円'};
 const Y0=new Date().getFullYear();
 const KEY='homedoc-sim-v1';
+// 面談ボードから開いたお客さま（このタブの中だけで有効）
+let HDC=null,HDCN='';try{HDC=sessionStorage.getItem('hdCid');HDCN=sessionStorage.getItem('hdCname')||''}catch(e){}
 
 // 職業ごとの前提
 const JOBS={
@@ -1856,7 +1860,7 @@ function render(){
  $('ctaMsg').textContent=msg;
  {const rf=lsGet('hdRefFrom');if(okCode(rf)&&!msg.includes('紹介コード')){msg+=`\n（紹介コード：${rf}）`;$('ctaMsg').textContent=msg}}
  $('ctaBtn').href=`https://line.me/R/oaMessage/${encodeURIComponent(LINE_ID)}/?${encodeURIComponent(msg)}`;
- curState=stateOf(o);try{localStorage.setItem(KEY,JSON.stringify(curState))}catch(e){}
+ curState=stateOf(o);try{if(HDC)localStorage.setItem('hdClientSim:'+HDC,JSON.stringify(curState));else localStorage.setItem(KEY,JSON.stringify(curState))}catch(e){}
 }
 
 
@@ -2126,7 +2130,8 @@ function toModel(sv){const v={...DEF,...sv},o={...v,gr:(+v.gr)/100,accts:fixAcct
  o.births=[o.by1,o.by2,o.by3,o.by4].slice(0,o.kids).sort((a,b)=>a-b);o.ret=(o.accts[0]?o.accts[0].ret:5)/100;o.penCut=v.penCut!==false;return o}
 function oldGap(o,M){const R=M.rows,y65=o.byH+65,yE=Math.min(R[R.length-1].y,o.byH+90),old=R.filter(r=>r.y>=y65&&r.y<=yE);if(!old.length)return 0;
  return old.reduce((s,r)=>s+(r.spend-r.save)-(r.income-(r.sevH||0)-(r.sevW||0)),0)/old.length/12}
-const lsJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}},lsJS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ckey=k=>HDC&&(k==='hdPlans'||k==='hdHist')?k+':'+HDC:k;
+const lsJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(ckey(k))||'null')||d}catch(e){return d}},lsJS=(k,v)=>{try{localStorage.setItem(ckey(k),JSON.stringify(v))}catch(e){}};
 
 // ===== プランを保存して比べる =====
 const PLC=['#ff6f8e','#2bb58a','#f2ad2e','#8a6fd1'];
@@ -2351,8 +2356,13 @@ document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input
 let saved=null,autoPrint=false;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(location.hash==='#print'){try{if(window.name.startsWith('hdp:')){saved=JSON.parse(window.name.slice(4));autoPrint=true}}catch(e){}window.name='';history.replaceState(null,'',location.pathname+location.search)}
 let fromBoard=false;
-if(location.hash==='#board'){try{let b=null;try{const h=JSON.parse(localStorage.getItem('hdBoardHand')||'null');if(h&&Date.now()-h.t<10*60*1000)b=h.s;localStorage.removeItem('hdBoardHand')}catch(e){}if(!b&&window.name.startsWith('hdb:'))b=JSON.parse(window.name.slice(4));if(b){saved={...b,evs:b.evs||[],nmH:'',nmW:''};if(!b.accts)saved.accts=DEF.accts.map(a=>({...a}));fromBoard=true;uiMode='full'}}catch(e){}window.name='';history.replaceState(null,'',location.pathname)}
+if(location.hash==='#board'){try{let h=null;try{h=JSON.parse(localStorage.getItem('hdBoardHand')||'null');if(h&&!(Date.now()-h.t<10*60*1000))h=null;localStorage.removeItem('hdBoardHand')}catch(e){}
+ if(!h&&window.name.startsWith('hdb2:'))h=JSON.parse(window.name.slice(5));if(!h&&window.name.startsWith('hdb:'))h={s:JSON.parse(window.name.slice(4))};
+ if(h&&h.cid){HDC=h.cid;HDCN=h.name||'';try{sessionStorage.setItem('hdCid',HDC);sessionStorage.setItem('hdCname',HDCN)}catch(e){}}
+ const b=h&&h.s;if(b){if(h.full){saved=b}else{saved={...b,evs:b.evs||[],nmH:'',nmW:''};if(!b.accts)saved.accts=DEF.accts.map(a=>({...a}))}fromBoard=true;uiMode='full'}}catch(e){}window.name='';history.replaceState(null,'',location.pathname)}
+if(HDC&&!fromBoard){try{const cs=JSON.parse(localStorage.getItem('hdClientSim:'+HDC)||'null');if(cs){saved=cs;uiMode='full'}}catch(e){}}
 setInputs(saved||{});
+if(HDC){const bar=document.createElement('div');bar.className='cliBar';bar.innerHTML='<b></b> さまのシミュレーション　<span>条件を変えると、このパソコンに自動で保存されます（外には送られません）</span><a href="./board.html">面談ボードへ</a><button type="button">お客さまモードを終わる</button>';bar.querySelector('b').textContent=HDCN||'お客さま';bar.querySelector('button').addEventListener('click',()=>{try{sessionStorage.removeItem('hdCid');sessionStorage.removeItem('hdCname')}catch(e){}location.href=location.pathname});document.body.prepend(bar);document.title=(HDCN||'お客さま')+' さま｜'+document.title}
 if(fromBoard)setTimeout(()=>{const r=$('res');if(r)r.scrollIntoView({behavior:'smooth'})},600);
 if(!uiMode)uiMode=saved?'full':'easy';
 if(autoPrint)setTimeout(()=>makePdf(),1200);

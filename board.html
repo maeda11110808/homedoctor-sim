@@ -61,6 +61,12 @@ details.miss{margin-top:10px;font-size:13.5px;color:var(--sub)}
 .acRow input{width:4.5em;text-align:right}.acRow .del{border:0;background:none;color:#d4567a;font:inherit;font-size:14px;cursor:pointer}
 .acSum{font-size:13.5px;color:var(--sub);margin:2px 0 6px}.acRow input.need{border-color:#ff9db3;background:#fff5f7}
 @media print{#acAdd,.acRow .del{display:none}.acRow select,.acRow input{border:0;appearance:none;-webkit-appearance:none;padding:0}}
+.cbar{flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--line);font-size:14px}
+.cbar label{font-weight:900}.cbar select{font:inherit;font-weight:700;font-size:16px;border:2px solid var(--sky);border-radius:999px;padding:5px 12px;max-width:16em;background:#fff}
+.cbar button{font:inherit;font-weight:700;font-size:13.5px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.cbar #cDel,.cbar #clear{color:#d4567a}.cinfo{font-size:12.5px;color:var(--sub)}
+.btn[disabled]{opacity:.45;cursor:default}
+@media print{.cbar{display:none}}
 </style>
 </head>
 <body>
@@ -68,13 +74,23 @@ details.miss{margin-top:10px;font-size:13.5px;color:var(--sub)}
 <h1>面談ボード<small>話を聞きながらメモ → 最後にグラフ</small></h1>
 <span class="saved" id="saved"></span>
 <button class="btn" id="sample" type="button">見本を入れる</button>
-<button class="btn" id="clear" type="button">メモを消す</button>
 <button class="btn" id="print" type="button">PDFで保存</button>
+<button class="btn sky" id="openSim" type="button" disabled>保存したグラフを開く</button>
 <button class="btn main" id="go" type="button">グラフにする</button>
+<div class="cbar" id="cbar">
+<label for="cSel">お客さま</label><select id="cSel"></select>
+<button type="button" id="cNew">＋ 新しいお客さま</button>
+<button type="button" id="cRen">名前を変える</button>
+<button type="button" id="cExp">ファイルに保存</button>
+<button type="button" id="cImp">ファイルから開く</button><input type="file" id="cFile" accept=".json,application/json" hidden>
+<button type="button" id="clear">メモを消す</button>
+<button type="button" id="cDel">一覧から消す</button>
+<span class="cinfo" id="cInfo"></span>
+</div>
 </header>
 <main>
 <p class="ptitle" id="ptitle"></p>
-<p class="note scr">お話を聞きながら、それぞれの枠に自由に書いてください。「年収600万」「家賃10万」「32歳」のように数字を書いておくと、「グラフにする」で読み取ってシミュレーターに入れます。メモはこの端末の中だけに保存され、どこにも送られません。この端末では、シミュレーターのアクセス解析も止めています。</p>
+<p class="note scr">お話を聞きながら、それぞれの枠に自由に書いてください。「年収600万」「家賃10万」「32歳」のように数字を書いておくと、「グラフにする」で読み取ってシミュレーターに入れます。メモはお客さまごとに、この端末の中だけに保存され、どこにも送られません。お客さまの切り替えは上の「お客さま」の欄から。大事なお客さまは「ファイルに保存」で、パソコンのお客さまフォルダーにも残してください。この端末では、シミュレーターのアクセス解析も止めています。</p>
 <div class="grid">
 <section class="card" style="--c:var(--sky)"><h2><i></i>ご本人</h2><p class="hint">年齢・お仕事・年収・定年</p><textarea id="tH" placeholder="例）32歳 会社員（大企業）&#10;年収600万 定年は60歳"></textarea><div class="pv"></div></section>
 <section class="card" style="--c:var(--pink)"><h2><i></i>配偶者</h2><p class="hint">いなければ空欄か「なし」</p><textarea id="tW" placeholder="例）30歳 教員 年収450万&#10;（専業主婦なら「専業主婦」）"></textarea><div class="pv"></div></section>
@@ -105,11 +121,24 @@ try{localStorage.setItem('hdNoTrack','1')}catch(e){}
 var $=function(i){return document.getElementById(i)};
 var Y0=new Date().getFullYear();
 var IDS=['tH','tW','tK','tR','tL','tE','tA','tC'],KEY='hdBoard';
+// ---- お客さま一覧（このパソコンのブラウザの中だけに保存） ----
+var CL={list:[],cur:null};
+function clLoad(){try{CL=JSON.parse(localStorage.getItem('hdClients')||'null')||{list:[],cur:null}}catch(e){CL={list:[],cur:null}}}
+function clSave(){try{localStorage.setItem('hdClients',JSON.stringify(CL))}catch(e){}}
+function newId(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function cName(id){var c=CL.list.find(function(x){return x.id===id});return c?c.name:''}
+function touch(){var c=CL.list.find(function(x){return x.id===CL.cur});if(c){c.upd=Date.now();clSave()}}
+clLoad();
+if(!CL.list.length){var id0=newId(),old=null;try{old=localStorage.getItem('hdBoard')}catch(e){}
+ CL.list.push({id:id0,name:old?'お客さま1':'新しいお客さま',upd:Date.now()});CL.cur=id0;
+ try{if(old){localStorage.setItem('hdBoard:'+id0,old);localStorage.removeItem('hdBoard')}}catch(e){}clSave()}
+if(!CL.list.some(function(x){return x.id===CL.cur}))CL.cur=CL.list[0].id;
+KEY='hdBoard:'+CL.cur;
 var JOBN={pub_t:'公務員（教員）',pub_g:'公務員（行政職など）',co_l:'会社員（大企業）',co_s:'会社員（中小企業）',self:'自営業・フリーランス'};
 var ATYPE={nisa:'NISA',ideco:'iDeCo',kyosai:'小規模企業共済',kids:'学資・こども',other:'その他の積立'};
 
 // ---- 保存（この端末の中だけ） ----
-var tmr;function save(){clearTimeout(tmr);tmr=setTimeout(function(){var d={};IDS.forEach(function(k){d[k]=$(k).value});try{d.padH=pad.height;d.ac=readAc();d.shapes=shapes;if(bg)d.pad=bg.src;localStorage.setItem(KEY,JSON.stringify(d));$('saved').textContent='保存しました '+new Date().toTimeString().slice(0,5)}catch(e){}},400)}
+var tmr;function save(){clearTimeout(tmr);tmr=setTimeout(function(){var d={};IDS.forEach(function(k){d[k]=$(k).value});try{d.padH=pad.height;d.ac=readAc();d.shapes=shapes;if(bg)d.pad=bg.src;localStorage.setItem(KEY,JSON.stringify(d));touch();$('saved').textContent='保存しました '+new Date().toTimeString().slice(0,5)}catch(e){}},400)}
 IDS.forEach(function(k){$(k).addEventListener('input',save)});
 
 // ---- 手書き（線・図形・文字。あとから消したり戻したりできる） ----
@@ -171,10 +200,18 @@ $('famTpl').addEventListener('click',function(){var k=norm($('tK').value),n=0,m=
   for(var i=0;i<n;i++){var xi=x+i*(w+gap);shapes.push({t:'line',c:C,s:2,a:[xi+w/2,mid],b:[xi+w/2,mid+40]});box(xi,mid+40,w,60,'第'+(i+1)+'子'+(m&&m[i]?'　'+m[i].replace(/\s/g,''):''),'#f2ad2e')}}
  shapes.slice(n0).forEach(function(o){o.g=G});redraw();save()});
 // ---- 読み込み ----
-try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){IDS.forEach(function(k){if(d[k])$(k).value=d[k]});if(d.padH&&d.padH>480){pad.height=d.padH;pad.style.aspectRatio='1200/'+d.padH;$('padBig').textContent='ボードを小さく'}if(d.ac)buildAc(d.ac);if(d.shapes)shapes=d.shapes;if(d.pad){var im=new Image();im.onload=function(){bg=im;redraw()};im.src=d.pad}}}catch(e){}
-redraw();
+function loadClient(id){clearTimeout(tmr);$('res').classList.remove('on');CL.cur=id;clSave();KEY='hdBoard:'+id;
+ IDS.forEach(function(k){$(k).value=''});shapes=[];bg=null;undoStack=[];pad.height=480;pad.style.aspectRatio='1200/480';$('padBig').textContent='ボードを広げる';buildAc([]);
+ try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){IDS.forEach(function(k){if(d[k])$(k).value=d[k]});if(d.padH&&d.padH>480){pad.height=d.padH;pad.style.aspectRatio='1200/'+d.padH;$('padBig').textContent='ボードを小さく'}if(d.ac)buildAc(d.ac);if(d.shapes)shapes=d.shapes;if(d.pad){var im=new Image();im.onload=function(){bg=im;redraw()};im.src=d.pad}}}catch(e){}
+ cx.lineCap='round';redraw();renderCl();$('saved').textContent=''}
+function hasSim(id){try{return !!localStorage.getItem('hdClientSim:'+id)}catch(e){return false}}
+function fmtD(t){if(!t)return '';var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function renderCl(){var L=CL.list.slice().sort(function(a,b){return (b.upd||0)-(a.upd||0)});
+ $('cSel').innerHTML=L.map(function(c){return '<option value="'+c.id+'"'+(c.id===CL.cur?' selected':'')+'>'+esc(c.name)+'</option>'}).join('');
+ var c=CL.list.find(function(x){return x.id===CL.cur});var sim=hasSim(CL.cur);$('openSim').disabled=!sim;
+ $('cInfo').textContent=(c&&c.upd?'最終更新 '+fmtD(c.upd):'')+(sim?'・グラフ保存あり':'')+'　全'+CL.list.length+'人'}
 
-$('clear').addEventListener('click',function(){if(!confirm('メモ（文字と手書き）をすべて消しますか？元にはもどせません。'))return;IDS.forEach(function(k){$(k).value=''});shapes=[];bg=null;undoStack=[];redraw();buildAc([]);try{localStorage.removeItem(KEY)}catch(e){}$('saved').textContent='消しました'});
+$('clear').addEventListener('click',function(){if(!confirm(cName(CL.cur)+' さまのメモ（文字と手書き）をすべて消しますか？元にはもどせません（保存したグラフは残ります）。'))return;IDS.forEach(function(k){$(k).value=''});shapes=[];bg=null;undoStack=[];redraw();buildAc([]);try{localStorage.removeItem(KEY)}catch(e){}touch();renderCl();$('saved').textContent='消しました'});
 $('sample').addEventListener('click',function(){if(IDS.some(function(k){return $(k).value.trim()})&&!confirm('いまのメモを見本に入れかえますか？'))return;
  $('tH').value='34歳 会社員（中小企業）\n年収520万 定年60歳';$('tW').value='32歳 看護師→会社員扱い\n年収380万';
  $('tK').value='長女 4歳\n2人目 '+(Y0+2)+'年予定\n大学は国公立がいいね';$('tR').value='家賃9万\n'+(Y0+1)+'年に購入予定 借入4000万\n金利0.9% 35年';
@@ -196,7 +233,6 @@ function acSum(){var A=readAc(),L=A.filter(function(a){return a.m>0}),t=L.reduce
 function buildAc(list){$('acRows').innerHTML=(list&&list.length?list:[{who:'H',type:'nisa',m:'',yrs:''}]).map(acHTML).join('');acSum()}
 $('acAdd').addEventListener('click',function(){$('acRows').insertAdjacentHTML('beforeend',acHTML());acSum();save();var r=$('acRows').lastElementChild;if(r)r.querySelector('[data-f=m]').focus()});
 $('acRows').addEventListener('click',function(e){if(e.target.classList.contains('del')){e.target.closest('.acRow').remove();acSum();save()}});
-buildAc([]);
 $('acRows').addEventListener('input',function(){acSum();save()});$('acRows').addEventListener('change',function(){acSum();save()});
 
 // ---- 文字の読み取り ----
@@ -368,11 +404,41 @@ $('resClose').addEventListener('click',function(){$('res').classList.remove('on'
 $('res').addEventListener('click',function(e){if(e.target===$('res'))$('res').classList.remove('on')});
 $('resGo').addEventListener('click',function(){var s=collect();
  // 入力内容はURLに入れず、新しいタブの名前で渡す（どこにも送信しない）
- var j=JSON.stringify(s);try{localStorage.setItem('hdBoardHand',JSON.stringify({t:Date.now(),s:s}))}catch(e){}var url='./?v='+Date.now().toString(36)+'#board';var w=window.open(url,'hdb:'+j);if(!w){location.href=url}});
+ if(hasSim(CL.cur)&&!confirm(cName(CL.cur)+' さまの保存したグラフの条件を、このメモの内容で作り直します。よろしいですか？\n（前回の続きから見るときは「保存したグラフを開く」を押してください）'))return;handOver({s:s});});
+function handOver(o){$('res').classList.remove('on');o.t=Date.now();o.cid=CL.cur;o.name=cName(CL.cur);var j=JSON.stringify(o);try{localStorage.setItem('hdBoardHand',j)}catch(e){}var url='./?v='+Date.now().toString(36)+'#board';var w=window.open(url,'hdb2:'+j);if(!w){location.href=url}}
+$('openSim').addEventListener('click',function(){var sim=null;try{sim=JSON.parse(localStorage.getItem('hdClientSim:'+CL.cur)||'null')}catch(e){}if(!sim)return;handOver({full:1,s:sim})});
+// お客さまの切り替え・追加・名前変更・削除
+$('cSel').addEventListener('change',function(){save();var id=this.value;setTimeout(function(){loadClient(id)},450)});
+$('cNew').addEventListener('click',function(){var n=prompt('お客さまの名前（またはイニシャル・番号）を入れてください','');if(n===null)return;n=n.trim()||('お客さま'+(CL.list.length+1));save();var id=newId();CL.list.push({id:id,name:n.slice(0,30),upd:Date.now()});clSave();setTimeout(function(){loadClient(id)},450)});
+$('cRen').addEventListener('click',function(){var c=CL.list.find(function(x){return x.id===CL.cur});var n=prompt('新しい名前',c.name);if(n===null||!n.trim())return;c.name=n.trim().slice(0,30);clSave();renderCl()});
+$('cDel').addEventListener('click',function(){var nm=cName(CL.cur);if(!confirm(nm+' さまを一覧から消します。メモ・手書き・保存したグラフ・プラン・記録がこのパソコンから消えます。元にはもどせません。\\n（残したい場合は、先に「ファイルに保存」をしてください）\\n消してよいですか？'))return;
+ var id=CL.cur;['hdBoard:','hdClientSim:','hdPlans:','hdHist:'].forEach(function(k){try{localStorage.removeItem(k+id)}catch(e){}});CL.list=CL.list.filter(function(x){return x.id!==id});
+ if(!CL.list.length){var nid=newId();CL.list.push({id:nid,name:'新しいお客さま',upd:Date.now()})}clSave();loadClient(CL.list.slice().sort(function(a,b){return (b.upd||0)-(a.upd||0)})[0].id)});
+// ファイルに保存・ファイルから開く（パソコンのお客さまフォルダーで管理）
+function jget(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+$('cExp').addEventListener('click',function(){clearTimeout(tmr);var d={};IDS.forEach(function(k){d[k]=$(k).value});d.padH=pad.height;d.ac=readAc();d.shapes=shapes;if(bg)d.pad=bg.src;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+ var id=CL.cur,nm=cName(id),now=new Date();
+ var f={app:'homedoctor-board',v:1,id:id,name:nm,saved:now.toISOString(),board:d,sim:jget('hdClientSim:'+id),plans:jget('hdPlans:'+id),hist:jget('hdHist:'+id)};
+ var ymd=now.getFullYear()+('0'+(now.getMonth()+1)).slice(-2)+('0'+now.getDate()).slice(-2);
+ var fn='HOMEドクター_'+nm.replace(/[\\\/:*?"<>|&#'%]/g,'').replace(/\s+/g,' ').trim()+'_'+ymd+'.json';
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(f)],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+ $('saved').textContent='ファイルに保存しました（'+fn+'）'});
+$('cImp').addEventListener('click',function(){$('cFile').value='';$('cFile').click()});
+$('cFile').addEventListener('change',function(){var file=this.files&&this.files[0];if(!file)return;var r=new FileReader();r.onload=function(){var f=null;try{f=JSON.parse(r.result)}catch(e){}
+  if(!f||f.app!=='homedoctor-board'){alert('面談ボードで保存したファイルではないようです。');return}
+  var id=f.id||newId(),ex=CL.list.find(function(x){return x.id===id});
+  if(ex&&!confirm((ex.name||'このお客さま')+' さまは一覧にあります。ファイルの内容で上書きしますか？\\n（「キャンセル」で、別のお客さまとして追加します）'))id=newId(),ex=null;
+  save();
+  try{localStorage.setItem('hdBoard:'+id,JSON.stringify(f.board||{}));['sim','plans','hist'].forEach(function(k){var key={sim:'hdClientSim:',plans:'hdPlans:',hist:'hdHist:'}[k]+id;if(f[k])localStorage.setItem(key,JSON.stringify(f[k]));else localStorage.removeItem(key)})}catch(e){alert('保存できませんでした（ブラウザの保存領域がいっぱいかもしれません）');return}
+  if(ex){ex.name=f.name||ex.name;ex.upd=Date.now()}else CL.list.push({id:id,name:(f.name||'お客さま').slice(0,30),upd:Date.now()});clSave();setTimeout(function(){loadClient(id)},450)};r.readAsText(file)});
+window.addEventListener('storage',function(e){if(e.key&&e.key.indexOf('hdClientSim:')===0)renderCl()});
+window.addEventListener('focus',renderCl);
+
 
 // ---- PDF（印刷） ----
-function prep(){IDS.forEach(function(k){$(k).nextElementSibling.textContent=$(k).value});var d=new Date();$('ptitle').textContent='面談メモ　'+d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日　お金のHOMEドクター'}
+function prep(){IDS.forEach(function(k){$(k).nextElementSibling.textContent=$(k).value});var d=new Date();$('ptitle').textContent=cName(CL.cur)+' さま　面談メモ　'+d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日　お金のHOMEドクター'}
 window.addEventListener('beforeprint',prep);$('print').addEventListener('click',function(){prep();window.print()});
+loadClient(CL.cur);
 })();
 </script>
 </body>
