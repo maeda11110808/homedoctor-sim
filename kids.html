@@ -311,7 +311,7 @@ function simBal(o,i,m,withJ,r,shock){var rm=Math.pow(1+r/100,1/12)-1,bal=o.prep,
  for(var k=1;k<=last;k++){bal*=1+rm;var yy=Y+Math.floor((MO+k)/12);bal+=m+(withJ?jidouOf(i,yy)/12:0);if(shock&&k===shockAt&&bal>0)bal*=0.7;
   while(idx<o.items.length&&o.items[idx].M===k){bal-=o.items[idx].c;idx++}if(bal<min)min=bal}
  return min}
-function needM(o,i,withJ,r){if(!o.items.length)return 0;var lo=0,hi=Math.max(1,o.target/Math.max(1,o.months)*2+1);
+function needM(o,i,withJ,r){if(!o.items.length)return 0;var lo=0,hi=o.target/Math.max(1,o.items[0].M)+1;
  if(simBal(o,i,0,withJ,r)>=-1e-6)return 0;for(var n=0;n<50;n++){var mid=(lo+hi)/2;if(simBal(o,i,mid,withJ,r)<-1e-6)lo=mid;else hi=mid}return hi}
 var R=null;
 function calc(){
