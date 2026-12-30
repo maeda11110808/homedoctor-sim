@@ -32,7 +32,7 @@
 })();
 </script>
 <title>子どもの未来を育てる研究室｜教育費シミュレーター｜お金のHOMEドクター</title>
-<meta name="description" content="お子さまの年齢と進路を入れるだけで、教育費の合計・お金が多く出ていく年・毎月いくら貯めればいいかがわかります。児童手当も計算。無料・登録なし。">
+<meta name="description" content="お子さまの年齢と進路を入れるだけで、教育費の合計・お金が多く出ていく年・毎月いくら貯めればいいか（預金と運用の比較つき）がわかります。児童手当も計算。無料・登録なし。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="お金のHOMEドクター">
 <meta property="og:title" content="子どもの未来を育てる研究室｜教育費シミュレーター">
@@ -182,9 +182,16 @@ details.src ul{margin:4px 0;padding-left:1.2em}
 
 <div class="sec" style="margin-bottom:0">
 <h3 style="margin:0 0 8px;font-size:18px">毎月いくら積み立てればいい？</h3>
+<div class="f" style="max-width:420px;margin-bottom:10px"><label for="ret">貯め方の想定</label><select id="ret"><option value="0">預金で貯める（増えない）</option><option value="1">運用して育てる（年1%で増える想定）</option><option value="3">運用して育てる（年3%で増える想定）</option><option value="5">運用して育てる（年5%で増える想定）</option></select></div>
 <div class="save" id="saveBox"></div>
 <div class="band" id="bandMsg"></div>
-<p class="note">積立は、利息や運用の増えを入れずに、そのまま貯めた場合の金額です。NISAや学資保険などで貯める方法もありますが、元本割れや途中解約で損をすることがあり、手数料や条件もそれぞれ違います。どの方法が合うかは、使う時期やご家庭の状況で変わります。</p>
+<div class="card" style="margin-top:14px;overflow-x:auto">
+<h3 style="margin:0 0 4px;font-size:18px">貯める？ ふやす？ くらべてみる（全員分）</h3>
+<p class="sub">同じ目標の金額を、増え方の想定を変えて準備した場合です。</p>
+<table class="per" id="cmpTbl"></table>
+<div class="warn" id="riskBox"></div>
+<p class="note">「年○%」は、手数料を引いたあとで、毎年同じペースで増え続けると仮定した計算です。実際の運用は毎年ばらつき、元本割れすることもあります。NISAの口座なら運用で増えた分に税金はかかりませんが、それ以外の口座では利益に約20%の税金がかかります（この計算には入れていません）。学資保険などの貯蓄型保険は、途中でやめると払った額より少なく戻ることがあります。どの方法が合うかは、使うまでの年数やご家庭の状況で変わります。特定の商品をおすすめするものではありません。</p>
+</div>
 </div>
 </section>
 
@@ -209,7 +216,7 @@ details.src ul{margin:4px 0;padding-left:1.2em}
 <li>幼稚園〜高校は、文部科学省「令和7年度 子供の学習費調査」（2026年12月23日公表）の1人あたりの平均です。授業料だけでなく、給食費・塾・習い事などの学校外の費用も含みます。</li>
 <li>大学は、日本政策金融公庫「令和3年度 教育費負担の実態調査結果」の平均（入学費用と、在学中の授業料・通学費・教科書代など）です。一人暮らしの場合は、仕送り（年95.8万円）と、一人暮らしを始める費用（38.7万円）を足しています。</li>
 <li>年齢は「その年の西暦 − 生まれ年」で数えています。3〜5歳が幼稚園、6〜11歳が小学校、12〜14歳が中学校、15〜17歳が高校、18〜21歳が大学です。早生まれのお子さまは、実際とは1年ずれることがあります。</li>
-<li>毎月の積立は、目標の費用がかかる年ごとに「その年の4月までに貯まっている」ように、今から同じ額を積み立て続ける計算です（利息や運用の増えは入れていません）。すでに始まっている時期の費用は、積立に入れていません。</li><li>金額は今の物価のままで計算しています。将来の値上がりは入れていません。</li>
+<li>毎月の積立は、目標の費用がかかる年ごとに「その年の4月までに貯まっている」ように、今から同じ額を積み立て続ける計算です。「預金」は増えない前提、「運用」は選んだ利回りで毎月複利で増え続ける前提です。もう準備しているお金も、同じ利回りで増える前提です。「うまくいかなかった場合」は、最初に使う年の1年前に、それまでに貯まった額が30%下がったと仮定しています。すでに始まっている時期の費用は、積立に入れていません。</li><li>金額は今の物価のままで計算しています。将来の値上がりは入れていません。</li>
 <li>私立高校の授業料支援の拡充（2026年4月から、所得制限なし・私立の上限年45.72万円）は、調査の時期より後に始まった制度なので、調査の額には入っていません。「反映する」を選ぶと、調査の時期の支援額との差（世帯年収 約590万円未満は年6.12万円、約590万円以上は年33.84万円）を差し引きます。実際の授業料が上限より安い場合は、差し引く額も小さくなります。</li>
 <li>多子世帯の大学の支援は、扶養するお子さまが3人以上いる年に、国が定める上限（国公立は授業料年53.58万円・入学金28.20万円、私立は授業料年70万円・入学金26万円）まで差し引いています。対象の大学であることや、成績・出席の条件があります。ここでは、高校までのお子さまと大学に通うお子さまを扶養しているものとして数えています。</li>
 <li>児童手当は、2024年10月分からの制度（所得制限なし、3歳未満は月1.5万円、3歳〜高校生年代は月1万円、第3子以降は月3万円）で、1年単位の目安として計算しています。第3子かどうかは、22歳の年度末までの上のお子さま（親が費用を負担している場合）も数えます。</li>
@@ -245,7 +252,7 @@ var TASHI={pu:[53.58,28.20],sb:[70,26],ss:[70,26]}; // 多子世帯の授業料�
 var UNAME={pu:'国公立大学',sb:'私立大学（文系）',ss:'私立大学（理系）',no:'進学しない'};
 var PRESETS=[['すべて公立',{k:'pub',e:'pub',j:'pub',h:'pub'}],['高校から私立',{k:'pub',e:'pub',j:'pub',h:'pri'}],['中学から私立',{k:'pub',e:'pub',j:'pri',h:'pri'}],['すべて私立',{k:'pri',e:'pri',j:'pri',h:'pri'}]];
 var DEFKID=function(by){return {by:by,k:'pub',e:'pub',j:'pub',h:'pub',u:'sb',away:false}};
-var S={kids:[DEFKID(Y-4),DEFKID(Y-1)],prep:0,goal:'u',nurs:0,hsAid:'0',tashi:true};
+var S={kids:[DEFKID(Y-4),DEFKID(Y-1)],prep:0,goal:'u',nurs:0,hsAid:'0',tashi:true,ret:'0'};
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.kids&&sv.kids.length)S=Object.assign(S,sv)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -280,6 +287,7 @@ $('kids').addEventListener('click',function(e){var b=e.target.closest('button');
 $('addKid').addEventListener('click',function(){if(S.kids.length>=MAXK)return;var last=S.kids[S.kids.length-1];var nk=DEFKID(last?Math.min(last.by+3,Y+8):Y);if(last){['k','e','j','h','u','away'].forEach(function(x){nk[x]=last[x]})}S.kids.push(nk);S.kids.sort(function(a,b){return a.by-b.by});renderKids();calc();tr('add_kid')});
 ['prep','goal','nurs','hsAid'].forEach(function(id){$(id).addEventListener(id==='goal'||id==='hsAid'?'change':'input',function(){var v=$(id).value;S[id]=(id==='goal'||id==='hsAid')?v:Math.max(0,+v||0);calc()})});
 $('tashi').addEventListener('change',function(){S.tashi=this.checked;calc()});
+$('ret').addEventListener('change',function(){S.ret=this.value;calc();tr('ret')});
 // ---- 計算 ----
 // 扶養しているとみなすお子さまの数（多子世帯の大学支援の判定用）
 function depCount(y){return S.kids.filter(function(k){var a=y-k.by;if(a<0)return false;if(a<=17)return true;return k.u!=='no'&&a<=21}).length}
@@ -298,9 +306,16 @@ function jidouOf(i,y){ // その年の児童手当（万円/年）
  var k=S.kids[i],a=y-k.by;if(a<0||a>17)return 0;
  var rank=1;S.kids.forEach(function(o,j){if(j===i)return;var b=y-o.by;if((o.by<k.by||(o.by===k.by&&j<i))&&b>=0&&b<=22)rank++});
  var m=rank>=3?3:(a<=2?1.5:1);return m*12}
+// 毎月同じ額を積み立て（運用）して、どの年も「その年の4月までにかかる費用」を払える最小の額を求める
+function simBal(o,i,m,withJ,r,shock){var rm=Math.pow(1+r/100,1/12)-1,bal=o.prep,min=0,idx=0,last=o.months,shockAt=o.items.length?o.items[0].M-12:-1;
+ for(var k=1;k<=last;k++){bal*=1+rm;var yy=Y+Math.floor((MO+k)/12);bal+=m+(withJ?jidouOf(i,yy)/12:0);if(shock&&k===shockAt&&bal>0)bal*=0.7;
+  while(idx<o.items.length&&o.items[idx].M===k){bal-=o.items[idx].c;idx++}if(bal<min)min=bal}
+ return min}
+function needM(o,i,withJ,r){if(!o.items.length)return 0;var lo=0,hi=Math.max(1,o.target/Math.max(1,o.months)*2+1);
+ if(simBal(o,i,0,withJ,r)>=-1e-6)return 0;for(var n=0;n<50;n++){var mid=(lo+hi)/2;if(simBal(o,i,mid,withJ,r)<-1e-6)lo=mid;else hi=mid}return hi}
 var R=null;
 function calc(){
- save();$('prep').value=S.prep;$('goal').value=S.goal;$('nurs').value=S.nurs;$('hsAid').value=S.hsAid;$('tashi').checked=S.tashi;
+ save();$('prep').value=S.prep;$('goal').value=S.goal;$('nurs').value=S.nurs;$('hsAid').value=S.hsAid;$('tashi').checked=S.tashi;$('ret').value=S.ret;
  var anyTashi=false;var endY=START;S.kids.forEach(function(k){endY=Math.max(endY,k.by+21)});
  var years=[];for(var y=START;y<=endY;y++){var row={y:y,per:[],tot:0,txt:[]};S.kids.forEach(function(k,i){var c=costOf(k,y);if(c.cut)anyTashi=true;row.per.push(c);row.tot+=c.v;if(c.v>0&&c.stage)row.txt.push('第'+(i+1)+'子 '+c.stage)});years.push(row)}
  $('tashiW').style.display=S.kids.length>=3?'':'none';
@@ -315,9 +330,7 @@ function calc(){
  // もう準備しているお金は、これから積み立てる目標額の割合で分ける
  var tgtSum=per.reduce(function(s,o){return s+o.target},0);
  per.forEach(function(o,i){o.prep=tgtSum>0?Math.min(S.prep*o.target/tgtSum,o.target):0;o.need=Math.max(0,o.target-o.prep);
-  // 毎月同じ額を積み立てて、どの年も「それまでにかかる費用」に足りる最小の額
-  function level(withJ){var cum=0,m=0;o.items.forEach(function(x){cum+=x.c;var j=0;if(withJ){for(var y=START;y<x.y;y++)j+=jidouOf(i,y)}m=Math.max(m,(cum-o.prep-j)/x.M)});return Math.max(0,m)}
-  o.mon=o.items.length?level(false):0;o.monAfter=o.items.length?level(true):0;
+  o.mon=needM(o,i,false,+S.ret);o.monAfter=needM(o,i,true,+S.ret);
   o.jidouDl=0;for(var y=START;y<o.last;y++)o.jidouDl+=jidouOf(i,y)});
  var tot=years.reduce(function(s,r){return s+r.tot},0);
  var peak=years.reduce(function(m,r){return r.tot>m.tot?r:m},years[0]);
@@ -330,7 +343,7 @@ function calc(){
  $('sMon').innerHTML=mon>0?fmtBig(mon,1)+'<small>／月</small>':'-';
  $('sMonN').textContent=mon>0?('児童手当をすべて貯めに回すと、あと月'+man1(monAfter)):'積み立てる期間が過ぎているか、目標額が0円です';
  $('sJidou').innerHTML=fmtBig(jid);$('sJidouN').textContent=START+'年から高校生年代が終わるまで';
- drawChart();drawPeak();drawPer();drawSave();cta();
+ drawChart();drawPeak();drawPer();drawSave();drawCmp();cta();
 }
 function fmtBig(v,d){if(d){return '<span>'+(Math.round(v*10)/10).toLocaleString()+'</span><small>万円</small>'}v=Math.round(v);if(v>=10000)return Math.floor(v/10000)+'<small>億</small>'+(v%10000?(v%10000).toLocaleString()+'<small>万円</small>':'<small>円</small>');return v.toLocaleString()+'<small>万円</small>'}
 // ---- グラフ ----
@@ -377,20 +390,29 @@ function drawSave(){
   var dueTxt=o.due>0?'<p class="note" style="margin-top:6px">すでに始まっている分（'+man(o.due)+'）は、今の家計や貯金から出す前提で、積立には入れていません。</p>':'';
   if(o.target<=0)return '<div class="sv" style="--c:'+COLORS[i]+'">'+hd+(o.due>0?gl+'の費用（'+man(o.due)+'）は、もう始まっている時期です。毎月の家計や貯金から出す計画を立てましょう。':gl+'の費用はかからない進路です（または、もう終わっています）。')+'</div>';
   var y=Math.floor(o.months/12),m=o.months%12;
-  return '<div class="sv" style="--c:'+COLORS[i]+'">'+hd+gl+'の費用 '+man(o.target)+(o.prep>0?'（準備ずみ '+man(o.prep)+' を使う）':'')+'を、かかる時期にあわせて今から毎月積み立てる場合（'+o.last+'年3月まで、あと'+y+'年'+(m?m+'か月':'')+'）'+
+  return '<div class="sv" style="--c:'+COLORS[i]+'">'+hd+gl+'の費用 '+man(o.target)+(o.prep>0?'（準備ずみ '+man(o.prep)+' を使う）':'')+'を、かかる時期にあわせて今から毎月'+(+S.ret?'積み立てて運用する（年'+S.ret+'%の想定）':'積み立てる')+'場合（'+o.last+'年3月まで、あと'+y+'年'+(m?m+'か月':'')+'）'+
   '<div class="row"><span>毎月 <span class="m">'+(Math.round(o.mon*10)/10).toLocaleString()+'<small>万円</small></span></span>'+
   (o.jidouDl>0?'<span>児童手当（これから受け取る '+man(o.jidouDl)+'）も全部貯めると、あと毎月 <b style="font-size:20px">'+man1(o.monAfter)+'</b></span>':'')+'</div>'+dueTxt+'</div>'}).join('');
  var msg;if(R.mon<=0)msg='今から積み立てて準備する費用はありません。進路の選び方で金額は大きく変わるので、ほかの進路も試してみましょう。';
  else if(R.monAfter<=0.05)msg='児童手当をそのまま貯めておけば、'+gl+'の費用にほぼ届く計算です。使わずに残しておくのがポイントです。';
  else msg='全員分で毎月 '+man1(R.mon)+'。児童手当をすべて貯めに回すと、家計から出すのは毎月 '+man1(R.monAfter)+' です。';
  $('bandMsg').textContent=msg}
+function drawCmp(){
+ var rows=[0,1,3,5].map(function(r){var mon=0,prin=0,mAfter=0,short=0,tgt=0,prep=0;
+  R.per.forEach(function(o,i){if(!o.items.length)return;var m=needM(o,i,false,r);mon+=m;prin+=m*o.months;mAfter+=needM(o,i,true,r);tgt+=o.target;prep+=o.prep;
+   if(r>0){var mn=simBal(o,i,m,false,r,true);if(mn<0)short+=-mn}});
+  return {r:r,mon:mon,prin:prin,gain:Math.max(0,tgt-prin-prep),mAfter:mAfter,short:short}});
+ var sel=+S.ret;
+ $('cmpTbl').innerHTML='<thead><tr><th>貯め方の想定</th><th>毎月</th><th>児童手当も<br>貯めると</th><th>積み立てる<br>元本の合計</th><th>増えた分で<br>まかなう額</th></tr></thead><tbody>'+rows.map(function(x){return '<tr'+(x.r===sel?' style="background:#fff6e0;font-weight:700"':'')+'><td>'+(x.r?'運用 年'+x.r+'%':'預金（増えない）')+'</td><td>'+man1(x.mon)+'</td><td>'+man1(x.mAfter)+'</td><td>'+man(x.prin)+'</td><td>'+(x.r?man(x.gain):'<span class="sub">-</span>')+'</td></tr>'}).join('')+'</tbody>';
+ var s=rows.filter(function(x){return x.r===(sel||3)})[0];
+ $('riskBox').innerHTML=R.mon<=0?'今から積み立てる目標の費用はありません。':('<b>運用がうまくいかなかった場合も考えておきましょう。</b>年'+s.r+'%の想定で積み立てていても、使う1年前に30%下がると、'+(s.short>0?'全員分で <b style="color:var(--red)">約'+man(s.short)+' 足りなく</b>なります。':'この想定では足りなくなりません。')+'使う時期が近づいたら、値動きの小さい預金などに少しずつ移しておく考え方もあります。')}
 // ---- 相談・紹介 ----
 function cta(){
  var lines=['【子どもの未来を育てる研究室の結果】'];
  S.kids.forEach(function(k,i){var p=PRESETS.filter(function(x){return x[1].k===k.k&&x[1].e===k.e&&x[1].j===k.j&&x[1].h===k.h})[0];lines.push('・第'+(i+1)+'子：'+ageTxt(k.by)+'／'+(p?p[0]:'幼'+(k.k==='pri'?'私':'公')+'・小'+(k.e==='pri'?'私':'公')+'・中'+(k.j==='pri'?'私':'公')+'・高'+(k.h==='pri'?'私':'公'))+'／大学：'+(k.u==='no'?'進学しない':UNAME[k.u].replace('大学',''))+(k.away?'・一人暮らし':''))});
  lines.push('・これからの教育費：'+man(R.tot));
  if(R.peak&&R.peak.tot>0)lines.push('・いちばん多い年：'+R.peak.y+'年（'+man(R.peak.tot)+'）');
- if(R.mon>0)lines.push('・毎月の積立の目安：'+man1(R.mon)+'（児童手当を貯めると '+man1(R.monAfter)+'）');
+ if(R.mon>0)lines.push('・毎月の積立の目安'+(+S.ret?'（年'+S.ret+'%で運用の想定）':'（預金）')+'：'+man1(R.mon)+'（児童手当を貯めると '+man1(R.monAfter)+'）');
  lines.push('','教育費について相談したいです。');
  var msg=lines.join('\n');
  try{var rf=localStorage.getItem('hdRefFrom');if(rf&&/^[A-Za-z0-9_-]{1,12}$/.test(rf))msg+='\n（紹介コード：'+rf+'）'}catch(e){}
